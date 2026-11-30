@@ -1,0 +1,22 @@
+node_modules
+.next
+.data
+.env.local
+*.log
+
+.vercel
+
+.open-next
+.wrangler
+
+# Local Netlify folder
+.netlify
+
+# Local files that should not be shared
+.env
+.env.*
+!.env.example
+*.bak
+*.bak-*
+*.tsbuildinfo
+.claude

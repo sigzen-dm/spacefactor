@@ -1,0 +1,62 @@
+import Link from "next/link";
+import type { SiteSettings } from "@/lib/types";
+
+/**
+ * Brief 6 (common): short about text, one primary phone, email and address, agent RERA number, quick links, locality links,
+ * services, social (when supplied), Privacy, Terms, copyright. Laid out like the shared footer of the design (demo: spacefactor-demo).
+ */
+export function Footer({ s, localities, services }: { s: SiteSettings; localities: { slug: string; name: string }[]; services: { slug: string; title: string }[] }) {
+  return (
+    <footer className="sff">
+      <div className="sff-in">
+        <div className="sff-grid">
+          <div>
+            <Link className="sff-brand" href="/" aria-label={`${s.company_name}, home`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/logo.png" alt="" width={54} height={54} />
+              <span>{s.company_name}</span>
+            </Link>
+            <p>{s.tagline}. We help you buy, sell and lease property with transparency and professionalism.</p>
+            <p className="sff-rera">{s.agent_rera ? `Agent RERA: ${s.agent_rera}` : "Agent RERA: [client to provide]"}</p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <Link href="/projects">Projects</Link>
+            <Link href="/services">Services</Link>
+            <Link href="/developers">Developers</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
+          </div>
+          <div>
+            <h4>Services</h4>
+            {services.map((x) => (
+              <Link key={x.slug} href={`/services/${x.slug}`}>{x.title}</Link>
+            ))}
+          </div>
+          <div>
+            <h4>Localities</h4>
+            {localities.map((l) => (
+              <Link key={l.slug} href={`/projects-in/${l.slug}`}>{l.name}</Link>
+            ))}
+          </div>
+          <div>
+            <h4>Visit or call</h4>
+            <Link href="/contact">{s.address_line}, {s.address_locality} {s.postal_code}</Link>
+            <a href={`tel:${s.phone_tel}`} data-event="call_click">{s.phone}</a>
+            <a href={`mailto:${s.email}`}>{s.email}</a>
+            {s.social.facebook ? <a href={s.social.facebook} rel="noopener">Facebook</a> : null}
+            {s.social.instagram ? <a href={s.social.instagram} rel="noopener">Instagram</a> : null}
+          </div>
+        </div>
+        <div className="sff-legal">
+          <span>&copy; {new Date().getFullYear()} {s.company_name}</span>
+          <span>
+            <Link href="/privacy-policy" style={{ display: "inline", padding: 0 }}>Privacy policy</Link> &middot; <Link href="/terms" style={{ display: "inline", padding: 0 }}>Terms</Link>
+          </span>
+          <span>Project images are artistic impressions. Prices are on request.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

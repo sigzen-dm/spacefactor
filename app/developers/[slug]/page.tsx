@@ -1,0 +1,45 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Collection } from "@/components/ui/Collection";
+import { getDeveloper, getDevelopers, getProjects } from "@/lib/erp";
+import { meta, pattern } from "@/lib/seo";
+
+export async function generateStaticParams() {
+  return (await getDevelopers()).map((d) => ({ slug: d.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const d = await getDeveloper(slug);
+  if (!d) return {};
+  return meta({ ...pattern.developer(d.name), path: `/developers/${d.slug}` });
+}
+
+/** Brief 6.5: H1 "{Developer} Projects in Ahmedabad", logo, short profile, their projects listed with Space Factor. */
+export default async function DeveloperPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const [d, res] = await Promise.all([getDeveloper(slug), getProjects({ developer: slug, page_length: 100 })]);
+  if (!d) notFound();
+  const path = `/developers/${d.slug}`;
+  return (
+    <Collection
+      path={path}
+      crumbs={[{ name: "Home", path: "/" }, { name: "Developers", path: "/developers" }, { name: d.name, path }]}
+      h1={`${d.name} Projects in Ahmedabad`}
+      lead={d.description}
+      projects={res.items}
+      eyebrow="Developer"
+      listTitle={`Projects by ${d.name}`}
+      hero={
+        <div className="dhero">
+          <span className="dplate"><Image src={d.logo} alt={d.name} width={180} height={72} /></span>
+          <div className="meta3">
+            <div><small>Listed with Space Factor</small><b>{res.total} {res.total === 1 ? "project" : "projects"}</b></div>
+            {d.established ? <div><small>Established</small><b>{d.established}</b></div> : null}
+            {d.website ? <div><small>Website</small><b><a href={d.website} rel="noopener">Visit</a></b></div> : null}
+          </div>
+        </div>
+      }
+    />
+  );
+}

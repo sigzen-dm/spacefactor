@@ -1,0 +1,32 @@
+{
+  "name": "spacefactor-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Space Factor website (Next.js) built to the redesign brief v1.2. Data comes from ERPNext / SigzenESTATE; a mock data layer with the same API shape runs locally.",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "probe": "node scripts/probe-erp.mjs",
+    "probe:projects": "node scripts/probe-project-api.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare deploy"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "^0.34.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.17",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "5.9.3",
+    "wrangler": "^4.165.0"
+  }
+}

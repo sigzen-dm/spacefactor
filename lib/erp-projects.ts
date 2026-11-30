@@ -1,0 +1,256 @@
+import "server-only";
+import * as mock from "./mock/data";
+import { slugify, stripHtml, toStatus, toType } from "./erp-live";
+import type { Developer, Locality, Project, ProjectFilters } from "./types";
+
+/**
+ * Data layer for the Space Factor Project API (docs: "Space Factor Project API Documentation.pdf", Nov 28, 2026).
+ *
+ *   {PROJECT_API_BASE_URL}/api/method/sigzen_realestate.api.project_api.<endpoint>
+ *
+ * Four guest endpoints: get_featured_projects, get_projects, get_filter_options, get_project_detail. They return
+ * published projects only, newest first (published_on desc). Only this server-side module calls them; the browser never does.
+ *
+ * The API has no endpoints for areas or developers, so those lists are built from the projects themselves.
+ * Area intros, area FAQs, developer descriptions and developer logos are merged from the site's own copy by slug.
+ */
+
+const BASE = (process.env.PROJECT_API_BASE_URL ?? "").replace(/\/$/, "");
+const PREFIX = process.env.PROJECT_API_PREFIX ?? "sigzen_realestate.api.project_api";
+
+type R = Record<string, unknown>;
+
+const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+const rec = (v: unknown): R => (v && typeof v === "object" && !Array.isArray(v) ? (v as R) : {});
+const str = (v: unknown): string => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
+const strings = (v: unknown): string[] => arr(v).map((x) => stripHtml(str(x))).filter(Boolean);
+const iso = (v: unknown): string => {
+  const t = Date.parse(str(v));
+  return Number.isNaN(t) ? new Date(0).toISOString() : new Date(t).toISOString();
+};
+
+/** GET one endpoint. Returns null on 404 (unknown or unpublished slug). Throws on other errors so Next keeps the last good page. */
+async function get<T>(method: string, params: Record<string, string | number | undefined>, tags: string[]): Promise<T | null> {
+  const u = new URL(`/api/method/${PREFIX}.${method}`, BASE);
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") u.searchParams.set(k, String(v));
+  const res = await fetch(u, { headers: { Accept: "application/json" }, next: { tags, revalidate: 3600 } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Project API ${method} failed: ${res.status}`);
+  const json = (await res.json()) as { message?: T };
+  return json.message ?? null;
+}
+
+/** The ERP stores names in capitals ("SUN FOOTPRINTS"); the site shows them as "Sun Footprints". Names with lower case letters are left alone. */
+const tidy = (s: string): string => (/[a-z]/.test(s) ? s : s.toLowerCase().replace(/(^|[\s&(/-])([a-z])/g, (_m, a: string, b: string) => a + b.toUpperCase()));
+
+/** Photo links are public /files/... paths. A stray ?query would make next/image refuse the page, so it is dropped. */
+const fileUrl = (v: unknown): string => str(v).split(/[?#]/)[0];
+
+const refOf = (name: string): { name: string; slug: string } | null => (name ? { name: tidy(name), slug: slugify(name) } : null);
+/** Developer names can contain "&" ("GOYAL&CO."), which should read as "and" in the web address: goyal-and-co. */
+const devRef = (name: string): { name: string; slug: string } | null => (name ? { name: tidy(name), slug: slugify(name.replace(/&/g, " and ")) } : null);
+
+/** A project card, as returned by get_projects and get_featured_projects. */
+function fromCard(c: R, order: number): Project {
+  const name = tidy(str(c.name));
+  const cover = fileUrl(c.cover_image);
+  const cfg = strings(c.configurations).map((unit_type) => ({ unit_type }));
+  const type = toType(str(c.property_type));
+  return {
+    slug: slugify(str(c.slug) || name),
+    name,
+    summary_type: cfg.map((x) => x.unit_type).join(" & ") || type,
+    developer: devRef(str(c.developer)),
+    locality: refOf(str(c.location)),
+    type,
+    status: toStatus(str(c.status)),
+    configurations: cfg,
+    address: { line: "", pincode: "" },
+    landmark: "",
+    short_description: "",
+    overview: [],
+    highlights: [],
+    amenities: [],
+    gallery: cover ? [{ url: cover, alt: `${name}, artistic impression`, category: "Exterior", cover: true }] : [],
+    nearby: [],
+    faqs: [],
+    featured: false,
+    sort_order: order,
+    modified: iso(c.published_on),
+    published_on: iso(c.published_on),
+  };
+}
+
+/** Every published project, newest first. One cached call; the lists, filters, areas and developers are all cut from it. */
+async function cards(): Promise<Project[]> {
+  const r = await get<R>("get_projects", {}, ["projects"]);
+  const list = arr(r?.projects).map((c, i) => fromCard(rec(c), i));
+  // The API already sorts by published_on (newest first). Sorting again keeps the order right if that ever changes; ties keep the API order.
+  return list.sort((a, b) => b.modified.localeCompare(a.modified) || a.sort_order - b.sort_order);
+}
+
+/** get_project_detail. */
+function fromDetail(d: R, all: Project[]): Project {
+  const name = tidy(str(d.property_name));
+  const slug = slugify(str(d.slug) || name);
+  const card = all.find((p) => p.slug === slug);
+  const cover = fileUrl(d.cover_image);
+  const photos = arr(d.gallery)
+    .map((g) => ({ url: fileUrl(rec(g).url), caption: str(rec(g).caption) }))
+    .filter((g) => g.url);
+  const gallery = (photos.length ? photos : cover ? [{ url: cover, caption: "" }] : []).map((g, n) => ({
+    url: g.url,
+    alt: g.caption || `${name}, artistic impression`,
+    caption: g.caption || undefined,
+    category: "Exterior" as const,
+    cover: n === 0,
+  }));
+  const cfg = strings(d.configurations).map((unit_type) => ({ unit_type }));
+  const type = toType(str(d.property_type));
+  const overview = strings(d.description);
+  const similar = arr(d.similar_projects)
+    .map((s) => all.find((p) => p.slug === slugify(str(rec(s).slug))))
+    .filter((p): p is Project => Boolean(p));
+  return {
+    slug,
+    name,
+    summary_type: cfg.map((x) => x.unit_type).join(" & ") || type,
+    developer: devRef(str(d.builder_name)),
+    locality: refOf(str(d.property_area)),
+    type,
+    status: toStatus(str(d.project_status)),
+    rera_number: str(d.rera_number) || undefined,
+    configurations: cfg,
+    address: { line: str(d.address), pincode: str(d.pincode) },
+    map_url: str(d.map_link) || undefined,
+    details_html: str(d.project_details) || undefined,
+    similar,
+    landmark: "",
+    short_description: (overview[0] ?? "").slice(0, 300),
+    overview,
+    highlights: strings(d.highlights),
+    amenities: strings(d.amenities),
+    gallery,
+    nearby: [],
+    faqs: [],
+    featured: false,
+    sort_order: card?.sort_order ?? 0,
+    seo: str(d.search_title) || str(d.search_description) ? { title: str(d.search_title), description: str(d.search_description) } : undefined,
+    modified: iso(d.published_on),
+    published_on: iso(d.published_on),
+  };
+}
+
+/* ------------------------------ public functions (same signatures as the mock layer) ------------------------------ */
+
+export async function getProjects(f: ProjectFilters = {}): Promise<{ items: Project[]; total: number }> {
+  let items = await cards();
+  if (f.locality) items = items.filter((p) => p.locality?.slug === f.locality);
+  if (f.developer) items = items.filter((p) => p.developer?.slug === f.developer);
+  if (f.status) items = items.filter((p) => slugify(p.status) === f.status);
+  if (f.type) items = items.filter((p) => slugify(p.type) === f.type);
+  if (f.configuration) {
+    const c = f.configuration.toLowerCase();
+    items = items.filter((p) => p.configurations.some((x) => x.unit_type.toLowerCase() === c));
+  }
+  if (f.q) {
+    const q = f.q.toLowerCase();
+    items = items.filter((p) => `${p.name} ${p.locality?.name ?? ""} ${p.developer?.name ?? ""}`.toLowerCase().includes(q));
+  }
+  const size = f.page_length ?? 12;
+  const page = Math.max(1, f.page ?? 1);
+  return { items: items.slice((page - 1) * size, page * size), total: items.length };
+}
+
+/** get_featured_projects: the newest published projects. One call serves the home hero (4) and the home row (12). */
+export async function getFeatured(limit: number): Promise<Project[]> {
+  const list = await get<unknown[]>("get_featured_projects", { limit }, ["projects"]);
+  return arr(list).map((c, i) => fromCard(rec(c), i));
+}
+
+/** get_filter_options: only values that at least one published project uses. Types and statuses are returned as the site's own slugs. */
+export async function getFilterOptions(): Promise<{ types: string[]; statuses: string[]; configurations: string[] } | null> {
+  const o = await get<R>("get_filter_options", {}, ["projects"]);
+  if (!o) return null;
+  return {
+    types: [...new Set(strings(o.types).map((t) => slugify(toType(t))))],
+    statuses: [...new Set(strings(o.statuses).map((s) => slugify(toStatus(s))))],
+    configurations: strings(o.configurations),
+  };
+}
+
+export async function getProject(slug: string): Promise<Project | null> {
+  const d = await get<R>("get_project_detail", { slug }, ["projects", `project:${slug}`]);
+  if (!d || !str(d.property_name)) return null;
+  return fromDetail(d, await cards());
+}
+
+export async function getLocalities(): Promise<(Locality & { count: number })[]> {
+  const found = new Map<string, { name: string; count: number; modified: string }>();
+  for (const p of await cards()) {
+    if (!p.locality) continue;
+    const e = found.get(p.locality.slug);
+    if (e) {
+      e.count += 1;
+      if (p.modified > e.modified) e.modified = p.modified;
+    } else found.set(p.locality.slug, { name: p.locality.name, count: 1, modified: p.modified });
+  }
+  return [...found.entries()]
+    .map(([slug, e]) => {
+      const m = mock.localities.find((x) => x.slug === slug);
+      return { slug, name: e.name, city: "Ahmedabad", intro: m?.intro ?? "", faqs: m?.faqs ?? [], nearby: m?.nearby ?? [], modified: e.modified, count: e.count };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function getLocality(slug: string): Promise<Locality | null> {
+  const hit = (await getLocalities()).find((l) => l.slug === slug);
+  if (!hit) return null;
+  const { count: _count, ...locality } = hit;
+  return locality;
+}
+
+export async function getDevelopers(): Promise<Developer[]> {
+  const found = new Map<string, { name: string; modified: string }>();
+  for (const p of await cards()) {
+    if (!p.developer) continue;
+    const e = found.get(p.developer.slug);
+    if (!e) found.set(p.developer.slug, { name: p.developer.name, modified: p.modified });
+    else if (p.modified > e.modified) e.modified = p.modified;
+  }
+  return [...found.entries()]
+    .map(([slug, e]) => {
+      const m = mock.developers.find((x) => x.slug === slug);
+      return {
+        slug,
+        name: m?.name ?? e.name,
+        logo: m?.logo ?? `/images/developers/${slug}.png`,
+        description: m?.description ?? `${e.name} is a partner developer of Space Factor.`,
+        established: m?.established,
+        website: m?.website,
+        modified: e.modified,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function getDeveloper(slug: string): Promise<Developer | null> {
+  return (await getDevelopers()).find((d) => d.slug === slug) ?? null;
+}
+
+/** Projects, areas and developers. The caller adds the services. */
+export async function getSitemapEntries(): Promise<{ type: string; slug: string; modified: string }[]> {
+  const [projects, locs, devs] = await Promise.all([cards(), getLocalities(), getDevelopers()]);
+  return [
+    ...projects.map((p) => ({ type: "project", slug: p.slug, modified: p.modified })),
+    ...locs.map((l) => ({ type: "locality", slug: l.slug, modified: l.modified })),
+    ...devs.map((d) => ({ type: "developer", slug: d.slug, modified: d.modified })),
+  ];
+}
+
+export async function legacyProjectRedirects(): Promise<{ from: string; to: string }[]> {
+  return (await cards()).flatMap((p) => [
+    { from: p.slug, to: `/projects/${p.slug}` },
+    { from: p.name.toLowerCase(), to: `/projects/${p.slug}` },
+  ]);
+}

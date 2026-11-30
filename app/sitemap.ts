@@ -1,0 +1,25 @@
+import type { MetadataRoute } from "next";
+import { getSitemapEntries } from "@/lib/erp";
+import { STATUS_PAGES, TYPE_PAGES } from "@/lib/format";
+import { SITE_URL } from "@/lib/seo";
+
+/** Brief 8.3: generated from get_sitemap_entries (lastmod = the record's modified date), indexable 200 URLs only. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const entries = await getSitemapEntries();
+  const pathFor: Record<string, (s: string) => string> = {
+    project: (s) => `/projects/${s}`,
+    locality: (s) => `/projects-in/${s}`,
+    developer: (s) => `/developers/${s}`,
+    service: (s) => `/services/${s}`,
+    post: (s) => `/blog/${s}`,
+    category: (s) => `/blog/category/${s}`,
+    author: (s) => `/blog/author/${s}`,
+  };
+  const dynamic = entries.filter((e) => pathFor[e.type]).map((e) => ({ url: `${SITE_URL}${pathFor[e.type](e.slug)}`, lastModified: e.modified }));
+  const statics = ["", "/projects", "/developers", "/services", "/blog", "/about", "/contact", "/privacy-policy", "/terms"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date() }));
+  const collections = [
+    ...STATUS_PAGES.map((s) => `/projects/status/${s.slug}`),
+    ...TYPE_PAGES.map((t) => `/projects/type/${t.slug}`),
+  ].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date() }));
+  return [...statics, ...collections, ...dynamic];
+}
