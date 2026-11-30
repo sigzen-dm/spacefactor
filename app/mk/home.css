@@ -499,7 +499,7 @@
 .mk-home #blog .s-head{ margin-bottom: 24px; }
 .mk-home .bl{ border-top: 1px solid #d9d9d9; }
 .mk-home .brow{ display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid #d9d9d9; text-decoration: none; color: var(--ink); }
-.mk-home .bimg{ aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; background: var(--soft); }
+.mk-home .bimg{ position: relative; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; background: var(--soft); }
 .mk-home .bimg img{ width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
 .mk-home .brow:hover .bimg img{ transform: scale(1.06); }
 .mk-home .btxt{ display: grid; gap: 4px; min-width: 0; }
