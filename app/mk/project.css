@@ -211,6 +211,8 @@
 .mk-proj .addr2{ margin: 0 0 16px; color: var(--mut); }
 .mk-proj .mapload{ display: grid; justify-items: start; gap: 10px; padding: 26px; border-radius: 22px; background: var(--soft); margin-bottom: 20px; }
 .mk-proj .mapload span{ font-size: 14px; color: var(--mut); }
+.mk-proj .mapload.mapon{ padding: 0; overflow: hidden; }
+.mk-proj .mapload iframe{ display: block; width: 100%; height: 380px; border: 0; }
 .mk-proj .mapph{ display: grid; gap: 6px; width: 100%; min-height: 180px; place-content: center; text-align: center; background: repeating-linear-gradient(135deg, #eee 0 14px, #e5e5e5 14px 28px); border-radius: 16px; padding: 20px; }
 .mk-proj .mapph span{ color: var(--mut); font-size: 14px; }
 .mk-proj .nearby{ width: 100%; border-collapse: collapse; }

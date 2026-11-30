@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MapLoad } from "@/components/mk/MapLoad";
 import { ProjectScene } from "@/components/mk/ProjectScene";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getProject, getProjects, getServices, getSiteSettings } from "@/lib/erp";
-import { cardType, cover, locFull } from "@/lib/format";
+import { cardType, cover, locFull, typeLine } from "@/lib/format";
 import { sanitizeHtml } from "@/lib/sanitize";
 import { breadcrumbs, projectSchema } from "@/lib/schema";
 import { meta, pattern } from "@/lib/seo";
@@ -107,7 +108,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="chips">
               <span className={`chip${ready ? " rd" : ""}`}>{p.status}</span>
               <span className="chip">{where}</span>
-              <span className="chip">{cardType(p)}</span>
+              <span className="chip">{typeLine(p)}</span>
             </div>
           </div>
           <aside className="info" aria-label="Price">
@@ -174,6 +175,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <section className="blk" id="location">
                 <div className="s-head"><span className="kicker">Location</span><h2>Where it is</h2></div>
                 <p className="addr2">{hasAddress ? `${p.address.line}, Ahmedabad${p.address.pincode ? ` ${p.address.pincode}` : ""}, Gujarat` : `${where}, Ahmedabad`}</p>
+                <MapLoad query={`${p.name}, ${hasAddress ? `${p.address.line}, ` : ""}Ahmedabad${p.address.pincode ? ` ${p.address.pincode}` : ""}`} label={p.name} />
                 {mapHref ? <p style={{ marginTop: 14 }}><a className="link2" href={mapHref} target="_blank" rel="noopener">Get directions</a></p> : null}
               </section>
             ) : null}
@@ -216,7 +218,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       {cover(x) ? <Image src={cover(x)} alt="" fill sizes="(max-width: 700px) 100vw, 360px" /> : <div className="gp"><b>{x.name}</b><span>Project photo pending</span></div>}
                     </div>
                     <b>{x.name}</b>
-                    <span>{x.locality?.name ?? "Ahmedabad"} &middot; {cardType(x)}</span>
+                    <span>{x.locality?.name ?? "Ahmedabad"} &middot; {typeLine(x)}</span>
                     <span className="pr">Price on request</span>
                   </Link>
                 ))}

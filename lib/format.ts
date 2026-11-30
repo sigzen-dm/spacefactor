@@ -23,6 +23,13 @@ export const TYPE_PAGES = [
   { slug: "villas", label: "Villas" },
 ] as const;
 
+/** The full type line of a project, as in the design: "2 BHK flats + retail". With the Project API it joins the configurations and the type ("2 BHK · Mixed Use"), so the hero chip agrees with the facts below it. */
+export function typeLine(p: Project): string {
+  // The API's summary is just the configurations; a written summary (sample data) is used as it is.
+  const cfg = p.configurations.map((c) => c.unit_type);
+  return cfg.length && p.summary_type === cfg.join(" & ") ? `${cfg.join(", ")} · ${p.type}` : p.summary_type;
+}
+
 /** The short type shown on project cards: "Villas", "Flats", "Flats & retail", "Flats & shops" or "Mixed use". */
 export function cardType(p: Project): string {
   const k = `${p.summary_type} ${p.type}`.toLowerCase();
