@@ -15,8 +15,13 @@ import type { Developer, Locality, Project, ProjectFilters } from "./types";
  * Area intros, area FAQs, developer descriptions and developer logos are merged from the site's own copy by slug.
  */
 
-const BASE = (process.env.PROJECT_API_BASE_URL ?? "").replace(/\/$/, "");
+// ERP_API_URL, ERP_API_KEY and ERP_API_SECRET are accepted as the developer's names for the same settings.
+const BASE = (process.env.PROJECT_API_BASE_URL ?? process.env.ERP_API_URL ?? "").replace(/\/$/, "");
 const PREFIX = process.env.PROJECT_API_PREFIX ?? "sigzen_realestate.api.project_api";
+// The endpoints are guest-allowed. If the server later asks for a key, set these two on the host (never in the repo); the call then sends
+// "Authorization: token <key>:<secret>", the standard Frappe form.
+const KEY = process.env.PROJECT_API_KEY ?? process.env.ERP_API_KEY;
+const SECRET = process.env.PROJECT_API_SECRET ?? process.env.ERP_API_SECRET;
 
 type R = Record<string, unknown>;
 
@@ -25,7 +30,7 @@ const rec = (v: unknown): R => (v && typeof v === "object" && !Array.isArray(v) 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
 const strings = (v: unknown): string[] => arr(v).map((x) => stripHtml(str(x))).filter(Boolean);
 const iso = (v: unknown): string => {
-  const t = Date.parse(str(v));
+  const t = Date.parse(str(v).replace(" ", "T")); // "2026-11-28 00:32:06.029002" -> ISO form
   return Number.isNaN(t) ? new Date(0).toISOString() : new Date(t).toISOString();
 };
 
@@ -33,7 +38,9 @@ const iso = (v: unknown): string => {
 async function get<T>(method: string, params: Record<string, string | number | undefined>, tags: string[]): Promise<T | null> {
   const u = new URL(`/api/method/${PREFIX}.${method}`, BASE);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") u.searchParams.set(k, String(v));
-  const res = await fetch(u, { headers: { Accept: "application/json" }, next: { tags, revalidate: 3600 } });
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (KEY && SECRET) headers.Authorization = `token ${KEY}:${SECRET}`;
+  const res = await fetch(u, { headers, next: { tags, revalidate: 3600 } });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Project API ${method} failed: ${res.status}`);
   const json = (await res.json()) as { message?: T };
@@ -76,7 +83,7 @@ function fromCard(c: R, order: number): Project {
     faqs: [],
     featured: false,
     sort_order: order,
-    modified: iso(c.published_on),
+    modified: iso(c.modified ?? c.published_on),
     published_on: iso(c.published_on),
   };
 }
@@ -85,8 +92,9 @@ function fromCard(c: R, order: number): Project {
 async function cards(): Promise<Project[]> {
   const r = await get<R>("get_projects", {}, ["projects"]);
   const list = arr(r?.projects).map((c, i) => fromCard(rec(c), i));
-  // The API already sorts by published_on (newest first). Sorting again keeps the order right if that ever changes; ties keep the API order.
-  return list.sort((a, b) => b.modified.localeCompare(a.modified) || a.sort_order - b.sort_order);
+  // The API already sorts by published_on, then modified (both newest first). Sorting again keeps the order right if that ever changes; ties keep the API order.
+  // "modified" is the last save, so it must never come before the first-published date.
+  return list.sort((a, b) => (b.published_on ?? "").localeCompare(a.published_on ?? "") || b.modified.localeCompare(a.modified) || a.sort_order - b.sort_order);
 }
 
 /** get_project_detail. */
@@ -96,11 +104,11 @@ function fromDetail(d: R, all: Project[]): Project {
   const card = all.find((p) => p.slug === slug);
   const cover = fileUrl(d.cover_image);
   const photos = arr(d.gallery)
-    .map((g) => ({ url: fileUrl(rec(g).url), caption: str(rec(g).caption) }))
+    .map((g) => ({ url: fileUrl(rec(g).url), caption: str(rec(g).caption), alt: str(rec(g).alt) }))
     .filter((g) => g.url);
-  const gallery = (photos.length ? photos : cover ? [{ url: cover, caption: "" }] : []).map((g, n) => ({
+  const gallery = (photos.length ? photos : cover ? [{ url: cover, caption: "", alt: "" }] : []).map((g, n) => ({
     url: g.url,
-    alt: g.caption || `${name}, artistic impression`,
+    alt: g.alt || g.caption || `${name}, artistic impression`,
     caption: g.caption || undefined,
     category: "Exterior" as const,
     cover: n === 0,
@@ -136,7 +144,7 @@ function fromDetail(d: R, all: Project[]): Project {
     featured: false,
     sort_order: card?.sort_order ?? 0,
     seo: str(d.search_title) || str(d.search_description) ? { title: str(d.search_title), description: str(d.search_description) } : undefined,
-    modified: iso(d.published_on),
+    modified: iso(d.modified ?? d.published_on),
     published_on: iso(d.published_on),
   };
 }

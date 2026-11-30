@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const ERP = process.env.ERP_BASE_URL?.replace(/\/$/, "");
 // Where the project photos live: the Project API's server when set, otherwise the website API's server. Photos come back as /files/...
-const FILES = (process.env.PROJECT_API_BASE_URL || process.env.ERP_BASE_URL)?.replace(/\/$/, "");
+const FILES = (process.env.PROJECT_API_BASE_URL || process.env.ERP_API_URL || process.env.ERP_BASE_URL)?.replace(/\/$/, "");
 const isProd = process.env.NODE_ENV === "production";
 // Test aid only: PREVIEW_FRAMEABLE=1 lets the site load inside an iframe (used for responsive screenshots). Off by default.
 const frameable = process.env.PREVIEW_FRAMEABLE === "1";

@@ -30,7 +30,7 @@ import type {
 
 const LIVE = Boolean(process.env.ERP_BASE_URL);
 /** With PROJECT_API_BASE_URL set, projects, areas and developers come from the Space Factor Project API (lib/erp-projects.ts). */
-const PROJECTS = Boolean(process.env.PROJECT_API_BASE_URL);
+const PROJECTS = Boolean(process.env.PROJECT_API_BASE_URL ?? process.env.ERP_API_URL);
 
 export const usingErp = LIVE || PROJECTS;
 
