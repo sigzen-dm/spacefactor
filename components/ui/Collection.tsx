@@ -23,10 +23,15 @@ interface Props {
   listTitle?: string;
   /** Shown inside the title bar, under the lead (the developer's logo and facts). */
   hero?: React.ReactNode;
+  /** A section shown between the title bar and the project list (the locality page's "getting around" and map). */
+  before?: React.ReactNode;
+  /** A section shown just above the "Stay in touch" block (the developer page's "Other partners" row). */
+  after?: React.ReactNode;
+  faqTitle?: string;
 }
 
 /** Locality, developer, status and type pages share this template: title bar, project grid, FAQs, links (brief 6.4, 6.5, 5.2). */
-export async function Collection({ path, crumbs, h1, lead, projects, faqs, related, eyebrow, listTitle, hero }: Props) {
+export async function Collection({ path, crumbs, h1, lead, projects, faqs, related, eyebrow, listTitle, hero, before, after, faqTitle }: Props) {
   const [settings, services, all] = await Promise.all([getSiteSettings(), getServices(), getProjects({ page_length: 100 })]);
   // "Projects in Shela, Ahmedabad" is shown as "Projects in" + the grey second line "Shela, Ahmedabad".
   const cut = h1.indexOf(" in ");
@@ -37,6 +42,7 @@ export async function Collection({ path, crumbs, h1, lead, projects, faqs, relat
       <PageHead crumbs={crumbs.map((c) => ({ name: c.name, href: c.path }))} eyebrow={eyebrow} h1={head} em={em} lead={lead}>
         {hero}
       </PageHead>
+      {before}
       <section className="sec soft">
         <div className="wrap">
           <div className="sec-h">
@@ -61,7 +67,7 @@ export async function Collection({ path, crumbs, h1, lead, projects, faqs, relat
           <div className="wrap split">
             <div>
               <span className="eyebrow">FAQ</span>
-              <h2>Questions</h2>
+              <h2>{faqTitle ?? "Questions"}</h2>
             </div>
             <Faqs faqs={faqs} />
           </div>
@@ -79,6 +85,7 @@ export async function Collection({ path, crumbs, h1, lead, projects, faqs, relat
           </div>
         </section>
       ) : null}
+      {after}
       <StayInTouch s={settings} projects={all.items.map((p) => p.name)} services={services.map((x) => x.title)} />
       <JsonLd data={[breadcrumbs(crumbs), collectionPage(h1, path, projects), ...(faqs?.length ? [faqPage(faqs)] : [])]} />
     </Pages>

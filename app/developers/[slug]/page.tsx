@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { DevMarquee } from "@/components/mk/Parts";
 import { Collection } from "@/components/ui/Collection";
 import { getDeveloper, getDevelopers, getProjects } from "@/lib/erp";
 import { meta, pattern } from "@/lib/seo";
@@ -18,11 +19,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /** Brief 6.5: H1 "{Developer} Projects in Ahmedabad", logo, short profile, their projects listed with Space Factor. */
 export default async function DeveloperPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [d, res] = await Promise.all([getDeveloper(slug), getProjects({ developer: slug, page_length: 100 })]);
+  const [d, res, everyone] = await Promise.all([getDeveloper(slug), getProjects({ developer: slug, page_length: 100 }), getDevelopers()]);
   if (!d) notFound();
   const path = `/developers/${d.slug}`;
   return (
     <Collection
+      after={
+        everyone.length > 1 ? (
+          <section className="sec soft">
+            <div className="wrap">
+              <span className="eyebrow">Other partners</span>
+              <div style={{ marginTop: 28 }}><DevMarquee developers={everyone} /></div>
+            </div>
+          </section>
+        ) : null
+      }
       path={path}
       crumbs={[{ name: "Home", path: "/" }, { name: "Developers", path: "/developers" }, { name: d.name, path }]}
       h1={`${d.name} Projects in Ahmedabad`}

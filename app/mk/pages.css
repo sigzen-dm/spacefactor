@@ -6,6 +6,8 @@
 .mk-pages .tbd{ color: var(--mut); border-bottom: 1px dashed #b5b5b5; font-style: normal; }
 .mk-pages .dark .tbd, .mk-pages .hero .tbd{ color: #b8b8b8; border-color: #6a6a6a; }
 .mk-pages .sec{ padding-block: 84px; }
+/* The demo sets this on each section heading inline; it is the default here, and the rules below override it where a heading has its own size. */
+.mk-pages .sec h2{ font-size: clamp(24px, 2.5vw, 34px); font-weight: 400; margin-top: 16px; }
 .mk-pages .sec.soft{ background: var(--soft); }
 .mk-pages .sec-h{ display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
 .mk-pages .sec-h h2{ font-size: clamp(28px, 3.4vw, 46px); font-weight: 400; margin-top: 16px; max-width: 20ch; }

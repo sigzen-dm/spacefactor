@@ -12,7 +12,7 @@ interface Props {
   statuses: Opt[];
   developers: Opt[];
   configurations: string[];
-  current: { locality?: string; type?: string; status?: string; developer?: string; configuration?: string };
+  current: { locality?: string; type?: string; status?: string; developer?: string; configuration?: string; sort?: string; view?: string };
   total: number;
 }
 
@@ -46,6 +46,17 @@ export function ProjectsToolbar({ localities, types, statuses, developers, confi
           {sel("fd", "Developer", "developer", developers, "All")}
           <div className="tool-r">
             <span className="cnt" role="status" aria-live="polite">{total} {total === 1 ? "project" : "projects"}</span>
+            <div className="sel" style={{ minWidth: 130 }}>
+              <label htmlFor="so">Sort</label>
+              <select id="so" value={current.sort ?? ""} onChange={(e) => go({ sort: e.target.value || undefined })}>
+                <option value="">Featured</option>
+                <option value="newest">Newest</option>
+              </select>
+            </div>
+            <div className="vt" role="group" aria-label="View">
+              <button type="button" aria-pressed={current.view !== "list"} onClick={() => go({ view: undefined })}>Grid</button>
+              <button type="button" aria-pressed={current.view === "list"} onClick={() => go({ view: "list" })}>Index</button>
+            </div>
           </div>
         </div>
         {configurations.length ? (

@@ -3,7 +3,7 @@ import { Faqs, PageHead, Pages, ProjectCardMk, StayInTouch } from "@/components/
 import { ProjectsToolbar } from "@/components/mk/ProjectsToolbar";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getDevelopers, getFilterOptions, getLocalities, getProjects, getServices, getSiteSettings } from "@/lib/erp";
-import { STATUS_PAGES, TYPE_PAGES } from "@/lib/format";
+import { cardType, STATUS_PAGES, TYPE_PAGES } from "@/lib/format";
 import { breadcrumbs, collectionPage, faqPage } from "@/lib/schema";
 import { meta } from "@/lib/seo";
 
@@ -20,13 +20,15 @@ const FAQS = [
   { q: "Which localities do these projects cover?", a: "Projects are listed across Shela, South Bopal, Bopal-Ambli, Sanand and Wapa in West Ahmedabad." },
 ];
 
-type SP = { locality?: string; type?: string; status?: string; developer?: string; configuration?: string; page?: string };
+type SP = { locality?: string; type?: string; status?: string; developer?: string; configuration?: string; sort?: string; view?: string; page?: string };
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
-  const [{ items, total }, all, localities, developers, options, settings, services] = await Promise.all([
-    getProjects({ locality: sp.locality, type: sp.type, status: sp.status, developer: sp.developer, configuration: sp.configuration, page, page_length: PAGE_SIZE }),
+  const list = sp.view === "list";
+  const [matched, all, localities, developers, options, settings, services] = await Promise.all([
+    // All matching projects are fetched so that Sort applies to the whole list, then the page is cut from it.
+    getProjects({ locality: sp.locality, type: sp.type, status: sp.status, developer: sp.developer, configuration: sp.configuration, page: 1, page_length: 500 }),
     getProjects({ page_length: 100 }),
     getLocalities(),
     getDevelopers(),
@@ -37,6 +39,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   // With the Project API, only types and statuses that a published project uses are offered, so no filter returns zero results.
   const types = options.types ? TYPE_PAGES.filter((t) => options.types!.includes(t.slug)) : TYPE_PAGES;
   const statuses = options.statuses ? STATUS_PAGES.filter((s) => options.statuses!.includes(s.slug)) : STATUS_PAGES;
+  const total = matched.total;
+  const ordered = sp.sort === "newest" ? [...matched.items].sort((a, b) => (b.published_on ?? b.modified).localeCompare(a.published_on ?? a.modified)) : matched.items;
+  const items = ordered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const qs = (n: number) => {
     const q = new URLSearchParams();
@@ -57,15 +62,28 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         statuses={statuses.map((s) => ({ slug: s.slug, label: s.label }))}
         developers={developers.map((d) => ({ slug: d.slug, label: d.name }))}
         configurations={options.configurations}
-        current={{ locality: sp.locality, type: sp.type, status: sp.status, developer: sp.developer, configuration: sp.configuration }}
+        current={{ locality: sp.locality, type: sp.type, status: sp.status, developer: sp.developer, configuration: sp.configuration, sort: sp.sort, view: sp.view }}
         total={total}
       />
       <section className="sec">
         <div className="wrap">
-          <p className="intro">
-            Space Factor represents residential and commercial projects across Shela, South Bopal, Bopal-Ambli, Sanand and Wapa in West Ahmedabad. Filter by locality, type, status, developer or configuration, and send an enquiry for price details and the brochure. Prices are on request. Images are artistic impressions.
+          <p className="intro" style={{ marginBottom: 48 }}>
+            Space Factor represents residential and commercial projects across Shela, South Bopal, Bopal-Ambli, Sanand and Wapa in West Ahmedabad. Filter by locality, type, status, developer or configuration, then call, WhatsApp or send an enquiry for price details and the brochure. Prices are shown on request. Our team can arrange a site visit and help you compare options. Images are artistic impressions.
           </p>
-          {items.length ? (
+          {items.length && list ? (
+            <div className="lst">
+              {items.map((p, i) => (
+                <Link key={p.slug} className="lrow" href={`/projects/${p.slug}`}>
+                  <span className="i">{String((page - 1) * PAGE_SIZE + i + 1).padStart(2, "0")}</span>
+                  <span className="n">{p.name}</span>
+                  <span className="c"><small>Locality</small>{p.locality?.name ?? "Ahmedabad"}</span>
+                  <span className="t"><small>Configuration</small>{cardType(p)}</span>
+                  <span><small>Status</small>{p.status}</span>
+                  <span className="a" aria-hidden="true">&rarr;</span>
+                </Link>
+              ))}
+            </div>
+          ) : items.length ? (
             <div className="grid3">
               {items.map((p) => (
                 <ProjectCardMk key={p.slug} p={p} />

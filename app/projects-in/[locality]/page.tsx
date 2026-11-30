@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Collection } from "@/components/ui/Collection";
+import { areaCopy } from "@/lib/areas";
 import { getLocalities, getLocality, getProjects } from "@/lib/erp";
 import { meta, pattern } from "@/lib/seo";
 
@@ -21,8 +23,45 @@ export default async function LocalityPage({ params }: { params: Promise<{ local
   const [l, all, res] = await Promise.all([getLocality(locality), getLocalities(), getProjects({ locality, page_length: 100 })]);
   if (!l) notFound();
   const path = `/projects-in/${l.slug}`;
+  const here = areaCopy(l.slug, l.name);
+  // Only localities that have a position on the map are pinned; the landmarks are the ones the site already lists for the area (no distances are invented).
+  const pins = all.map((x) => ({ x, c: areaCopy(x.slug, x.name) })).filter((p) => p.c.x != null && p.c.y != null);
+  const before =
+    pins.length || here.near.length ? (
+      <section className="sec">
+        <div className="wrap split">
+          <div>
+            <span className="eyebrow">Quick facts</span>
+            <h2 style={{ fontSize: "clamp(22px,2.3vw,30px)" }}>Getting around from {l.name}</h2>
+            {here.near.length ? (
+              <div className="facts" style={{ gridTemplateColumns: "repeat(2,1fr)" }}>
+                {here.near.map((n) => (
+                  <div className="fact" key={n}><small>Near</small><b>{n}</b></div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          {pins.length ? (
+            <div>
+              <div className="mapc">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/map.jpg" alt="Map of West Ahmedabad showing the localities Space Factor covers" loading="lazy" />
+                {pins.map((p) => (
+                  <Link key={p.x.slug} className={`mp${p.x.slug === l.slug ? " on" : ""}`} style={{ "--x": p.c.x, "--y": p.c.y } as React.CSSProperties} href={`/projects-in/${p.x.slug}`}>
+                    <i /><span>{p.x.name}</span>
+                  </Link>
+                ))}
+              </div>
+              <p className="note">Map data &copy; OpenStreetMap contributors. Pins are approximate.</p>
+            </div>
+          ) : null}
+        </div>
+      </section>
+    ) : null;
   return (
     <Collection
+      before={before}
+      faqTitle={`${l.name} questions`}
       path={path}
       crumbs={[{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }, { name: l.name, path }]}
       h1={`Projects in ${l.name}, Ahmedabad`}

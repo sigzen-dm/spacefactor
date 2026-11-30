@@ -104,7 +104,7 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
   if (variant === "st") {
     return (
       <form className="st-form" onSubmit={onSubmit} noValidate>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24L42 8 30 42l-7-15z" /><path d="M23 27L42 8" /></svg>
+        <svg className="st-deco" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24L42 8 30 42l-7-15z" /><path d="M23 27L42 8" /></svg>
         <input style={hideHp} type="text" name="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <h3>{title}</h3>
         <p className="st-fi">{intro}</p>
