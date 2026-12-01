@@ -47,6 +47,8 @@ export function Footer({ s, localities, services }: { s: SiteSettings; localitie
             <a href={`mailto:${s.email}`}>{s.email}</a>
             {s.social.facebook ? <a href={s.social.facebook} rel="noopener">Facebook</a> : null}
             {s.social.instagram ? <a href={s.social.instagram} rel="noopener">Instagram</a> : null}
+            {s.social.linkedin ? <a href={s.social.linkedin} rel="noopener">LinkedIn</a> : null}
+            {s.social.youtube ? <a href={s.social.youtube} rel="noopener">YouTube</a> : null}
           </div>
         </div>
         <div className="sff-legal">

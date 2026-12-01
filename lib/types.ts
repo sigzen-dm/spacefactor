@@ -111,7 +111,7 @@ export interface SiteSettings {
   agent_rera: string | null;
   areas_served: string[];
   trust: { projects: number; developers: number; services: number; localities: number };
-  social: { facebook?: string; instagram?: string; gbp?: string };
+  social: { facebook?: string; instagram?: string; linkedin?: string; youtube?: string; gbp?: string };
 }
 
 export interface PostTeaser {

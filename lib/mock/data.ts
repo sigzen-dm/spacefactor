@@ -15,7 +15,7 @@ export const settings: SiteSettings = {
   phone: "+91 99250 70020",
   phone_tel: "+919925070020",
   whatsapp: "919925070020",
-  email: "sunilagarwal@thespacefactor.com",
+  email: "spacefactorahmedabad@gmail.com",
   address_line: "331–332, Gala Magnus, Safal Parisar Road, South Bopal",
   address_locality: "Ahmedabad",
   address_region: "Gujarat",
@@ -23,7 +23,13 @@ export const settings: SiteSettings = {
   agent_rera: "AG/GJ/AHMEDABAD/DASKROI/AUDA/AA00004/281127R2",
   areas_served: ["Shela", "South Bopal", "Bopal-Ambli", "Sanand", "Wapa", "Ahmedabad"],
   trust: { projects: 38, developers: 9, services: 6, localities: 5 },
-  social: {},
+  // Supplied by the client (2026-12-01).
+  social: {
+    instagram: "https://www.instagram.com/the.space_factor/",
+    linkedin: "https://www.linkedin.com/company/the-space-factor/",
+    facebook: "https://www.facebook.com/thespacefactorahmedabad/",
+    youtube: "https://www.youtube.com/@thespacefactor",
+  },
 };
 
 export const localities: Locality[] = [
