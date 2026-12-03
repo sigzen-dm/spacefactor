@@ -127,8 +127,53 @@
 .mk-proj .s-head{ margin-bottom: 30px; }
 .mk-proj .s-head h2{ font-size: clamp(30px, 3.6vw, 46px); font-weight: 500; line-height: 1.1; margin-top: 14px; max-width: 18ch; }
 .mk-proj .light .kicker{ color: var(--ink); }
-.mk-proj .gal{ display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
-.mk-proj .gal::-webkit-scrollbar{ display: none; }
+/* Photo gallery: tiles on the page (the first one large), then a full-screen viewer. */
+.mk-proj .pg{ display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); aspect-ratio: 8 / 3; }
+.mk-proj .pg .pgt:first-child{ grid-column: span 2; grid-row: span 2; }
+.mk-proj .pg1{ grid-template-columns: 1fr; aspect-ratio: 16 / 9; }
+.mk-proj .pg1 .pgt:first-child{ grid-column: auto; grid-row: auto; }
+.mk-proj .pg2{ grid-template-columns: 1fr 1fr; aspect-ratio: 8 / 3; }
+.mk-proj .pg2 .pgt:first-child{ grid-column: auto; grid-row: auto; }
+.mk-proj .pg3{ grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 2 / 1; }
+.mk-proj .pg3 .pgt:first-child{ grid-column: 1; grid-row: span 2; }
+.mk-proj .pg4{ grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 4 / 3; }
+.mk-proj .pg4 .pgt:first-child{ grid-column: auto; grid-row: auto; }
+.mk-proj .pgt{ position: relative; display: block; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: var(--soft); cursor: zoom-in; }
+.mk-proj .pgt img{ object-fit: cover; transition: transform .5s ease; }
+.mk-proj .pgt:hover img{ transform: scale(1.05); }
+.mk-proj .pgt:focus-visible, .mk-proj .plb button:focus-visible{ outline: 3px solid var(--orange); outline-offset: 3px; }
+.mk-proj .pgm{ position: absolute; inset: 0; display: grid; place-content: center; background: rgba(0,0,0,.55); color: #fff; font: 600 clamp(16px, 2vw, 22px) var(--sans); }
+.mk-proj .pgall{ margin-top: 18px; }
+.mk-proj .plb{ position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; background: #0a0a0a; color: #fff; }
+.mk-proj .plb-top{ display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
+.mk-proj .plb-n{ font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: #d6d6d6; }
+.mk-proj .plb-x, .mk-proj .plb-a{ display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; transition: background .2s; }
+.mk-proj .plb-x:hover, .mk-proj .plb-a:hover{ background: rgba(255,255,255,.25); }
+.mk-proj .plb svg{ width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mk-proj .plb-stage{ position: relative; display: grid; align-items: center; padding: 0 76px; min-height: 0; }
+.mk-proj .plb-im{ position: relative; width: 100%; height: 100%; max-width: 1400px; margin: 0 auto; }
+.mk-proj .plb-im img{ object-fit: contain; }
+.mk-proj .plb-a{ position: absolute; top: 50%; margin-top: -24px; z-index: 1; }
+.mk-proj .plb-p{ left: 14px; }
+.mk-proj .plb-nx{ right: 14px; }
+.mk-proj .plb-cap{ text-align: center; padding: 12px 20px 8px; font-size: 14px; color: #d6d6d6; min-height: 40px; }
+.mk-proj .plb-strip{ display: flex; gap: 8px; overflow-x: auto; padding: 4px 20px 18px; scrollbar-width: none; justify-content: safe center; }
+.mk-proj .plb-strip::-webkit-scrollbar{ display: none; }
+.mk-proj .plb-strip button{ position: relative; flex: none; width: 88px; height: 60px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; opacity: .5; cursor: pointer; transition: opacity .2s; }
+.mk-proj .plb-strip button img{ object-fit: cover; }
+.mk-proj .plb-strip button:hover{ opacity: .85; }
+.mk-proj .plb-strip button.on{ opacity: 1; box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 700px){
+  .mk-proj .pg, .mk-proj .pg3, .mk-proj .pg4{ grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; grid-auto-rows: 28vw; gap: 8px; }
+  .mk-proj .pg .pgt:first-child, .mk-proj .pg3 .pgt:first-child, .mk-proj .pg4 .pgt:first-child{ grid-column: span 2; grid-row: span 2; }
+  .mk-proj .pg1, .mk-proj .pg2{ aspect-ratio: auto; grid-template-columns: 1fr 1fr; }
+  .mk-proj .pg2 .pgt:last-child, .mk-proj .pg4 .pgt:last-child{ grid-column: span 2; }
+  .mk-proj .pgt{ border-radius: 14px; }
+  .mk-proj .plb-stage{ padding: 0; }
+  .mk-proj .plb-a{ width: 40px; height: 40px; margin-top: -20px; background: rgba(0,0,0,.5); }
+  .mk-proj .plb-p{ left: 8px; }
+  .mk-proj .plb-nx{ right: 8px; }
+}
 .mk-proj .g{ flex: 0 0 min(560px, 82%); scroll-snap-align: start; aspect-ratio: 16 / 11; border-radius: 24px; overflow: hidden; background: var(--soft); position: relative; }
 .mk-proj .g img{ width: 100%; height: 100%; object-fit: cover; }
 .mk-proj .g .gp{ height: 100%; display: grid; place-content: center; gap: 6px; text-align: center; padding: 20px; background: repeating-linear-gradient(135deg, #f0f0f0 0 14px, #e6e6e6 14px 28px); color: var(--ink); }

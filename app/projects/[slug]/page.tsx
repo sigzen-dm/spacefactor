@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapLoad } from "@/components/mk/MapLoad";
+import { ProjectGallery } from "@/components/mk/ProjectGallery";
 import { ProjectScene } from "@/components/mk/ProjectScene";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -158,16 +159,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {p.gallery.length > 1 ? (
               <section className="blk" id="gallery">
                 <div className="s-head"><span className="kicker">Gallery</span><h2>Photos of {p.name}</h2></div>
-                <div className="gal">
-                  {p.gallery.slice(1).map((g) => (
-                    <figure key={g.url} style={{ flex: "0 0 min(78%, 420px)", scrollSnapAlign: "start", margin: 0 }}>
-                      <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: 22, overflow: "hidden", background: "#f4f4f4" }}>
-                        <Image src={g.url} alt={g.alt} fill sizes="(max-width: 700px) 78vw, 420px" style={{ objectFit: "cover" }} />
-                      </div>
-                      {g.caption ? <figcaption style={{ marginTop: 8, fontSize: 14, color: "#5a5a5a" }}>{g.caption}</figcaption> : null}
-                    </figure>
-                  ))}
-                </div>
+                <ProjectGallery photos={p.gallery.map((g) => ({ url: g.url, alt: g.alt, caption: g.caption }))} name={p.name} />
               </section>
             ) : null}
 
