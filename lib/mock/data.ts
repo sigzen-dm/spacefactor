@@ -102,6 +102,7 @@ export const developers: Developer[] = [
   ["vishwanath-builders", "Vishwanath Builders"],
   ["shivalik", "Shivalik"],
   ["shilp", "Shilp"],
+  ["sun", "Sun"],
 ].map(([slug, name]) => ({
   slug,
   name,
@@ -568,6 +569,6 @@ export const faqs: { q: string; a: string }[] = [
   { q: "What services does Space Factor offer?", a: "Buy and sell advisory, leasing, investment advisory and portfolio management, project consultancy for developers, property management and interior design." },
   { q: "How do I get the price of a project?", a: "Prices are shown on request. Call, WhatsApp or fill the enquiry form on any project page, and our team will share price details and the brochure." },
   { q: "Where is the Space Factor office?", a: "Space Factor is at 331–332, Gala Magnus, Safal Parisar Road, South Bopal, Ahmedabad 380058, Gujarat." },
-  { q: "Which developers does Space Factor work with?", a: "Partner developers include Gala, Sheladia, Safal, Goyal & Co., Kavisha Group, HR Spaces, Vishwanath Builders, Shivalik and Shilp." },
+  { q: "Which developers does Space Factor work with?", a: "Partner developers include Gala, HR Spaces, Safal, Goyal & Co., Shivalik, Shilp, Sun, Kavisha Group and Vishwanath Builders. The full list is on the Developers page." },
   { q: "Can Space Factor help developers?", a: "Yes. Space Factor offers project consultancy covering project viability, financial planning and sales execution." },
 ];

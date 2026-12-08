@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { DevMarquee } from "@/components/mk/Parts";
 import { Collection } from "@/components/ui/Collection";
+import { DevLogo } from "@/components/ui/DevLogo";
 import { getDeveloper, getDevelopers, getProjects } from "@/lib/erp";
 import { meta, pattern } from "@/lib/seo";
 
@@ -43,7 +43,7 @@ export default async function DeveloperPage({ params }: { params: Promise<{ slug
       listTitle={`Projects by ${d.name}`}
       hero={
         <div className="dhero">
-          <span className="dplate"><Image src={d.logo} alt={d.name} width={180} height={72} /></span>
+          <span className="dplate"><DevLogo name={d.name} logo={d.logo} alt={d.name} width={180} height={72} /></span>
           <div className="meta3">
             <div><small>Listed with Space Factor</small><b>{res.total} {res.total === 1 ? "project" : "projects"}</b></div>
             {d.established ? <div><small>Established</small><b>{d.established}</b></div> : null}

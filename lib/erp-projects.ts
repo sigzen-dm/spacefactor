@@ -218,7 +218,18 @@ export async function getLocality(slug: string): Promise<Locality | null> {
   return locality;
 }
 
+/** Partner developers whose logos the client supplied. Their logos are in /public/images/developers/<slug>.png. */
+const PARTNERS = ["gala", "hr-spaces", "safal", "goyal-and-co", "shivalik", "shilp", "sun"];
+
+/** Developers that have a logo file in /public/images/developers. Any other developer shows a text mark until its logo is added here and in that folder. */
+const HAS_LOGO = new Set(["gala", "goyal-and-co", "hr-spaces", "kavisha-group", "safal", "sheladia", "shilp", "shivalik", "sun", "vishwanath-builders"]);
+
+/** Developers shown in lists, the logo row and the sitemap: only those with a logo file. A project's developer link still opens its page (see getDeveloper). */
 export async function getDevelopers(): Promise<Developer[]> {
+  return (await allDevelopers()).filter((d) => d.logo);
+}
+
+async function allDevelopers(): Promise<Developer[]> {
   const found = new Map<string, { name: string; modified: string }>();
   for (const p of await cards()) {
     if (!p.developer) continue;
@@ -226,13 +237,18 @@ export async function getDevelopers(): Promise<Developer[]> {
     if (!e) found.set(p.developer.slug, { name: p.developer.name, modified: p.modified });
     else if (p.modified > e.modified) e.modified = p.modified;
   }
+  // Partners agreed with the client are listed even before a project of theirs is in the ERP: a logo card and a page that says so.
+  for (const slug of PARTNERS) {
+    const m = mock.developers.find((x) => x.slug === slug);
+    if (m && !found.has(slug)) found.set(slug, { name: m.name, modified: m.modified });
+  }
   return [...found.entries()]
     .map(([slug, e]) => {
       const m = mock.developers.find((x) => x.slug === slug);
       return {
         slug,
         name: m?.name ?? e.name,
-        logo: m?.logo ?? `/images/developers/${slug}.png`,
+        logo: HAS_LOGO.has(slug) ? (m?.logo ?? `/images/developers/${slug}.png`) : "",
         description: m?.description ?? `${e.name} is a partner developer of Space Factor.`,
         established: m?.established,
         website: m?.website,
@@ -243,7 +259,7 @@ export async function getDevelopers(): Promise<Developer[]> {
 }
 
 export async function getDeveloper(slug: string): Promise<Developer | null> {
-  return (await getDevelopers()).find((d) => d.slug === slug) ?? null;
+  return (await allDevelopers()).find((d) => d.slug === slug) ?? null;
 }
 
 /** Projects, areas and developers. The caller adds the services. */

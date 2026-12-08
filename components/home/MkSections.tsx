@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DevLogo } from "@/components/ui/DevLogo";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import type { Developer, PostTeaser, SiteSettings } from "@/lib/types";
 
@@ -76,7 +77,7 @@ export function DevelopersBand({ developers, counts }: { developers: Developer[]
           {developers.map((d) => (
             <li key={d.slug}>
               <Link href={`/developers/${d.slug}`}>
-                <span className="dl"><Image src={d.logo} alt="" width={120} height={48} sizes="120px" /></span>
+                <span className="dl"><DevLogo name={d.name} logo={d.logo} width={120} height={48} sizes="120px" /></span>
                 <span className="dn">{d.name}</span>
                 {counts[d.slug] ? <small>{counts[d.slug]} {counts[d.slug] === 1 ? "project" : "projects"}</small> : null}
               </Link>

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { DevMarquee, PageHead, Pages, StayInTouch } from "@/components/mk/Parts";
+import { DevLogo } from "@/components/ui/DevLogo";
 import { getDevelopers, getProjects, getServices, getSiteSettings } from "@/lib/erp";
 import { meta } from "@/lib/seo";
 
@@ -31,7 +31,7 @@ export default async function DevelopersPage() {
               const n = count(d.slug);
               return (
                 <Link key={d.slug} className="dtile rv" href={`/developers/${d.slug}`} aria-label={`${d.name}, ${n} ${n === 1 ? "project" : "projects"}`}>
-                  <span className="dplate"><Image src={d.logo} alt="" width={160} height={64} sizes="160px" /></span>
+                  <span className="dplate"><DevLogo name={d.name} logo={d.logo} width={160} height={64} sizes="160px" /></span>
                   <span>
                     <b>{d.name}</b>
                     <small>{n ? `${n} ${n === 1 ? "project" : "projects"} listed` : "Partner developer"}</small>

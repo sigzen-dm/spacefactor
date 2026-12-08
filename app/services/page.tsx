@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Faqs, DevMarquee, Pages } from "@/components/mk/Parts";
 import { ServiceCarousel } from "@/components/mk/ServiceCarousel";
 import { ServiceGraphic } from "@/components/services/ServiceGraphic";
+import { DevLogo } from "@/components/ui/DevLogo";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { AREA_COPY } from "@/lib/areas";
@@ -154,7 +155,7 @@ export default async function ServicesPage() {
                 {w.logos ? (
                   <div className="wlg">
                     {w.logos.map((d) => (
-                      <span className="lg" key={d.slug}><Image src={d.logo} alt={d.name} width={100} height={40} sizes="100px" /></span>
+                      <span className="lg" key={d.slug}><DevLogo name={d.name} logo={d.logo} alt={d.name} width={100} height={40} sizes="100px" /></span>
                     ))}
                   </div>
                 ) : null}

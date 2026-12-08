@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DevLogo } from "@/components/ui/DevLogo";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { cover } from "@/lib/format";
 import type { Developer, Project, SiteSettings } from "@/lib/types";
@@ -130,7 +131,7 @@ export function DevMarquee({ developers }: { developers: Developer[] }) {
     <div className="mq">
       <div className="mq-t">
         {row.map((d, i) => (
-          <Image key={`${d.slug}-${i}`} src={d.logo} alt={i < developers.length ? d.name : ""} width={120} height={48} sizes="120px" aria-hidden={i >= developers.length} />
+          <DevLogo key={`${d.slug}-${i}`} name={d.name} logo={d.logo} alt={i < developers.length ? d.name : ""} width={120} height={48} sizes="120px" hidden={i >= developers.length} full />
         ))}
       </div>
     </div>
