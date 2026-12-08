@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Collection } from "@/components/ui/Collection";
 import { areaCopy } from "@/lib/areas";
-import { getLocalities, getLocality, getProjects } from "@/lib/erp";
+import { getLocalities, getLocality, getProjects, getSiteSettings } from "@/lib/erp";
+import { localityFaqs } from "@/lib/faqs";
 import { meta, pattern } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locality:
 /** Brief 6.4: H1 "Projects in {Locality}, Ahmedabad", intro, project grid, FAQs and nearby localities. */
 export default async function LocalityPage({ params }: { params: Promise<{ locality: string }> }) {
   const { locality } = await params;
-  const [l, all, res] = await Promise.all([getLocality(locality), getLocalities(), getProjects({ locality, page_length: 100 })]);
+  const [l, all, res, settings] = await Promise.all([getLocality(locality), getLocalities(), getProjects({ locality, page_length: 100 }), getSiteSettings()]);
   if (!l) notFound();
   const path = `/projects-in/${l.slug}`;
   const here = areaCopy(l.slug, l.name);
@@ -69,7 +70,7 @@ export default async function LocalityPage({ params }: { params: Promise<{ local
       listTitle={`Projects in ${l.name}`}
       lead={l.intro}
       projects={res.items}
-      faqs={l.faqs}
+      faqs={localityFaqs(l.faqs, l.name, res.items.map((x) => x.name), settings)}
       related={l.nearby.map((s) => all.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => !!x).map((x) => ({ label: `Projects in ${x.name}`, href: `/projects-in/${x.slug}` }))}
     />
   );

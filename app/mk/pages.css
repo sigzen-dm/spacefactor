@@ -653,6 +653,7 @@
 .mk-pages .st-cards b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 .mk-pages .st-cards span, .mk-pages .st-cards a{display:inline;margin-top:4px;font-size:14px;line-height:1.55;color:var(--mut);text-decoration:none}
 .mk-pages .st-cards div>span:first-of-type:not(.st-or){display:block}
+.mk-pages .st-cards .st-or{margin:0 6px;color:#b5b5b5}
 .mk-pages .st-cards a{overflow-wrap:anywhere}
 .mk-pages .st-cards a:hover{color:var(--orange)}
 .mk-pages .st-or{margin:0 4px;color:#b5b5b5}

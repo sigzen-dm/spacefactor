@@ -7,9 +7,10 @@ import { ProjectScene } from "@/components/mk/ProjectScene";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getProject, getProjects, getServices, getSiteSettings } from "@/lib/erp";
+import { projectFaqs } from "@/lib/faqs";
 import { cardType, cover, locFull, typeLine } from "@/lib/format";
 import { sanitizeHtml } from "@/lib/sanitize";
-import { breadcrumbs, projectSchema } from "@/lib/schema";
+import { breadcrumbs, faqPage, projectSchema } from "@/lib/schema";
 import { meta, pattern } from "@/lib/seo";
 import "@/app/mk/project.css";
 
@@ -89,6 +90,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       ? { k: "Highlights", h: "What stands out", body: <ul>{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul> }
       : { k: "Highlights", h: "Project snapshot", body: <ul><li>{cardType(p)}</li><li>{p.status}</li><li>{locFull(p)}</li></ul> },
   ];
+  const faqs = projectFaqs(p, settings);
   const published = p.published_on ?? p.modified;
   const waProject = all.items.map((x) => x.name);
 
@@ -183,6 +185,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </div>
               </section>
             ) : null}
+
+            <section className="blk" id="faq">
+              <div className="s-head"><span className="kicker">FAQ</span><h2>Questions about {p.name}</h2></div>
+              <div className="faq">
+                {faqs.map((f, i) => (
+                  <details key={f.q} open={i === 0}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
           </div>
 
           <aside className="enq" id="enquire">
@@ -226,7 +240,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       </div>
-      <JsonLd data={[projectSchema(p), breadcrumbs(crumbs)]} />
+      <JsonLd data={[projectSchema(p), breadcrumbs(crumbs), faqPage(faqs)]} />
     </div>
   );
 }

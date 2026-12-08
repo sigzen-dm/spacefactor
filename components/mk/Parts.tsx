@@ -99,7 +99,7 @@ export function StayInTouch({ s, projects, services, initial }: { s: SiteSetting
               <div>
                 <b>Telephone</b>
                 <a href={`tel:${s.phone_tel}`} data-event="call_click">{s.phone}</a>
-                <span> &middot; </span>
+                <span className="st-or">&middot;</span>
                 <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a>
               </div>
             </li>

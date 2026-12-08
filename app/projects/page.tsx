@@ -3,6 +3,7 @@ import { Faqs, PageHead, Pages, ProjectCardMk, StayInTouch } from "@/components/
 import { ProjectsToolbar } from "@/components/mk/ProjectsToolbar";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getDevelopers, getFilterOptions, getLocalities, getProjects, getServices, getSiteSettings } from "@/lib/erp";
+import { projectsIndexFaqs } from "@/lib/faqs";
 import { cardType, STATUS_PAGES, TYPE_PAGES } from "@/lib/format";
 import { breadcrumbs, collectionPage, faqPage } from "@/lib/schema";
 import { meta } from "@/lib/seo";
@@ -36,6 +37,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
     getSiteSettings(),
     getServices(),
   ]);
+  const faqs = projectsIndexFaqs(FAQS, settings);
   // With the Project API, only types and statuses that a published project uses are offered, so no filter returns zero results.
   const types = options.types ? TYPE_PAGES.filter((t) => options.types!.includes(t.slug)) : TYPE_PAGES;
   const statuses = options.statuses ? STATUS_PAGES.filter((s) => options.statuses!.includes(s.slug)) : STATUS_PAGES;
@@ -107,11 +109,11 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             <span className="eyebrow">FAQ</span>
             <h2>Before you shortlist</h2>
           </div>
-          <Faqs faqs={FAQS} />
+          <Faqs faqs={faqs} />
         </div>
       </section>
       <StayInTouch s={settings} projects={all.items.map((p) => p.name)} services={services.map((x) => x.title)} />
-      <JsonLd data={[breadcrumbs([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }]), collectionPage("Projects in Ahmedabad", "/projects", items), faqPage(FAQS)]} />
+      <JsonLd data={[breadcrumbs([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }]), collectionPage("Projects in Ahmedabad", "/projects", items), faqPage(faqs)]} />
     </Pages>
   );
 }
