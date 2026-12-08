@@ -159,7 +159,7 @@ export function Header({ phone, phoneTel, projects, services }: Props) {
     );
   };
 
-  const prItems = projects.map((p) => ({ href: `/projects/${p.slug}`, t: p.name, s: p.loc, img: p.img }));
+  const prItems = projects.slice(0, 6).map((p) => ({ href: `/projects/${p.slug}`, t: p.name, s: p.loc, img: p.img }));
   const svItems = services.map((s) => ({ href: `/services/${s.slug}`, t: s.title, s: s.who ? `For ${s.who.toLowerCase()}` : "", gfx: <ServiceGraphic icon={s.icon} /> }));
 
   const dd = (kind: DD, href: string, label: string, content: React.ReactNode) => (
