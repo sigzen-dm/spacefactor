@@ -666,6 +666,9 @@
 .mk-pages .st-f input, .mk-pages .st-f textarea{width:100%;min-height:50px;padding:0 16px;border:1px solid #e1e1e1;border-radius:14px;background:#fff;font:400 15px var(--sans);color:var(--ink);transition:border-color .2s,box-shadow .2s}
 .mk-pages .st-f textarea{padding:13px 16px;min-height:104px;resize:vertical}
 .mk-pages .st-f input::placeholder, .mk-pages .st-f textarea::placeholder{color:#a5a5a5}
+.mk-pages .st-form select{width:100%;min-height:50px;padding:0 44px 0 16px;border:1px solid #e1e1e1;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/18px;font:400 15px var(--sans);color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;transition:border-color .2s,box-shadow .2s}
+.mk-pages .st-form select:hover{border-color:#cfcfcf}
+.mk-pages .st-form select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,119,34,.16)}
 .mk-pages .st-f input:focus, .mk-pages .st-f textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,119,34,.16)}
 .mk-pages .st-ok{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--mut)}
 .mk-pages .st-ok input{width:18px;height:18px;margin-top:1px;accent-color:var(--orange);flex:none}
