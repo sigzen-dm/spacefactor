@@ -7,6 +7,7 @@ import { ServicesScene } from "@/components/home/ServicesScene";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getBlogTeasers, getDevelopers, getFaqs, getFeaturedProjects, getFilterOptions, getLocalities, getProjects, getServices, getSiteSettings } from "@/lib/erp";
 import { areaCopy, AREA_COPY } from "@/lib/areas";
+import { SHOW_BLOG } from "@/lib/flags";
 import { cardType, cover, locFull, STATUS_PAGES, TYPE_PAGES } from "@/lib/format";
 import { faqPage } from "@/lib/schema";
 import { meta, pattern } from "@/lib/seo";
@@ -27,7 +28,7 @@ export default async function HomePage() {
     getLocalities(),
     getServices(),
     getDevelopers(),
-    getBlogTeasers(),
+    SHOW_BLOG ? getBlogTeasers() : Promise.resolve([]),
     getFaqs(),
     getFilterOptions(),
   ]);
@@ -113,7 +114,7 @@ export default async function HomePage() {
       <ServicesScene services={services} />
       <DevelopersBand developers={developers} counts={devCounts} />
       <WhyBand />
-      <BlogBand posts={posts.map((p, i) => ({ ...p, cover: p.cover ?? rail[i % Math.max(rail.length, 1)]?.img }))} />
+      {SHOW_BLOG ? <BlogBand posts={posts.map((p, i) => ({ ...p, cover: p.cover ?? rail[i % Math.max(rail.length, 1)]?.img }))} /> : null}
       <ContactBand s={settings} projects={all.items.map((p) => p.name)} services={services.map((s) => s.title)} />
       <FaqBand faqs={faqs} />
       <JsonLd data={faqPage(faqs)} />

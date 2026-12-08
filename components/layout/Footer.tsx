@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_BLOG } from "@/lib/flags";
 import type { SiteSettings } from "@/lib/types";
 
 /**
@@ -24,7 +25,7 @@ export function Footer({ s, localities, services }: { s: SiteSettings; localitie
             <Link href="/projects">Projects</Link>
             <Link href="/services">Services</Link>
             <Link href="/developers">Developers</Link>
-            <Link href="/blog">Blog</Link>
+            {SHOW_BLOG ? <Link href="/blog">Blog</Link> : null}
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
           </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ServiceGraphic } from "../services/ServiceGraphic";
+import { SHOW_BLOG } from "@/lib/flags";
 import type { Service } from "@/lib/types";
 
 export interface MenuProject {
@@ -206,7 +207,7 @@ export function Header({ phone, phoneTel, projects, services }: Props) {
           {dd("projects", "/projects", "Projects", menu("sfhPr", "projects", "Featured projects", "/projects", "All projects", prItems))}
           {dd("services", "/services", "Services", menu("sfhSv", "services", "Our services", "/services", "All services", svItems))}
           {simple("/developers", "Developers", "developers")}
-          {simple("/blog", "Blog", "blog")}
+          {SHOW_BLOG ? simple("/blog", "Blog", "blog") : null}
           {simple("/about", "About", "about")}
           {simple("/contact", "Contact", "contact")}
         </nav>
@@ -239,7 +240,7 @@ export function Header({ phone, phoneTel, projects, services }: Props) {
             ))}
           </div>
           <Link href="/developers">Developers</Link>
-          <Link href="/blog">Blog</Link>
+          {SHOW_BLOG ? <Link href="/blog">Blog</Link> : null}
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <div className="sfh-cta">

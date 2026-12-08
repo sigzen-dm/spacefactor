@@ -1,9 +1,10 @@
 import { getBlogTeasers, getLocalities, getProjects, getServices, getSiteSettings } from "@/lib/erp";
+import { SHOW_BLOG } from "@/lib/flags";
 import { SITE_URL } from "@/lib/seo";
 
 /** Brief 9.4: /llms.txt, a short Markdown summary generated from ERPNext data. */
 export async function GET() {
-  const [s, services, localities, projects, posts] = await Promise.all([getSiteSettings(), getServices(), getLocalities(), getProjects({ page_length: 100 }), getBlogTeasers()]);
+  const [s, services, localities, projects, posts] = await Promise.all([getSiteSettings(), getServices(), getLocalities(), getProjects({ page_length: 100 }), SHOW_BLOG ? getBlogTeasers() : Promise.resolve([])]);
   const lines = [
     `# ${s.company_name}`,
     "",
@@ -27,8 +28,7 @@ export async function GET() {
     `- [All projects](${SITE_URL}/projects)`,
     `- [About Space Factor](${SITE_URL}/about)`,
     `- [Contact](${SITE_URL}/contact)`,
-    `- [Blog](${SITE_URL}/blog)`,
-    ...posts.filter((p) => p.published).map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug})`),
+    ...(SHOW_BLOG ? [`- [Blog](${SITE_URL}/blog)`, ...posts.filter((p) => p.published).map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug})`)] : []),
     "",
     "Prices are shown on request only.",
   ];

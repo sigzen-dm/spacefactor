@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getSitemapEntries } from "@/lib/erp";
+import { SHOW_BLOG } from "@/lib/flags";
 import { STATUS_PAGES, TYPE_PAGES } from "@/lib/format";
 import { SITE_URL } from "@/lib/seo";
 
@@ -15,8 +16,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     category: (s) => `/blog/category/${s}`,
     author: (s) => `/blog/author/${s}`,
   };
-  const dynamic = entries.filter((e) => pathFor[e.type]).map((e) => ({ url: `${SITE_URL}${pathFor[e.type](e.slug)}`, lastModified: e.modified }));
-  const statics = ["", "/projects", "/developers", "/services", "/blog", "/about", "/contact", "/privacy-policy", "/terms"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date() }));
+  const blogTypes = ["post", "category", "author"];
+  const dynamic = entries.filter((e) => pathFor[e.type] && (SHOW_BLOG || !blogTypes.includes(e.type))).map((e) => ({ url: `${SITE_URL}${pathFor[e.type](e.slug)}`, lastModified: e.modified }));
+  const statics = ["", "/projects", "/developers", "/services", ...(SHOW_BLOG ? ["/blog"] : []), "/about", "/contact", "/privacy-policy", "/terms"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date() }));
   const collections = [
     ...STATUS_PAGES.map((s) => `/projects/status/${s.slug}`),
     ...TYPE_PAGES.map((t) => `/projects/type/${t.slug}`),
