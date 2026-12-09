@@ -1,11 +1,13 @@
 import "server-only";
 import * as mock from "./mock/data";
+import { articles } from "./mock/posts";
 import * as live from "./erp-live";
 import * as proj from "./erp-projects";
 import type {
   Developer,
   EnquiryPayload,
   Locality,
+  Post,
   PostTeaser,
   Project,
   ProjectFilters,
@@ -112,7 +114,15 @@ export async function getService(slug: string): Promise<Service | null> {
 }
 
 export async function getBlogTeasers(): Promise<PostTeaser[]> {
-  return LIVE ? live.getBlogTeasers() : mock.posts;
+  if (!LIVE) return mock.posts;
+  // Until the ERP has published articles, the guides written for the site are listed.
+  const fromErp = await live.getBlogTeasers();
+  return fromErp.length ? fromErp : mock.posts;
+}
+
+/** One article by its slug (the guides written for the site; the ERP's article body is not wired in yet). */
+export async function getPost(slug: string): Promise<Post | null> {
+  return articles.find((a) => a.slug === slug) ?? null;
 }
 
 export async function getFaqs(): Promise<{ q: string; a: string }[]> {

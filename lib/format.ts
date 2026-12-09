@@ -16,11 +16,13 @@ export const STATUS_PAGES = [
   { slug: "upcoming", label: "Upcoming" },
 ] as const;
 
+/** The property types, in the order of the Projects menu. The slugs are the slugs of the ERP's property types ("Plotted" shows as Plots). */
 export const TYPE_PAGES = [
   { slug: "residential", label: "Residential" },
+  { slug: "mixed-use", label: "Mix Development" },
   { slug: "commercial", label: "Commercial" },
-  { slug: "mixed-use", label: "Mixed Use" },
-  { slug: "villas", label: "Villas" },
+  { slug: "plotted", label: "Plots" },
+  { slug: "weekend-villas", label: "Weekend Villas" },
 ] as const;
 
 /** The full type line of a project, as in the design: "2 BHK flats + retail". With the Project API it joins the configurations and the type ("2 BHK · Mixed Use"), so the hero chip agrees with the facts below it. */

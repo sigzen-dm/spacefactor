@@ -9,7 +9,7 @@ export const metadata = meta({
   path: "/privacy-policy",
 });
 
-const UPDATED = "8 December 2026";
+const UPDATED = "9 December 2026";
 
 /**
  * Brief 5.2 and 12: written for India's Digital Personal Data Protection Act, 2023. It describes only what the site does today
@@ -62,6 +62,7 @@ export default async function PrivacyPage() {
               <li>a bot check on forms (Cloudflare Turnstile), where it is switched on;</li>
               <li>analytics tools (Google Analytics and Microsoft Clarity), where they are switched on, which receive anonymous usage data such as pages viewed and clicks;</li>
               <li>Google Maps, which loads only when you click a map. Google then receives your usual browser data under its own policy.</li>
+              <li>YouTube, which loads a video only when you press play. YouTube then receives your usual browser data under its own policy.</li>
             </ul>
             <p>These providers may process data on servers outside India. They may use it only to provide their service to us. We also share data when the law or a court requires it.</p>
 

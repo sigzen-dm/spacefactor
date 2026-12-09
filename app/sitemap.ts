@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSitemapEntries } from "@/lib/erp";
 import { SHOW_BLOG } from "@/lib/flags";
 import { STATUS_PAGES, TYPE_PAGES } from "@/lib/format";
+import { articles } from "@/lib/mock/posts";
 import { SITE_URL } from "@/lib/seo";
 
 /** Brief 8.3: generated from get_sitemap_entries (lastmod = the record's modified date), indexable 200 URLs only. */
@@ -22,6 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const collections = [
     ...STATUS_PAGES.map((s) => `/projects/status/${s.slug}`),
     ...TYPE_PAGES.map((t) => `/projects/type/${t.slug}`),
+    ...(SHOW_BLOG ? articles.map((a) => `/blog/${a.slug}`) : []),
   ].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date() }));
-  return [...statics, ...collections, ...dynamic];
+  const seen = new Set<string>();
+  return [...statics, ...collections, ...dynamic].filter((e) => !seen.has(e.url) && !!seen.add(e.url));
 }

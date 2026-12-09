@@ -1,7 +1,7 @@
 /** Types that match the API contract in brief section 10.6 (spacefactor_web.api). */
 
 export type ProjectStatus = "Upcoming" | "Under Construction" | "Ready to Move";
-export type ProjectType = "Residential" | "Commercial" | "Mixed Use" | "Villas" | "Plotted";
+export type ProjectType = "Residential" | "Commercial" | "Mixed Use" | "Weekend Villas" | "Plotted";
 
 export interface Configuration {
   unit_type: string; // e.g. "3 BHK", "Shop"
@@ -125,6 +125,18 @@ export interface PostTeaser {
   excerpt?: string;
   /** Cover image path or URL. */
   cover?: string;
+}
+
+/** One block of an article: a heading, a paragraph (with [label](/path) links) or a bullet list. */
+export type PostBlock = { t: "h"; text: string } | { t: "p"; text: string } | { t: "ul"; items: string[] };
+
+/** A full article. */
+export interface Post extends PostTeaser {
+  /** ISO date. */
+  date: string;
+  /** Minutes to read. */
+  minutes: number;
+  blocks: PostBlock[];
 }
 
 export interface ProjectFilters {

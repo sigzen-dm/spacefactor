@@ -1,0 +1,132 @@
+import type { Post } from "../types";
+
+/**
+ * The first three guides, written for Space Factor. They state no prices and name no project: the area and status pages
+ * they link to always show the current projects. Replace them with ERP articles when the blog is filled in there.
+ * In the text, [label](/path) makes a link.
+ */
+const DATE = "2026-12-09";
+
+export const articles: Post[] = [
+  {
+    slug: "shela-ahmedabad-locality-guide",
+    title: "Shela, Ahmedabad: complete locality guide",
+    category: "Locality Guides",
+    published: true,
+    excerpt: "Our guide to living in Shela, from location and connectivity to the projects there.",
+    cover: "/images/projects/sun-footprints.jpg",
+    date: DATE,
+    minutes: 5,
+    blocks: [
+      { t: "p", text: "Shela is one of the fastest-growing residential areas in West Ahmedabad. It sits off VIP Road, close to South Bopal, and is known for its peaceful surroundings, modern residential developments and expanding infrastructure. This guide covers what the area is like, who it suits and what to check before you buy." },
+      { t: "h", text: "Where Shela is and how you get around" },
+      { t: "p", text: "Shela is connected to South Bopal, SP Ring Road, Sanand Road and other key parts of Ahmedabad. For a homebuyer, that means you are away from the busier centre of the city but still within reach of the roads that lead to it." },
+      { t: "p", text: "Connectivity looks different for every household, so test it yourself. Drive from the site to your office, your children's school and your parents' home at the hours you would actually travel, not on a quiet Sunday." },
+      { t: "h", text: "What daily life looks like" },
+      { t: "p", text: "The area has reputed educational institutions, healthcare facilities and shopping destinations, and more development is on the way. Neighbouring South Bopal adds more schools, hospitals, restaurants and everyday shops within easy reach." },
+      { t: "p", text: "Because Shela is still growing, parts of it are quiet and open, while other stretches have construction going on around them. Visit on a weekday as well as a weekend to see both." },
+      { t: "h", text: "The homes you will find" },
+      { t: "p", text: "Projects in Shela are at different stages: some are ready to move into, some are under construction and some are upcoming. The [Shela page](/projects-in/shela) lists the projects Space Factor currently has there, with their status and type, so it is always up to date." },
+      { t: "h", text: "Who Shela suits" },
+      { t: "ul", items: [
+        "Families who want a calmer, more spacious setting, with South Bopal's amenities close by.",
+        "Buyers who want a modern, newly built home in a developing area.",
+        "Investors with a long-term view, since the area is still growing and demand for quality housing is rising.",
+      ] },
+      { t: "h", text: "What to check before you buy in Shela" },
+      { t: "ul", items: [
+        "The project's RERA registration number, and that the possession date promised matches the registration.",
+        "The approved plans and, for a completed building, the occupancy certificate.",
+        "The carpet area you are paying for, not just the saleable area.",
+        "The road you will use every day, and how it is lit and maintained after dark.",
+        "Who looks after maintenance once the developer hands over, and what it costs per month.",
+        "What is being built around the site, so the view and light you see today are the ones you keep.",
+      ] },
+      { t: "h", text: "How Space Factor can help" },
+      { t: "p", text: "Our office is in South Bopal, a few minutes from Shela, so we know these roads and projects first-hand. Tell us your budget, family size and timeline and we will shortlist projects, arrange site visits and handle the paperwork with you. Prices are shared on request: [contact the team](/contact#enquire) and we will call you back." },
+      { t: "p", text: "Also read: [South Bopal vs Shela: which suits your family?](/blog/south-bopal-vs-shela)" },
+    ],
+  },
+  {
+    slug: "south-bopal-vs-shela",
+    title: "South Bopal vs Shela: which suits your family?",
+    category: "Locality Guides",
+    published: true,
+    excerpt: "A side-by-side look at two neighbouring West Ahmedabad localities.",
+    cover: "/images/projects/elenza-greenwood.jpg",
+    date: DATE,
+    minutes: 5,
+    blocks: [
+      { t: "p", text: "South Bopal and Shela are next-door neighbours in West Ahmedabad, and most families who look at one end up looking at the other. Both are popular, both are growing, and neither is simply better. The right pick depends on how you live. Here is how to think about it." },
+      { t: "h", text: "South Bopal in brief" },
+      { t: "p", text: "South Bopal is one of the most sought-after residential and commercial areas in West Ahmedabad. It has modern infrastructure, premium residential developments and a growing commercial side. It connects well to SG Highway, SP Ring Road, Bopal and Shela, and it has reputed schools, healthcare facilities, shopping centres and restaurants nearby. It is also where Space Factor has its office." },
+      { t: "h", text: "Shela in brief" },
+      { t: "p", text: "Shela is a fast-growing residential destination off VIP Road, known for its peaceful surroundings, modern developments and expanding infrastructure. It is connected to South Bopal, SP Ring Road and Sanand Road, and it is still developing, with new facilities and projects coming up." },
+      { t: "h", text: "How they compare" },
+      { t: "ul", items: [
+        "Everyday convenience: South Bopal is the more established of the two, with its shops, restaurants and services already in place. Shela is catching up, and South Bopal's amenities are close by.",
+        "Atmosphere: Shela tends to feel quieter and more open. South Bopal is livelier and busier.",
+        "Stage of growth: Shela is earlier in its growth, so there is more construction around. South Bopal is more settled.",
+        "Choice of homes: both have projects at different stages. Check the [South Bopal](/projects-in/south-bopal) and [Shela](/projects-in/shela) pages for what is available now.",
+      ] },
+      { t: "h", text: "Questions that decide it" },
+      { t: "ul", items: [
+        "Where do you and your family travel to every day? Time the drive from each area at your usual hours.",
+        "Do you want everything within walking distance, or a calmer street and a short drive to the shops?",
+        "How soon do you need to move? A ready home and one that is under construction suit different timelines (see our guide on [ready to move vs under construction](/blog/ready-to-move-vs-under-construction)).",
+        "Are you buying to live, to rent out or to hold for the long term?",
+        "How do you feel about construction nearby for the next few years?",
+      ] },
+      { t: "h", text: "Our advice" },
+      { t: "p", text: "Visit both, on a weekday evening and on a weekend morning, and spend time in the streets rather than only inside the show flat. Most families know within two visits which one feels like home." },
+      { t: "p", text: "If you would like a hand, our South Bopal office can plan a day of visits across both areas. [Send us an enquiry](/contact#enquire) with your budget and timeline and we will line up the projects that fit." },
+    ],
+  },
+  {
+    slug: "ready-to-move-vs-under-construction",
+    title: "Ready to move vs under construction: how to choose",
+    category: "Buyer Guides",
+    published: true,
+    excerpt: "What changes for you between a finished home and one still being built.",
+    cover: "/images/projects/gamara-hills.jpg",
+    date: DATE,
+    minutes: 6,
+    blocks: [
+      { t: "p", text: "Almost every buyer has to choose between a home that is finished and one that is still being built. Both can be a good decision. They differ in what you can see, how you pay, when you move in and what could go wrong. Here is a plain comparison." },
+      { t: "h", text: "Ready to move" },
+      { t: "p", text: "A ready-to-move home is complete, so you can walk through the exact flat you will own, check the finish, the light and the neighbours' building, and see how the society runs." },
+      { t: "ul", items: [
+        "You can move in soon after the paperwork is done, or start earning rent.",
+        "There is no waiting and no risk of delay.",
+        "What you see is what you get.",
+        "The payment is usually made in full at the time of purchase, so you need your funds or loan ready.",
+      ] },
+      { t: "h", text: "Under construction" },
+      { t: "p", text: "An under-construction home is bought on the strength of plans, a model flat and the developer's record. You pay in stages as the building progresses, and you wait for possession." },
+      { t: "ul", items: [
+        "The payment is spread out in stages linked to construction, which can be easier on your cash flow.",
+        "You often have more flats, floors and layouts to choose from.",
+        "The wait is real: you may pay rent and a loan EMI at the same time.",
+        "The finished home can differ from the brochure, so the developer's track record matters.",
+      ] },
+      { t: "h", text: "Side by side" },
+      { t: "ul", items: [
+        "Seeing the home: ready homes are seen in full; under-construction homes are seen on plans and a sample flat.",
+        "Moving in: ready homes are available soon; under-construction homes on the possession date, which can slip.",
+        "Paying: ready homes are mostly paid up front; under-construction homes are paid in stages.",
+        "Choice: ready homes are limited to what is left; under-construction projects usually offer more options.",
+        "Risk: ready homes have little; under-construction homes carry delay and quality risk.",
+      ] },
+      { t: "h", text: "Money and paperwork" },
+      { t: "p", text: "Taxes and charges can differ between a completed home and one under construction, and they change over time, so confirm the current position with your chartered accountant before you commit. Home loans are generally released in stages for an under-construction home and in one go for a ready one, so speak to your bank early." },
+      { t: "p", text: "For either kind, check the project's RERA registration on the Gujarat RERA website, and read the agreement for the carpet area, the payment schedule and the possession date. For a completed building, ask for the occupancy certificate." },
+      { t: "h", text: "Which one suits you" },
+      { t: "ul", items: [
+        "Choose ready to move if you need a home soon, want certainty, or want to rent it out quickly.",
+        "Choose under construction if you can wait, want a staged payment plan, and are comfortable with a developer you have checked.",
+      ] },
+      { t: "h", text: "See what is available" },
+      { t: "p", text: "Browse [ready-to-move projects](/projects/status/ready-to-move) and [under-construction projects](/projects/status/under-construction), or [talk to our team](/contact#enquire). We will help you compare options and visit them with you." },
+    ],
+  },
+];

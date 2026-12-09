@@ -5,8 +5,8 @@ import { Header } from "@/components/layout/Header";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { Tracking } from "@/components/layout/Tracking";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { getFeaturedProjects, getLocalities, getServices, getSiteSettings } from "@/lib/erp";
-import { cover, locLabel } from "@/lib/format";
+import { getLocalities, getProjects, getServices, getSiteSettings } from "@/lib/erp";
+import { cover, slugify, TYPE_PAGES } from "@/lib/format";
 import { organization, website } from "@/lib/schema";
 import { SITE_URL } from "@/lib/seo";
 import "./mk/base.css";
@@ -26,15 +26,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0a0a0a", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [settings, localities, services, menuProjects] = await Promise.all([getSiteSettings(), getLocalities(), getServices(), getFeaturedProjects(8)]);
+  const [settings, localities, services, allProjects] = await Promise.all([getSiteSettings(), getLocalities(), getServices(), getProjects({ page_length: 100 })]);
+  const menuTypes = TYPE_PAGES.map((t) => {
+    const of = allProjects.items.filter((p) => slugify(p.type) === t.slug);
+    return { slug: t.slug, label: t.label, count: of.length, img: of.map(cover).find(Boolean) ?? "" };
+  });
   const locs = localities.map((l) => ({ slug: l.slug, name: l.name }));
   return (
     <html lang="en-IN" className={inter.variable}>
       <body>
         <Header
-          phone={settings.phone}
-          phoneTel={settings.phone_tel}
-          projects={menuProjects.map((p) => ({ slug: p.slug, name: p.name, loc: locLabel(p), img: cover(p) }))}
+          whatsapp={settings.whatsapp}
+          types={menuTypes}
           services={services.map((x) => ({ slug: x.slug, title: x.title, who: x.who, icon: x.icon }))}
         />
         <main id="main">{children}</main>

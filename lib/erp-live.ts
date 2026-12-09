@@ -153,7 +153,7 @@ export function toStatus(v: string): ProjectStatus {
 const STATUS_API: Record<string, string> = { upcoming: "Yet To Launch", "under-construction": "Under Construction", "ready-to-move": "Ready Possession" };
 export function toType(v: string): ProjectType {
   const x = v.toLowerCase();
-  if (/villa|bungalow/.test(x)) return "Villas";
+  if (/villa|bungalow|weekend/.test(x)) return "Weekend Villas";
   if (/plot|land/.test(x)) return "Plotted";
   if (/mixed/.test(x)) return "Mixed Use";
   if (/commercial|office|shop|retail/.test(x)) return "Commercial";

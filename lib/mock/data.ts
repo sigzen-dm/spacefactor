@@ -1,3 +1,4 @@
+import { articles } from "./posts";
 import type { Developer, Locality, PostTeaser, Project, Service, SiteSettings } from "../types";
 
 /**
@@ -215,7 +216,7 @@ export const projects: Project[] = [
     summary_type: "Villas",
     developer: D.gala,
     locality: L.sanand,
-    type: "Villas",
+    type: "Weekend Villas",
     status: "Under Construction",
     configurations: [],
     address: { line: "Le Parque by Gala, Sanand–Bavla Road (near Reliance Gas Bottling / Puniska HealthCare), Pipan", pincode: "382110" },
@@ -299,7 +300,7 @@ export const projects: Project[] = [
     summary_type: "Villas",
     developer: null,
     locality: null,
-    type: "Villas",
+    type: "Weekend Villas",
     status: "Upcoming",
     configurations: [],
     address: { line: "", pincode: "" },
@@ -609,11 +610,7 @@ export const services: Service[] = [
   },
 ];
 
-export const posts: PostTeaser[] = [
-  { slug: "shela-ahmedabad-locality-guide", title: "Shela, Ahmedabad: complete locality guide", category: "Locality Guides", published: false, excerpt: "Our guide to living in Shela, from location and connectivity to the projects there.", cover: "/images/projects/sun-footprints.jpg" },
-  { slug: "south-bopal-vs-shela", title: "South Bopal vs Shela: which suits your family?", category: "Locality Guides", published: false, excerpt: "A side-by-side look at two neighbouring West Ahmedabad localities.", cover: "/images/projects/elenza-greenwood.jpg" },
-  { slug: "ready-to-move-vs-under-construction", title: "Ready to move vs under construction: how to choose", category: "Buyer Guides", published: false, excerpt: "What changes for you between a finished home and one still being built.", cover: "/images/projects/gamara-hills.jpg" },
-];
+export const posts: PostTeaser[] = articles.map(({ slug, title, category, published, excerpt, cover }) => ({ slug, title, category, published, excerpt, cover }));
 
 export const faqs: { q: string; a: string }[] = [
   { q: "Which areas does Space Factor cover?", a: "Space Factor covers Shela, South Bopal, Bopal-Ambli, Sanand and Wapa, across West Ahmedabad. Our office is in South Bopal." },

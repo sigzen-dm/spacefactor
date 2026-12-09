@@ -13,8 +13,9 @@
 .sfh-dd { display: flex; align-items: stretch; }
 .sfh-dd > a svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
 .sfh-dd.open > a svg { transform: rotate(180deg); }
-.sfh-tel { font-size: 14px; color: #d4d4d4; text-decoration: none; white-space: nowrap; }
-.sfh-tel:hover { color: #fff; }
+.sfh-wa { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); transition: background .2s, color .2s; }
+.sfh-wa svg { width: 22px; height: 22px; fill: currentColor; }
+.sfh-wa:hover { background: #fff; color: #0a0a0a; }
 .sfh-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; border: 0; border-radius: 100px; background: none; color: #fff; font-weight: 500; font-size: 15px; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); transition: background .2s, color .2s; }
 .sfh-btn:hover { background: #fff; color: #0a0a0a; }
 .sfh-menu { display: none; margin-left: auto; min-height: 44px; padding: 0 20px; border: 0; border-radius: 100px; background: none; color: #fff; font-weight: 600; font-size: 14px; line-height: 1; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); }
@@ -48,9 +49,8 @@
 
 /* mobile menu */
 .sfh-mob { display: none; }
-@media (max-width: 1320px) { .sfh-tel { display: none; } }
 @media (max-width: 1060px) {
-  .sfh-nav, .sfh-tel, .sfh-in > .sfh-btn { display: none; }
+  .sfh-nav, .sfh-wa, .sfh-in > .sfh-btn { display: none; }
   .sfh-menu { display: inline-flex; align-items: center; }
   .sfh-brand img { width: 46px; height: 46px; }
   .sfh.open .sfh-mob { display: block; position: absolute; left: 0; right: 0; top: var(--sfh-h); max-height: calc(100vh - var(--sfh-h)); max-height: calc(100dvh - var(--sfh-h)); overflow-y: auto; overscroll-behavior: contain; padding: 6px 16px 22px; background: #0a0a0a; }
