@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { VideoEmbed } from "@/components/mk/VideoEmbed";
+import { Testimonials } from "@/components/mk/Testimonials";
 import { DevMarquee, PageHead, Pages, StayInTouch } from "@/components/mk/Parts";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getDevelopers, getProjects, getServices, getSiteSettings } from "@/lib/erp";
@@ -167,16 +167,18 @@ export default async function AboutPage() {
 
       <section className="sec soft" aria-labelledby="ab-say">
         <div className="wrap">
-          <div className="rv">
+          <div className="rv" style={{ marginBottom: 32 }}>
             <span className="eyebrow">Testimonials</span>
             <h2 id="ab-say">Hear it from our clients</h2>
             <p className="intro" style={{ marginTop: 14 }}>Press play to hear what working with Space Factor has been like, in their own words.</p>
           </div>
-          <div className="vids">
-            <VideoEmbed id="TslcbINPLvk" title="Customer experience and testimonial" vertical />
-            <VideoEmbed id="9hHVmkuMx6I" title="Gala Project testimonial" vertical />
-            <VideoEmbed id="j4OwbBJARKI" title="Experience with Space Factor" vertical />
-          </div>
+          <Testimonials
+            videos={[
+              { id: "TslcbINPLvk", title: "Customer experience and testimonial" },
+              { id: "9hHVmkuMx6I", title: "Gala Project testimonial" },
+              { id: "j4OwbBJARKI", title: "Experience with Space Factor" },
+            ]}
+          />
         </div>
       </section>
 
