@@ -27,7 +27,22 @@ export default async function LocalityPage({ params }: { params: Promise<{ local
   const here = areaCopy(l.slug, l.name);
   // Only localities that have a position on the map are pinned; the landmarks are the ones the site already lists for the area (no distances are invented).
   const pins = all.map((x) => ({ x, c: areaCopy(x.slug, x.name) })).filter((p) => p.c.x != null && p.c.y != null);
-  const before =
+  const about = here.about ? (
+    <section className="sec" aria-labelledby="area-about">
+      <div className="wrap" style={{ maxWidth: 860 }}>
+        <span className="eyebrow">About the area</span>
+        <h2 id="area-about" style={{ fontSize: "clamp(24px,2.6vw,34px)", maxWidth: "none" }}>{here.about.title}</h2>
+        {here.about.subtitle ? <p className="intro" style={{ marginTop: 10, fontWeight: 600 }}>{here.about.subtitle}</p> : null}
+        <div style={{ marginTop: 20 }}>
+          {here.about.paragraphs.map((p) => (
+            <p key={p} className="intro" style={{ marginBottom: 16 }}>{p}</p>
+          ))}
+        </div>
+        <p className="intro" style={{ marginTop: 22, fontWeight: 600, color: "var(--ink)" }}>{here.about.tagline}</p>
+      </div>
+    </section>
+  ) : null;
+  const facts =
     pins.length || here.near.length ? (
       <section className="sec">
         <div className="wrap split">
@@ -61,7 +76,7 @@ export default async function LocalityPage({ params }: { params: Promise<{ local
     ) : null;
   return (
     <Collection
-      before={before}
+      before={<>{about}{facts}</>}
       faqTitle={`${l.name} questions`}
       path={path}
       crumbs={[{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }, { name: l.name, path }]}

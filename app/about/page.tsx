@@ -30,6 +30,15 @@ const STEPS = [
   { t: "The next chapter", p: "We are excited to embark on the next chapter of growth, bringing more visionary projects to life and contributing positively to Ahmedabad\u2019s skyline." },
 ];
 
+/** From the client's About Us document. */
+const WHY: [string, string][] = [
+  ["15+ Years of Real Estate Experience", "Led by Ravi Agarwal’s extensive industry track record, we understand Ahmedabad property valuations, shifting micro-markets, and what makes a neighborhood hold lasting value."],
+  ["A Rewarded Realty Experience", "We focus on delivering well-informed decisions, smooth transactions, and lasting value, making every step of the journey truly rewarding for our clients."],
+  ["Advice Centered on Your Goals", "We start by understanding your budget, timeline, and priorities so every option you see is genuinely relevant to your needs in the city."],
+  ["Smooth Execution From Start to Finish", "From shortlisting properties and coordinating site visits to negotiations and paperwork, we stay involved at every step so you don’t have to second-guess the process."],
+  ["Straightforward & Transparent", "Real estate works best when expectations are clear. We focus on honest guidance, realistic assessments, and relationships that last well past handover."],
+];
+
 /**
  * Brief 6.7: the main trust (E-E-A-T) page. Items the client must still provide are marked, not invented.
  * Light title bar, a founder intro, four real facts, a photo band with three cards, the journey, the office photos,
@@ -55,19 +64,19 @@ export default async function AboutPage() {
         <div className="wrap ab-in">
           <div className="ab-ph rv">
             <figure>
-              <Image src="/images/about/founder.jpg" alt="Ravi Agrawal, Founder and CEO of Space Factor, seated at his desk" fill sizes="(max-width:900px) 90vw, 480px" priority style={{ objectPosition: "50% 20%" }} />
+              <Image src="/images/about/founder.jpg" alt="Ravi Agarwal, Founder and CEO of Space Factor, seated at his desk" fill sizes="(max-width:900px) 90vw, 480px" priority style={{ objectPosition: "50% 20%" }} />
             </figure>
             <div className="ab-qc">
               <p>&ldquo;15 years of shaping dreams and communities in Ahmedabad&rsquo;s vibrant real estate sector.&rdquo;</p>
-              <b>Ravi Agrawal</b>
+              <b>Ravi Agarwal</b>
               <span>Founder &amp; CEO</span>
             </div>
           </div>
           <div className="ab-tx rv">
             <span className="eyebrow">Who we are</span>
-            <h2 id="ab-h">Real estate advice you can check</h2>
-            <p>Space Factor is a real estate consultancy in South Bopal, Ahmedabad. We help buyers, owners, investors and developers with transparency and professionalism.</p>
-            <p>Prices are shared on request, and our RERA registration is public, so you can check us before you trust us.</p>
+            <h2 id="ab-h">More than just square footage</h2>
+            <p>At Space Factor, we believe finding the right property is about more than just square footage. It is about discovering a space where your life, family, or business can truly thrive.</p>
+            <p>Founded by Ravi Agarwal, Space Factor draws on more than 15 years of hands-on experience in the real estate industry. Over the past 15+ years, we have helped families, first-time buyers, business owners, and investors navigate Ahmedabad&rsquo;s evolving property market with clarity and confidence. Whether you are looking for a home that fits your lifestyle, a commercial address built for growth, or a high-potential long-term investment across the city&rsquo;s established and emerging corridors, our team approaches every deal with practical insight and straightforward advice.</p>
             <Link className="btn btn-k" href="#enquire">Talk to us</Link>
           </div>
         </div>
@@ -101,11 +110,26 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section className="sec soft" aria-labelledby="ab-why">
+        <div className="wrap split">
+          <div className="rv">
+            <span className="eyebrow">Why work with us</span>
+            <h2 id="ab-why">Why work with Space Factor in Ahmedabad</h2>
+          </div>
+          <ol className="ab-steps">
+            {WHY.map(([t, p], i) => (
+              <li key={t} className="ab-st rv"><span className="ab-n">{String(i + 1).padStart(2, "0")}</span><div><h3>{t}</h3><p>{p}</p></div></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="ab-j" aria-labelledby="ab-jh">
         <div className="wrap ab-jin">
           <div className="ab-jl rv">
             <span className="eyebrow">Our journey</span>
             <h2 id="ab-jh">How Space Factor got here</h2>
+            <p className="intro" style={{ margin: "18px 0 26px" }}>From our early roots in South Bopal to advisory across West Ahmedabad, our track record reflects years of trust, consistency, and local expertise. As a real estate consultant, we have guided clients and projects across notable milestones.</p>
             <figure>
               <Image src="/images/about/awards.jpg" alt="A Swati Super Partner certificate and an HR Group certificate of appreciation on a wooden cabinet" width={640} height={480} />
               <figcaption>Partner certificates in our office</figcaption>
@@ -130,7 +154,17 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec" aria-labelledby="ab-vis">
+        <div className="wrap split">
+          <div className="rv">
+            <span className="eyebrow">Our vision &amp; approach</span>
+            <h2 id="ab-vis">Buying, selling and investing, made rewarding</h2>
+          </div>
+          <p className="intro rv">We aim to make buying, selling, and investing in Ahmedabad real estate less overwhelming and far more rewarding. By combining seasoned market judgment with personal accountability, Space Factor delivers a truly rewarded realty experience from your first consultation to final handover.</p>
+        </div>
+      </section>
+
+      <section className="sec soft">
         <div className="wrap">
           <span className="eyebrow">Partner developers</span>
           <DevMarquee developers={developers} />

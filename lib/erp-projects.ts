@@ -193,6 +193,9 @@ export async function getProject(slug: string): Promise<Project | null> {
   return fromDetail(d, await cards());
 }
 
+/** Areas with a client-written page (lib/areas.ts) that may have no project in the ERP yet. */
+const EXTRA_AREAS = ["shilaj", "iskcon-ambli"];
+
 export async function getLocalities(): Promise<(Locality & { count: number })[]> {
   const found = new Map<string, { name: string; count: number; modified: string }>();
   for (const p of await cards()) {
@@ -202,6 +205,11 @@ export async function getLocalities(): Promise<(Locality & { count: number })[]>
       e.count += 1;
       if (p.modified > e.modified) e.modified = p.modified;
     } else found.set(p.locality.slug, { name: p.locality.name, count: 1, modified: p.modified });
+  }
+  // Areas the client wrote up are listed even before a project is added there.
+  for (const slug of EXTRA_AREAS) {
+    const m = mock.localities.find((x) => x.slug === slug);
+    if (m && !found.has(slug)) found.set(slug, { name: m.name, count: 0, modified: m.modified });
   }
   return [...found.entries()]
     .map(([slug, e]) => {

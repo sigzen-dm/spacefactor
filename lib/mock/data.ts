@@ -90,6 +90,24 @@ export const localities: Locality[] = [
     nearby: ["shela", "south-bopal"],
     modified: MODIFIED,
   },
+  {
+    slug: "shilaj",
+    name: "Shilaj",
+    city: "Ahmedabad",
+    intro: "Shilaj is an emerging residential and real estate destination in West Ahmedabad. Space Factor covers this area; projects will appear here as they are added.",
+    faqs: [],
+    nearby: ["south-bopal", "shela"],
+    modified: MODIFIED,
+  },
+  {
+    slug: "iskcon-ambli",
+    name: "ISKCON–Ambli",
+    city: "Ahmedabad",
+    intro: "ISKCON–Ambli is a prominent, rapidly developing real estate destination in West Ahmedabad. Space Factor covers this area; projects will appear here as they are added.",
+    faqs: [],
+    nearby: ["bopal-ambli", "south-bopal"],
+    modified: MODIFIED,
+  },
 ];
 
 /** Developer profiles are the text the client supplied. Where nothing was supplied, a plain one-line description is used. */
