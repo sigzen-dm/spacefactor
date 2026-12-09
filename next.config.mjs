@@ -3,7 +3,7 @@ import path from "node:path";
 const ERP = process.env.ERP_BASE_URL?.replace(/\/$/, "");
 // Where the project photos live: the Project API's server when set, otherwise the website API's server. Photos come back as /files/...
 // Only the address of the server (https://host) is used: the API address may be pasted with "/api/method/" on the end, and photos live at /files/ on the host itself.
-const originOf = (v?: string) => {
+const originOf = (v) => {
   if (!v) return undefined;
   try {
     return new URL(v).origin;
@@ -30,7 +30,7 @@ const csp = [
   "form-action 'self'",
 ].join("; ");
 
-const config: NextConfig = {
+const config = {
   // This folder is the whole project. Without this, a lockfile in a parent folder makes Next treat it as a monorepo, and the Netlify
   // server function then looks for the app under a nested path (which breaks when built on Windows).
   outputFileTracingRoot: path.resolve(process.cwd()),
@@ -41,7 +41,7 @@ const config: NextConfig = {
     // Cloudflare build (CF_BUILD=1): the site photos are small files in /public, so they are served as they are.
     unoptimized: process.env.CF_BUILD === "1",
     // Brief 11.4: allow only erp.<domain>/files/** as a remote image source.
-    remotePatterns: FILES ? [{ protocol: new URL(FILES).protocol.replace(":", "") as "https" | "http", hostname: new URL(FILES).hostname, pathname: "/files/**" }] : [],
+    remotePatterns: FILES ? [{ protocol: new URL(FILES).protocol.replace(":", ""), hostname: new URL(FILES).hostname, pathname: "/files/**" }] : [],
   },
   async rewrites() {
     // Old indexed image URLs (/files/...) keep working by being served from ERPNext.
