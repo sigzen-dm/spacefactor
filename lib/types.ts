@@ -75,6 +75,8 @@ export interface Developer {
   description: string;
   established?: number;
   website?: string;
+  /** Well-known projects of the developer, as supplied by the client (not the same as the projects Space Factor lists). */
+  key_projects?: string[];
   modified: string;
 }
 

@@ -219,10 +219,10 @@ export async function getLocality(slug: string): Promise<Locality | null> {
 }
 
 /** Partner developers whose logos the client supplied. Their logos are in /public/images/developers/<slug>.png. */
-const PARTNERS = ["gala", "hr-spaces", "safal", "goyal-and-co", "shivalik", "shilp", "sun"];
+const PARTNERS = ["gala", "goyal-and-co", "sun", "serenity-group", "palak-group", "siddhipriya-group", "gamara-buildcon-private-limited"];
 
 /** Developers that have a logo file in /public/images/developers. Any other developer shows a text mark until its logo is added here and in that folder. */
-const HAS_LOGO = new Set(["gala", "goyal-and-co", "hr-spaces", "kavisha-group", "safal", "sheladia", "shilp", "shivalik", "sun", "vishwanath-builders"]);
+const HAS_LOGO = new Set(["gala", "gamara-buildcon-private-limited", "goyal-and-co", "kavisha-group", "palak-group", "serenity-group", "sheladia", "siddhipriya-group", "sun", "vishwanath-builders"]);
 
 /** Developers shown in lists, the logo row and the sitemap: only those with a logo file. A project's developer link still opens its page (see getDeveloper). */
 export async function getDevelopers(): Promise<Developer[]> {
@@ -251,6 +251,7 @@ async function allDevelopers(): Promise<Developer[]> {
         logo: HAS_LOGO.has(slug) ? (m?.logo ?? `/images/developers/${slug}.png`) : "",
         description: m?.description ?? `${e.name} is a partner developer of Space Factor.`,
         established: m?.established,
+        key_projects: m?.key_projects,
         website: m?.website,
         modified: e.modified,
       };

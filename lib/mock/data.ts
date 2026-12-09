@@ -92,22 +92,55 @@ export const localities: Locality[] = [
   },
 ];
 
+/** Developer profiles are the text the client supplied. Where nothing was supplied, a plain one-line description is used. */
+const DEV_INFO: Record<string, Partial<Pick<Developer, "description" | "established" | "key_projects">>> = {
+  gala: {
+    description: "Gala Group is a leading real estate developer in Ahmedabad, creating thoughtfully designed residential and commercial spaces since 1994. With a legacy of transparency, honesty and perfection, Gala delivers quality developments that enhance lifestyles and create lasting value.",
+    established: 1994,
+  },
+  "goyal-and-co": {
+    description: "Goyal & Co. is one of Ahmedabad’s leading real estate developers, creating landmarks since 1971. With a legacy of excellence, innovation and transparency, the group has delivered 250+ projects across residential, commercial and township developments, shaping modern lifestyles and workspaces.",
+    established: 1971,
+  },
+  sun: {
+    description: "Sun Builders Group is one of Ahmedabad’s established real estate developers, with over 40 years of experience in creating quality residential and commercial spaces. Built on the values of Quality, Trust and Commitment, the group focuses on innovative architecture and lasting customer relationships.",
+  },
+  "vishwanath-builders": {
+    description: "Vishwanath Group is a renowned real estate developer committed to quality construction, innovative design and modern architecture. With a focus on excellence and customer satisfaction, Vishwanath creates thoughtfully designed residential and commercial spaces for better living and lasting value.",
+  },
+  "siddhipriya-group": {
+    description: "Siddhipriya Group is an Ahmedabad-based real estate developer, established in 2008, known for thoughtfully planned residential, retail and commercial developments, modern architecture and lifestyle-focused spaces. The group is associated with projects in South Bopal, Ghuma and Shela.",
+    established: 2008,
+    key_projects: ["Siddhipriya Imperial", "Siddhipriya Gracia", "Shree Lakshminarayan Residency"],
+  },
+  "gamara-buildcon-private-limited": {
+    description: "Gamara Buildcon is an Ahmedabad-based real estate developer focused on premium residential and commercial developments, modern architecture and thoughtfully designed spaces that offer quality living and lasting value. It is associated with projects in South Bopal and Shela.",
+    key_projects: ["Gamara Hills – Shela", "Gamara Iconic – South Bopal", "Gamara Capital – South Bopal", "Gamara Exotica – Shela"],
+  },
+  "palak-group": {
+    description: "Palak Group is a reputed real estate developer in Ahmedabad, with a legacy dating back to 1976. Founded by Shri Chhaganbhai P. Patel and led today by Jayesh C. Patel and Hitesh C. Patel, the group is known for quality construction, innovative architecture and thoughtfully designed residential and commercial spaces, built on trust and transparency.",
+    established: 1976,
+    key_projects: ["The Bellagio", "Palak Estrella", "Palak Prime"],
+  },
+};
+
 export const developers: Developer[] = [
   ["kavisha-group", "Kavisha Group"],
-  ["hr-spaces", "HR Spaces"],
   ["sheladia", "Sheladia"],
   ["gala", "Gala"],
   ["goyal-and-co", "Goyal & Co."],
-  ["safal", "Safal"],
   ["vishwanath-builders", "Vishwanath Builders"],
-  ["shivalik", "Shivalik"],
-  ["shilp", "Shilp"],
   ["sun", "Sun"],
+  ["serenity-group", "Serenity Group"],
+  ["palak-group", "Palak Group"],
+  ["siddhipriya-group", "Siddhipriya Group"],
+  ["gamara-buildcon-private-limited", "Gamara Buildcon"],
 ].map(([slug, name]) => ({
   slug,
   name,
   logo: `/images/developers/${slug}.png`,
   description: `${name} is a partner developer of Space Factor.`,
+  ...DEV_INFO[slug],
   modified: MODIFIED,
 }));
 
@@ -569,6 +602,6 @@ export const faqs: { q: string; a: string }[] = [
   { q: "What services does Space Factor offer?", a: "Buy and sell advisory, leasing, investment advisory and portfolio management, project consultancy for developers, property management and interior design." },
   { q: "How do I get the price of a project?", a: "Prices are shown on request. Call, WhatsApp or fill the enquiry form on any project page, and our team will share price details and the brochure." },
   { q: "Where is the Space Factor office?", a: "Space Factor is at 331–332, Gala Magnus, Safal Parisar Road, South Bopal, Ahmedabad 380058, Gujarat." },
-  { q: "Which developers does Space Factor work with?", a: "Partner developers include Gala, HR Spaces, Safal, Goyal & Co., Shivalik, Shilp, Sun, Kavisha Group and Vishwanath Builders. The full list is on the Developers page." },
+  { q: "Which developers does Space Factor work with?", a: "Partner developers include Gala, Goyal & Co., Sun, Serenity Group, Palak Group, Siddhipriya Group, Gamara Buildcon, Kavisha Group and Vishwanath Builders. The full list is on the Developers page." },
   { q: "Can Space Factor help developers?", a: "Yes. Space Factor offers project consultancy covering project viability, financial planning and sales execution." },
 ];

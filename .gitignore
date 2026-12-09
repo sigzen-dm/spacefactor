@@ -20,3 +20,5 @@ node_modules
 *.bak-*
 *.tsbuildinfo
 .claude
+
+.env*

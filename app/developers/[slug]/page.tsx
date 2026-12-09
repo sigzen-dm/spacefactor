@@ -24,6 +24,21 @@ export default async function DeveloperPage({ params }: { params: Promise<{ slug
   const path = `/developers/${d.slug}`;
   return (
     <Collection
+      before={
+        d.key_projects?.length ? (
+          <section className="sec">
+            <div className="wrap">
+              <span className="eyebrow">Key projects</span>
+              <h2 style={{ fontSize: "clamp(22px,2.3vw,30px)" }}>Well-known projects by {d.name}</h2>
+              <ul className="tags" style={{ marginTop: 22 }}>
+                {d.key_projects.map((k) => (
+                  <li key={k}><span className="kp">{k}</span></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null
+      }
       after={
         everyone.length > 1 ? (
           <section className="sec soft">
