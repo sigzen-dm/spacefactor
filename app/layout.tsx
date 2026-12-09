@@ -5,8 +5,8 @@ import { Header } from "@/components/layout/Header";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { Tracking } from "@/components/layout/Tracking";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { getLocalities, getProjects, getServices, getSiteSettings } from "@/lib/erp";
-import { cover, slugify, TYPE_PAGES } from "@/lib/format";
+import { getLocalities, getProjects, getPropertyTypes, getServices, getSiteSettings } from "@/lib/erp";
+import { cover, slugify } from "@/lib/format";
 import { organization, website } from "@/lib/schema";
 import { SITE_URL } from "@/lib/seo";
 import "./mk/base.css";
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0a0a0a", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [settings, localities, services, allProjects] = await Promise.all([getSiteSettings(), getLocalities(), getServices(), getProjects({ page_length: 100 })]);
-  const menuTypes = TYPE_PAGES.map((t) => {
+  const [settings, localities, services, allProjects, propertyTypes] = await Promise.all([getSiteSettings(), getLocalities(), getServices(), getProjects({ page_length: 100 }), getPropertyTypes()]);
+  const menuTypes = propertyTypes.map((t) => {
     const of = allProjects.items.filter((p) => slugify(p.type) === t.slug);
     return { slug: t.slug, label: t.label, count: of.length, img: of.map(cover).find(Boolean) ?? "" };
   });

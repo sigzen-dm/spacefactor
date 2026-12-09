@@ -1,3 +1,4 @@
+import { ContactPills } from "@/components/ui/ContactPills";
 import Link from "next/link";
 import { Pages } from "@/components/mk/Parts";
 import { getSiteSettings } from "@/lib/erp";
@@ -15,9 +16,9 @@ export default async function ThankYouPage() {
         <div className="wrap">
           <span className="eyebrow">Enquiry received</span>
           <h1>Thank you. We will call you soon.</h1>
-          <p>Our team will get back to you. You can also continue on WhatsApp or call {s.phone}.</p>
+          <p>Our team will get back to you. You can also call or message us on WhatsApp.</p>
           <div className="acts">
-            <a className="btn btn-k" href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener" data-event="whatsapp_click">Continue on WhatsApp</a>
+            <ContactPills phone={s.phone} phoneTel={s.phone_tel} whatsapp={s.whatsapp} />
             <Link className="btn btn-l" href="/projects">Browse projects</Link>
           </div>
         </div>

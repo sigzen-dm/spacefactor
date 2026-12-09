@@ -1,3 +1,4 @@
+import { ContactPills } from "@/components/ui/ContactPills";
 import Image from "next/image";
 import Link from "next/link";
 import { Faqs, DevMarquee, Pages } from "@/components/mk/Parts";
@@ -55,7 +56,7 @@ export default async function ServicesPage() {
             <p className="lead">Buy, sell, lease, invest, manage and furnish with one team in South Bopal. Pick a service to see how it works.</p>
             <div className="acts">
               <a className="btn btn-w" href="#svenq">Talk to us</a>
-              <a className="btn btn-o" href={`tel:${settings.phone_tel}`} data-event="call_click">{settings.phone}</a>
+              <ContactPills tone="dark" phone={settings.phone} phoneTel={settings.phone_tel} whatsapp={settings.whatsapp} waText="Hi, I'd like to know more about your services." />
             </div>
           </div>
         </div>
@@ -212,8 +213,7 @@ export default async function ServicesPage() {
             <h2 style={{ maxWidth: "14ch" }}>Tell us what you need</h2>
             <p className="intro" style={{ marginTop: 18 }}>Send a short note and the team will call you back, or reach us directly.</p>
             <ul className="clist" style={{ marginTop: 32 }}>
-              <li><small>Phone</small><a href={`tel:${settings.phone_tel}`}>{settings.phone}</a></li>
-              <li><small>WhatsApp</small><a href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("Hi, I'd like to know more about your services.")}`} target="_blank" rel="noopener">Message on WhatsApp</a></li>
+              <li><small>Phone</small><ContactPills phone={settings.phone} phoneTel={settings.phone_tel} whatsapp={settings.whatsapp} waText="Hi, I'd like to know more about your services." /></li>
               <li><small>Visit</small><span>{settings.address_line}, {settings.address_locality} {settings.postal_code}</span></li>
             </ul>
           </div>

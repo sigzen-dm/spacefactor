@@ -1,6 +1,7 @@
 import "server-only";
 import * as mock from "./mock/data";
 import { slugify, stripHtml, toStatus, toType } from "./erp-live";
+import { TYPE_PAGES } from "./format";
 import type { Developer, Locality, Project, ProjectFilters } from "./types";
 
 /**
@@ -174,6 +175,26 @@ export async function getProjects(f: ProjectFilters = {}): Promise<{ items: Proj
 export async function getFeatured(limit: number): Promise<Project[]> {
   const list = await get<unknown[]>("get_featured_projects", { limit }, ["projects"]);
   return arr(list).map((c, i) => fromCard(rec(c), i));
+}
+
+/**
+ * get_property_types: the property types the ERP offers (for example "Commercial", "Mixed Development", "Residential"). They feed the Projects
+ * menu and the type pages. The slug is the site's slug for the type, so it matches the type filter ("Mixed Development" is mixed-use).
+ */
+export async function getPropertyTypes(): Promise<{ slug: string; label: string }[] | null> {
+  const list = await get<unknown>("get_property_types", {}, ["projects", "types"]);
+  if (!list) return null;
+  const seen = new Set<string>();
+  const out: { slug: string; label: string }[] = [];
+  for (const name of strings(list)) {
+    const slug = slugify(toType(name));
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+    out.push({ slug, label: tidy(name) });
+  }
+  // Menu order of the site; types it has no page for yet go last.
+  const rank = (s: string) => (TYPE_PAGES.findIndex((t) => t.slug === s) + 1 || 99);
+  return out.sort((a, b) => rank(a.slug) - rank(b.slug));
 }
 
 /** get_filter_options: only values that at least one published project uses. Types and statuses are returned as the site's own slugs. */

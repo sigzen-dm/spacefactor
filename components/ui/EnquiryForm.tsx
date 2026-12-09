@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import type { EnquiryPayload } from "@/lib/types";
+import { WhatsAppIcon } from "@/components/ui/ContactPills";
 
 interface Props {
   title?: string;
@@ -145,7 +146,7 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
         <label className="consent"><input type="checkbox" name="consent" aria-invalid={!!errors.consent} /><span>{consentText}</span></label>
         {firstError ? <p role="alert" style={{ color: "#ffb4a8", fontSize: 13, margin: 0 }}>{firstError}</p> : null}
         <button className="btn btn-w" type="submit" disabled={busy}>{busy ? "Sending…" : "Request a call back"}</button>
-        <a className="btn btn-o" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp the team</a>
+        <a className="btn btn-o" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="noopener" data-event="whatsapp_click"><WhatsAppIcon />WhatsApp the team</a>
       </form>
     );
   }
@@ -283,7 +284,7 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
         </div>
         <div className="f-actions">
           <button type="submit" className="btn" disabled={busy}>{busy ? "Sending…" : "Request a call back"}</button>
-          <a className="btn line wa" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us</a>
+          <a className="btn line wa" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="noopener" data-event="whatsapp_click"><WhatsAppIcon />WhatsApp us</a>
         </div>
         {serverError ? <p className="f-ok show" role="alert">{serverError}</p> : null}
       </form>

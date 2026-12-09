@@ -1,3 +1,4 @@
+import { ContactPills } from "@/components/ui/ContactPills";
 import Link from "next/link";
 import { SHOW_BLOG } from "@/lib/flags";
 import type { SiteSettings } from "@/lib/types";
@@ -44,7 +45,7 @@ export function Footer({ s, localities, services }: { s: SiteSettings; localitie
           <div>
             <h4>Visit or call</h4>
             <Link href="/contact">{s.address_line}, {s.address_locality} {s.postal_code}</Link>
-            <a href={`tel:${s.phone_tel}`} data-event="call_click">{s.phone}</a>
+            <div style={{ margin: "6px 0 4px" }}><ContactPills tone="dark" phone={s.phone} phoneTel={s.phone_tel} whatsapp={s.whatsapp} /></div>
             <a href={`mailto:${s.email}`}>{s.email}</a>
             {s.social.facebook ? <a href={s.social.facebook} rel="noopener">Facebook</a> : null}
             {s.social.instagram ? <a href={s.social.instagram} rel="noopener">Instagram</a> : null}

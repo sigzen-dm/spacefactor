@@ -3,6 +3,7 @@ import * as mock from "./mock/data";
 import { articles } from "./mock/posts";
 import * as live from "./erp-live";
 import * as proj from "./erp-projects";
+import { TYPE_PAGES } from "./format";
 import type {
   Developer,
   EnquiryPayload,
@@ -69,6 +70,18 @@ export async function getFeaturedProjects(limit: number): Promise<Project[]> {
 
 /** Values for the project filters. Types and statuses are only set when the API says which ones are in use (otherwise show all). */
 export type FilterOptions = { types?: string[]; statuses?: string[]; configurations: string[] };
+/** The property types for the Projects menu and the type pages: from the ERP when connected, otherwise the site's own list. */
+export async function getPropertyTypes(): Promise<{ slug: string; label: string }[]> {
+  const fallback = TYPE_PAGES.map((t) => ({ slug: t.slug, label: t.label }));
+  if (!PROJECTS) return fallback;
+  try {
+    const list = await proj.getPropertyTypes();
+    return list && list.length ? list : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export async function getFilterOptions(): Promise<FilterOptions> {
   if (PROJECTS) return (await proj.getFilterOptions()) ?? { configurations: [] };
   return { configurations: [] };

@@ -1,3 +1,4 @@
+import { ContactPills } from "@/components/ui/ContactPills";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ServiceGraphic } from "@/components/services/ServiceGraphic";
@@ -80,7 +81,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <p className="lead">{s.intro}</p>
               <div className="acts">
                 <a className="btn btn-w" href="#enquire">Talk to us</a>
-                <a className="btn btn-o" href={`tel:${settings.phone_tel}`} data-event="call_click">{settings.phone}</a>
+                <ContactPills tone="dark" phone={settings.phone} phoneTel={settings.phone_tel} whatsapp={settings.whatsapp} />
               </div>
             </div>
             <div>
@@ -220,7 +221,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <span className="eyebrow">Questions</span>
               <h2 id="fq">Frequently asked questions</h2>
               <p>Short, direct answers about {s.title.toLowerCase()}. Still unsure? Call or message us.</p>
-              <a className="btn btn-l" href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us</a>
+              <ContactPills phone={settings.phone} phoneTel={settings.phone_tel} whatsapp={settings.whatsapp} />
             </header>
             <Faqs faqs={faqs} />
           </div>

@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
-import { getSitemapEntries } from "@/lib/erp";
+import { getPropertyTypes, getSitemapEntries } from "@/lib/erp";
 import { SHOW_BLOG } from "@/lib/flags";
-import { STATUS_PAGES, TYPE_PAGES } from "@/lib/format";
+import { STATUS_PAGES } from "@/lib/format";
 import { articles } from "@/lib/mock/posts";
 import { SITE_URL } from "@/lib/seo";
 
 /** Brief 8.3: generated from get_sitemap_entries (lastmod = the record's modified date), indexable 200 URLs only. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const entries = await getSitemapEntries();
+  const [entries, propertyTypes] = await Promise.all([getSitemapEntries(), getPropertyTypes()]);
   const pathFor: Record<string, (s: string) => string> = {
     project: (s) => `/projects/${s}`,
     locality: (s) => `/projects-in/${s}`,
@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statics = ["", "/projects", "/developers", "/services", ...(SHOW_BLOG ? ["/blog"] : []), "/about", "/contact", "/privacy-policy", "/terms"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date() }));
   const collections = [
     ...STATUS_PAGES.map((s) => `/projects/status/${s.slug}`),
-    ...TYPE_PAGES.map((t) => `/projects/type/${t.slug}`),
+    ...propertyTypes.map((t) => `/projects/type/${t.slug}`),
     ...(SHOW_BLOG ? articles.map((a) => `/blog/${a.slug}`) : []),
   ].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date() }));
   const seen = new Set<string>();

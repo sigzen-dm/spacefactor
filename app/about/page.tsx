@@ -1,3 +1,4 @@
+import { ContactPills } from "@/components/ui/ContactPills";
 import Image from "next/image";
 import Link from "next/link";
 import { Testimonials } from "@/components/mk/Testimonials";
@@ -197,7 +198,7 @@ export default async function AboutPage() {
           </div>
           <ul className="clist">
             <li><small>Office</small><span>{s.address_line}, {s.address_locality} {s.postal_code}</span></li>
-            <li><small>Phone</small><a href={`tel:${s.phone_tel}`}>{s.phone}</a></li>
+            <li><small>Phone</small><ContactPills phone={s.phone} phoneTel={s.phone_tel} whatsapp={s.whatsapp} /></li>
             <li><small>Email</small><a href={`mailto:${s.email}`}>{s.email}</a></li>
             <li><small>RERA</small><span>{s.agent_rera ? s.agent_rera : "Agent registration number to be added"}</span></li>
           </ul>

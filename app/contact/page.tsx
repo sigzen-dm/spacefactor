@@ -1,3 +1,4 @@
+import { ContactPills } from "@/components/ui/ContactPills";
 import { PageHead, Pages, StayInTouch } from "@/components/mk/Parts";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getProjects, getServices, getSiteSettings } from "@/lib/erp";
@@ -35,7 +36,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <p style={{ marginTop: 18 }}><a className="btn btn-k" href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener">Get directions</a></p>
           </div>
           <ul className="clist">
-            <li><small>Phone</small><a href={`tel:${s.phone_tel}`} data-event="call_click">{s.phone}</a></li>
+            <li><small>Phone</small><ContactPills phone={s.phone} phoneTel={s.phone_tel} whatsapp={s.whatsapp} /></li>
             <li><small>Email</small><a href={`mailto:${s.email}`}>{s.email}</a></li>
             <li><small>RERA</small><span>{s.agent_rera ? `GujRERA agent registration no.: ${s.agent_rera}` : "GujRERA agent registration no.: [client to provide]"}</span></li>
           </ul>

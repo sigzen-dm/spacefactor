@@ -16,10 +16,10 @@ export const STATUS_PAGES = [
   { slug: "upcoming", label: "Upcoming" },
 ] as const;
 
-/** The property types, in the order of the Projects menu. The slugs are the slugs of the ERP's property types ("Plotted" shows as Plots). */
+/** The property types the site knows pages for, in menu order. The Projects menu itself comes from the ERP (get_property_types); this is the fallback. The slugs are the slugs of the ERP's property types ("Plotted" shows as Plots). */
 export const TYPE_PAGES = [
   { slug: "residential", label: "Residential" },
-  { slug: "mixed-use", label: "Mix Development" },
+  { slug: "mixed-use", label: "Mixed Development" },
   { slug: "commercial", label: "Commercial" },
   { slug: "plotted", label: "Plots" },
   { slug: "weekend-villas", label: "Weekend Villas" },
