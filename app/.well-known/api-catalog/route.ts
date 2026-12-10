@@ -1,0 +1,7 @@
+import { apiCatalog } from "@/lib/agent-discovery";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  return new Response(JSON.stringify(apiCatalog()), { headers: { "Content-Type": "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\"", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=3600" } });
+}

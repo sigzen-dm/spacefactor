@@ -50,7 +50,7 @@ const config = {
       { source: "/", has: wantsMarkdown, destination: "/md" },
       // Pages only: not files (anything with a dot), nor /_next, /api, /files, /images or /md itself.
       { source: "/:path((?!md(?:/|$)|_next/|api/|files/|images/)[^.]+)", has: wantsMarkdown, destination: "/md/:path" },
-      { source: "/:slug(.+)\\.md", destination: "/md/:slug" },
+      { source: "/:slug((?!\\.well-known/).+)\\.md", destination: "/md/:slug" },
     ];
     // Old indexed image URLs (/files/...) keep working by being served from ERPNext.
     const files = FILES ? [{ source: "/files/:path*", destination: `${FILES}/files/:path*` }] : [];
@@ -81,6 +81,22 @@ const config = {
     return [
       // The same address gives HTML or Markdown depending on the Accept header, so caches must keep them apart.
       { source: "/:path*", headers: [{ key: "Vary", value: "Accept" }] },
+      // Tells agents where the machine-readable pieces are (RFC 8288 Link headers).
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: [
+              '</.well-known/api-catalog>; rel="api-catalog"',
+              '</.well-known/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json"',
+              '</llms.txt>; rel="describedby"; type="text/markdown"',
+              '</.well-known/agent-skills/index.json>; rel="https://agentskills.io/rel/index"',
+              '</sitemap.xml>; rel="sitemap"',
+            ].join(", "),
+          },
+        ],
+      },
       {
         source: "/:path*",
         headers: isProd
