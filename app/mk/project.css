@@ -198,6 +198,7 @@
 .mk-proj .f2{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .mk-proj .consent{ display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #cfcfcf; }
 .mk-proj .consent input{ width: 20px; height: 20px; margin-top: 1px; accent-color: var(--orange); flex: none; }
+.mk-proj .consent input[aria-invalid="true"]{ outline: 2px solid #ffb4a8; outline-offset: 2px; }
 .mk-proj .form .btn-w{ width: 100%; }
 .mk-proj .sent{ font-size: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.1); }
 .mk-proj .rel{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
