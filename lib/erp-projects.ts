@@ -2,7 +2,7 @@ import "server-only";
 import * as mock from "./mock/data";
 import { slugify, stripHtml, toStatus, toType } from "./erp-live";
 import { TYPE_PAGES } from "./format";
-import type { Developer, Locality, Project, ProjectFilters } from "./types";
+import type { Developer, EnquiryPayload, Locality, Project, ProjectFilters } from "./types";
 
 /**
  * Data layer for the Space Factor Project API (docs: "Space Factor Project API Documentation.pdf", Nov 28, 2026).
@@ -307,4 +307,66 @@ export async function legacyProjectRedirects(): Promise<{ from: string; to: stri
     { from: p.slug, to: `/projects/${p.slug}` },
     { from: p.name.toLowerCase(), to: `/projects/${p.slug}` },
   ]);
+}
+
+
+/* ------------------------------ enquiries ------------------------------ */
+
+/** The Lead Source the ERP should show for website enquiries. The ERP has no "Website" source yet, so it is left empty unless LEAD_SOURCE is set. */
+const LEAD_SOURCE = process.env.LEAD_SOURCE?.trim();
+
+/**
+ * Saves a website enquiry in the ERP as a Lead, with Frappe's own insert method (POST /api/method/frappe.client.insert).
+ * Every field of the form is kept: the ones the Lead has a field for go there, the rest are written into its message.
+ * Called only from the Next.js server, so the ERP key and secret never reach the browser.
+ */
+export async function createLead(p: EnquiryPayload): Promise<{ ok: boolean; lead?: string; error?: string }> {
+  // The Lead links to the project by its ERP name, which is what get_projects returns as "name" (the site shows it tidied).
+  let property: string | undefined;
+  let projectLabel = p.project;
+  if (p.project) {
+    const key = p.project.trim().toLowerCase();
+    const r = await get<R>("get_projects", {}, ["projects"]);
+    const hit = arr(r?.projects).map(rec).find((c) => str(c.slug).toLowerCase() === key || str(c.name).toLowerCase() === key || tidy(str(c.name)).toLowerCase() === key);
+    if (hit) {
+      property = str(hit.name);
+      projectLabel = tidy(str(hit.name));
+    }
+  }
+  const digits = p.mobile.replace(/\D/g, "").slice(-10);
+  const notes = [
+    p.message,
+    "--- Website enquiry ---",
+    `Enquiry type: ${p.enquiry_type}`,
+    projectLabel && `Project: ${projectLabel}`,
+    p.service && `Service: ${p.service}`,
+    p.article && `Article: ${p.article}`,
+    p.preferred_time && `Preferred call time: ${p.preferred_time}`,
+    `Consent to be contacted: ${p.consent ? "Yes" : "No"}`,
+    p.landing_page && `Page: ${p.landing_page}`,
+    p.referrer && `Came from: ${p.referrer}`,
+    [p.utm_source, p.utm_medium, p.utm_campaign].filter(Boolean).length ? `UTM: ${[p.utm_source, p.utm_medium, p.utm_campaign].filter(Boolean).join(" / ")}` : "",
+  ].filter(Boolean).join("\n");
+  const doc: Record<string, unknown> = {
+    doctype: "Lead",
+    status: "Lead",
+    first_name: p.name,
+    custom_full_name: p.name,
+    mobile_no: `+91${digits}`,
+    custom_contact_number: `+91${digits}`,
+    whatsapp_no: `+91${digits}`,
+    request_type: p.enquiry_type === "General" || p.enquiry_type === "Blog" ? "Request for Information" : "Product Enquiry",
+    message: notes,
+    custom_requirement_details: [p.enquiry_type, projectLabel ?? p.service].filter(Boolean).join(": ").slice(0, 140),
+  };
+  if (p.email) doc.email_id = p.email;
+  if (property) doc.custom_property_name = property;
+  if (LEAD_SOURCE) doc.source = LEAD_SOURCE;
+
+  const headers: Record<string, string> = { Accept: "application/json", "Content-Type": "application/json" };
+  if (KEY && SECRET) headers.Authorization = `token ${KEY}:${SECRET}`;
+  const res = await fetch(new URL("/api/method/frappe.client.insert", BASE), { method: "POST", headers, body: JSON.stringify({ doc }), cache: "no-store" });
+  const json = (await res.json().catch(() => ({}))) as { message?: { name?: string }; exc_type?: string };
+  if (!res.ok) throw new Error(`ERP insert failed: ${res.status} ${json.exc_type ?? ""}`.trim());
+  return { ok: true, lead: json.message?.name };
 }

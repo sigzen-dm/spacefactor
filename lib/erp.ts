@@ -166,6 +166,7 @@ export async function legacyProjectRedirects(): Promise<{ from: string; to: stri
 /** Creates (or updates) a Lead. Called only from the Next.js server (brief 10.4 and 10.6). */
 export async function createEnquiry(payload: EnquiryPayload): Promise<{ ok: boolean; lead?: string; error?: string }> {
   if (LIVE) return live.createEnquiry(payload);
+  if (PROJECTS) return proj.createLead(payload); // the ERP's insert method, saved as a Lead
   // Local development: keep enquiries in a JSON-lines file instead of ERPNext.
   const line = JSON.stringify({ ...payload, source: "Website", created: new Date().toISOString() }) + "\n";
   try {
