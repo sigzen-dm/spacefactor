@@ -24,7 +24,7 @@ const csp = [
   "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://maps.gstatic.com https://maps.googleapis.com" + (FILES ? ` ${FILES}` : ""),
   "font-src 'self' data:",
   "connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://*.clarity.ms",
-  "frame-src https://challenges.cloudflare.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com",
+  "frame-src https://challenges.cloudflare.com https://www.google.com https://www.youtube.com",
   ...(frameable ? [] : ["frame-ancestors 'none'"]),
   "base-uri 'self'",
   "form-action 'self'",

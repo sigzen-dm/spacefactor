@@ -1,7 +1,6 @@
 import { ContactPills } from "@/components/ui/ContactPills";
 import Image from "next/image";
 import Link from "next/link";
-import { Testimonials } from "@/components/mk/Testimonials";
 import { DevMarquee, PageHead, Pages, StayInTouch } from "@/components/mk/Parts";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getDevelopers, getProjects, getServices, getSiteSettings } from "@/lib/erp";
@@ -166,24 +165,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="sec soft" aria-labelledby="ab-say">
-        <div className="wrap">
-          <div className="rv" style={{ marginBottom: 32 }}>
-            <span className="eyebrow">Testimonials</span>
-            <h2 id="ab-say">Hear it from our clients</h2>
-            <p className="intro" style={{ marginTop: 14 }}>Press play to hear what working with Space Factor has been like, in their own words.</p>
-          </div>
-          <Testimonials
-            videos={[
-              { id: "TslcbINPLvk", title: "Customer experience and testimonial" },
-              { id: "9hHVmkuMx6I", title: "Gala Project testimonial" },
-              { id: "j4OwbBJARKI", title: "Experience with Space Factor" },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section className="sec">
+      <section className="sec soft">
         <div className="wrap">
           <span className="eyebrow">Partner developers</span>
           <DevMarquee developers={developers} />
