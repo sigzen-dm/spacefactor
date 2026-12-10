@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <div className="mk-proj">
       <section className="hero" id="top">
         <div className="hero-bg">
-          {img ? <Image src={img} alt={`${p.name} project visual, artistic impression`} fill priority sizes="100vw" /> : <div className="ph-bg"><b>{p.name}</b><span>Project photo pending</span></div>}
+          {img ? <Image src={img} alt={`${p.name} project visual, artistic impression`} fill priority quality={85} sizes="100vw" /> : <div className="ph-bg"><b>{p.name}</b><span>Project photo pending</span></div>}
         </div>
         <div className="wrap hero-in">
           <div>

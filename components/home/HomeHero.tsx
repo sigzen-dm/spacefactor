@@ -82,7 +82,7 @@ export function HomeHero({ slides, localities, types, statuses }: Props) {
         <div className="hero-media" role="group" aria-label="Featured projects">
           <div className="hm-slides">
             {slides.map((s, k) => (
-              <Image key={s.slug} className={k === i ? "on" : undefined} src={s.img} alt={`Artistic impression of ${s.name}`} fill priority={k === 0} sizes="(max-width: 900px) 100vw, 50vw" />
+              <Image key={s.slug} className={k === i ? "on" : undefined} src={s.img} alt={`Artistic impression of ${s.name}`} fill priority={k === 0} quality={85} sizes="100vw" />
             ))}
           </div>
           <div className="hm-shade" aria-hidden="true" />

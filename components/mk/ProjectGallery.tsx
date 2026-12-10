@@ -104,7 +104,7 @@ export function ProjectGallery({ photos, name }: { photos: Photo[]; name: string
               </button>
             ) : null}
             <div className="plb-im">
-              <Image key={cur.url} src={cur.url} alt={cur.alt} fill sizes="100vw" priority />
+              <Image key={cur.url} src={cur.url} alt={cur.alt} fill sizes="100vw" quality={85} priority />
             </div>
             {n > 1 ? (
               <button type="button" className="plb-a plb-nx" onClick={() => step(1)} aria-label="Next photo">

@@ -38,6 +38,8 @@ const config = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
+    // 75 is the default; 85 is used for the large hero and gallery photos so they stay sharp.
+    qualities: [75, 85],
     // Brief 11.4: allow only erp.<domain>/files/** as a remote image source.
     remotePatterns: FILES ? [{ protocol: new URL(FILES).protocol.replace(":", ""), hostname: new URL(FILES).hostname, pathname: "/files/**" }] : [],
   },

@@ -73,7 +73,7 @@ export function ProjectScene({ img, alt, steps }: { img: string; alt: string; st
   return (
     <section className="scene" id="scene" aria-label="Project details" ref={scene}>
       <div className="sticky">
-        <div className="frame">{img ? <Image src={img} alt={alt} fill sizes="100vw" /> : null}</div>
+        <div className="frame">{img ? <Image src={img} alt={alt} fill sizes="100vw" quality={85} /> : null}</div>
         <nav className="side" id="side" aria-label="Project sections">
           {steps.map((s, i) => (
             <a key={s.k} href="#scene" className={i === 0 ? "on" : undefined}>{s.k}</a>

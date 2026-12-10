@@ -29,7 +29,7 @@
 .mk-proj .hero .ph-bg b{ display: none; }
 .mk-proj .hero .ph-bg{ place-content: start end; text-align: right; padding: 190px 24px 0; }
 .mk-proj .ph-bg span{ font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6a6a6a; }
-@keyframes mk-proj-drift{ from { transform: scale(1.03); } to { transform: scale(1.1) translate(-1%, -1%); } }
+@keyframes mk-proj-drift{ from { transform: scale(1); } to { transform: scale(1.04) translate(-.5%, -.5%); } }
 .mk-proj .hero::before{ content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.5) 40%, rgba(10,10,10,.35) 100%); }
 .mk-proj .hero-in{ display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: end; padding-block: 150px 56px; }
 .mk-proj .crumb{ font-size: 14px; color: #d6d6d6; }
