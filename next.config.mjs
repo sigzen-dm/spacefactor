@@ -38,8 +38,6 @@ const config = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
-    // Cloudflare build (CF_BUILD=1): the site photos are small files in /public, so they are served as they are.
-    unoptimized: process.env.CF_BUILD === "1",
     // Brief 11.4: allow only erp.<domain>/files/** as a remote image source.
     remotePatterns: FILES ? [{ protocol: new URL(FILES).protocol.replace(":", ""), hostname: new URL(FILES).hostname, pathname: "/files/**" }] : [],
   },
@@ -74,9 +72,9 @@ const config = {
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       ...(frameable ? [] : [{ key: "X-Frame-Options", value: "DENY" }]),
-      // The Cloudflare build is a demo on sample data, and so is any build with SITE_NOINDEX=1 (e.g. Netlify before the domain
+      // Any build with SITE_NOINDEX=1 (e.g. a preview before the domain
       // is switched): keep it out of search engines. Remove SITE_NOINDEX when the real domain goes live.
-      ...(process.env.CF_BUILD === "1" || process.env.SITE_NOINDEX === "1" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+      ...(process.env.SITE_NOINDEX === "1" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
     ];
     return [
       // The same address gives HTML or Markdown depending on the Accept header, so caches must keep them apart.
