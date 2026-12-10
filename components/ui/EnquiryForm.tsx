@@ -22,7 +22,7 @@ interface Props {
   initial?: string;
 }
 
-type Errors = Partial<Record<"name" | "mobile" | "email" | "consent", string>>;
+type Errors = Partial<Record<"name" | "mobile" | "email" | "interest" | "consent", string>>;
 
 function readUtm() {
   try {
@@ -52,6 +52,8 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
     if (get("name").length < 2) errs.name = "Please enter your name.";
     if (!/^(\+?91[\-\s]?)?[6-9]\d{9}$/.test(get("mobile").replace(/[\s\-]/g, ""))) errs.mobile = "Please enter a valid Indian mobile number.";
     if (get("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(get("email"))) errs.email = "Please enter a valid email address.";
+    // The contact form ("st") has no general option: one service or project must be chosen.
+    if (variant === "st" && !get("interest")) errs.interest = "Please select a service or a project.";
     if (!f.get("consent")) errs.consent = "Please tick the box so we can contact you.";
     setErrors(errs);
     setServerError("");
@@ -67,7 +69,7 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
       email: get("email") || undefined,
       message: get("message") || undefined,
       preferred_time: get("time") || undefined,
-      enquiry_type: enquiryType,
+      enquiry_type: variant === "st" ? (projects.includes(chosen) ? "Project Enquiry" : "Service") : enquiryType,
       project: project ?? (projects.includes(chosen) ? chosen : undefined),
       service: service ?? (services.includes(chosen) ? chosen : undefined),
       consent: true,
@@ -100,7 +102,10 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
   const consentText = (
     <>I agree to be contacted by Space Factor about my enquiry. See the <Link href="/privacy-policy">Privacy Policy</Link>.</>
   );
-  const firstError = errors.name || errors.mobile || errors.email || errors.consent || serverError;
+  const firstError = errors.name || errors.mobile || errors.email || errors.interest || errors.consent || serverError;
+  // On the project form the tick-box message sits next to the box, so the general message leaves it out.
+  const topError = errors.name || errors.mobile || errors.email || serverError;
+  const star = <span aria-hidden="true" style={{ color: "#e87722" }}> *</span>;
 
   if (variant === "st") {
     return (
@@ -114,13 +119,13 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
           <label className="st-f"><span>Mobile</span><input name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" aria-invalid={!!errors.mobile} /></label>
         </div>
         <label className="st-f"><span>Email <small>(optional)</small></span><input name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} /></label>
-        <select name="interest" aria-label="I am interested in" value={interest} onChange={(e) => setInterest(e.target.value)}>
-          <option value="">General enquiry</option>
-          <optgroup label="Projects">{projects.map((x) => <option key={x}>{x}</option>)}</optgroup>
+        <select name="interest" aria-label="I am interested in (required)" aria-required="true" aria-invalid={!!errors.interest} value={interest} onChange={(e) => setInterest(e.target.value)}>
+          <option value="" disabled>Select a service or project *</option>
           <optgroup label="Services">{services.map((x) => <option key={x}>{x}</option>)}</optgroup>
+          <optgroup label="Projects">{projects.map((x) => <option key={x}>{x}</option>)}</optgroup>
         </select>
         <label className="st-f"><span>Message <small>(optional)</small></span><textarea name="message" /></label>
-        <label className="st-ok"><input type="checkbox" name="consent" aria-invalid={!!errors.consent} /><span>{consentText}</span></label>
+        <label className="st-ok"><input type="checkbox" name="consent" aria-required="true" aria-invalid={!!errors.consent} /><span>{consentText}{star}</span></label>
         {ferr(firstError)}
         <button className="st-btn" type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
       </form>
@@ -143,8 +148,9 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
             {projects.map((x) => <option key={x}>{x}</option>)}
           </select>
         </div>
-        <label className="consent"><input type="checkbox" name="consent" aria-invalid={!!errors.consent} /><span>{consentText}</span></label>
-        {firstError ? <p role="alert" style={{ color: "#ffb4a8", fontSize: 13, margin: 0 }}>{firstError}</p> : null}
+        <label className="consent"><input type="checkbox" name="consent" aria-required="true" aria-invalid={!!errors.consent} /><span>{consentText}{star}</span></label>
+        {errors.consent ? <p role="alert" style={{ color: "#ffb4a8", fontSize: 13, fontWeight: 600, margin: 0 }}>{errors.consent}</p> : null}
+        {topError ? <p role="alert" style={{ color: "#ffb4a8", fontSize: 13, margin: 0 }}>{topError}</p> : null}
         <button className="btn btn-w" type="submit" disabled={busy}>{busy ? "Sending…" : "Request a call back"}</button>
         <a className="btn btn-o" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="noopener" data-event="whatsapp_click"><WhatsAppIcon />WhatsApp the team</a>
       </form>
