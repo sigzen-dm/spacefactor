@@ -44,8 +44,17 @@ const config = {
     remotePatterns: FILES ? [{ protocol: new URL(FILES).protocol.replace(":", ""), hostname: new URL(FILES).hostname, pathname: "/files/**" }] : [],
   },
   async rewrites() {
+    // Markdown for AI agents: "Accept: text/markdown" on any page, or a page address ending in .md, is answered by app/md.
+    const wantsMarkdown = [{ type: "header", key: "accept", value: ".*text/markdown.*" }];
+    const markdown = [
+      { source: "/", has: wantsMarkdown, destination: "/md" },
+      // Pages only: not files (anything with a dot), nor /_next, /api, /files, /images or /md itself.
+      { source: "/:path((?!md(?:/|$)|_next/|api/|files/|images/)[^.]+)", has: wantsMarkdown, destination: "/md/:path" },
+      { source: "/:slug(.+)\\.md", destination: "/md/:slug" },
+    ];
     // Old indexed image URLs (/files/...) keep working by being served from ERPNext.
-    return FILES ? [{ source: "/files/:path*", destination: `${FILES}/files/:path*` }] : [];
+    const files = FILES ? [{ source: "/files/:path*", destination: `${FILES}/files/:path*` }] : [];
+    return { beforeFiles: markdown, afterFiles: files, fallback: [] };
   },
   async redirects() {
     return [
@@ -70,6 +79,8 @@ const config = {
       ...(process.env.CF_BUILD === "1" || process.env.SITE_NOINDEX === "1" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
     ];
     return [
+      // The same address gives HTML or Markdown depending on the Accept header, so caches must keep them apart.
+      { source: "/:path*", headers: [{ key: "Vary", value: "Accept" }] },
       {
         source: "/:path*",
         headers: isProd
