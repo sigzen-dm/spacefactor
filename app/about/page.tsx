@@ -50,10 +50,10 @@ export default async function AboutPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "About", path: "/about" }];
   const headCrumbs = crumbs.map((c) => ({ name: c.name, href: c.path }));
   const facts = [
-    { v: "15+", l: "Years in Ahmedabad" },
-    { v: String(s.trust.developers), l: "Partner developers" },
-    { v: String(s.trust.localities), l: "Localities covered" },
-    { v: "RERA", l: s.agent_rera ? "Registered agent" : "Number to be added" },
+    { v: "15+", l: "Years in Ahmedabad", href: "#journey" },
+    { v: String(s.trust.developers), l: "Partner developers", href: "/developers" },
+    { v: String(s.trust.localities), l: "Localities covered", href: "/#localities" },
+    { v: "RERA", l: s.agent_rera ? "Registered agent" : "Number to be added", href: "#verify" },
   ];
   const names = developers.slice(0, 3).map((d) => d.name);
   const devLine = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] ?? "";
@@ -87,7 +87,7 @@ export default async function AboutPage() {
         <div className="wrap">
           <ul className="rv">
             {facts.map((f) => (
-              <li key={f.l}><b>{f.v}</b><span>{f.l}</span></li>
+              <li key={f.l}><Link href={f.href}><b>{f.v}</b><span>{f.l}</span></Link></li>
             ))}
           </ul>
         </div>
@@ -125,7 +125,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="ab-j" aria-labelledby="ab-jh">
+      <section className="ab-j" id="journey" aria-labelledby="ab-jh">
         <div className="wrap ab-jin">
           <div className="ab-jl rv">
             <span className="eyebrow">Our journey</span>
@@ -172,7 +172,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="sec soft">
+      <section className="sec soft" id="verify">
         <div className="wrap two-col">
           <div>
             <span className="eyebrow">Visit and verify</span>

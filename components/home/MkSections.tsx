@@ -14,10 +14,10 @@ export function TrustStrip({ s, developers, localities, projects }: { s: SiteSet
   return (
     <section className="trust" aria-label="Space Factor at a glance">
       <div className="wrap trust-row">
-        <div><b>{developers}</b><span>Partner developers</span></div>
-        <div><b>{localities}</b><span>Localities covered</span></div>
-        <div><b>{projects}</b><span>Projects listed</span></div>
-        {s.agent_rera ? <div><b>RERA</b><span>Registered agent</span></div> : null}
+        <Link className="tc" href="/developers"><b>{developers}</b><span>Partner developers</span></Link>
+        <Link className="tc" href="#localities"><b>{localities}</b><span>Localities covered</span></Link>
+        <Link className="tc" href="/projects"><b>{projects}</b><span>Projects listed</span></Link>
+        {s.agent_rera ? <Link className="tc" href="/about#verify"><b>RERA</b><span>Registered agent</span></Link> : null}
       </div>
     </section>
   );
