@@ -77,7 +77,18 @@ const AM_WORDS: [RegExp, string][] = [
   [/drink/i, "Drinking Water"], [/sewage|drain/i, "Disposal of sewage Water"], [/solar|renewable|energy/i, "Renewable Energy"],
   [/water/i, "Water Supply"], [/road|street/i, "Road"], [/laundry|wash/i, "Laundry Unit"],
 ];
-const amIcon = (a: string): string => AM[a] ?? AM[AM_WORDS.find(([re]) => re.test(a))?.[1] ?? ""] ?? SI.Amenities;
+const amKey = (a: string): string => (AM[a] ? a : AM_WORDS.find(([re]) => re.test(a))?.[1] ?? "");
+const amIcon = (a: string): string => AM[amKey(a)] ?? SI.Amenities;
+/** Each kind of amenity has its own soft colour (water blue, greenery green, safety red and so on). */
+const TONE: Record<string, string> = {
+  Pool: "blue", "Drinking Water": "blue", "Water Supply": "blue", "Water Conservation": "blue", "Laundry Unit": "blue",
+  "Disposal of sewage Water": "teal", "Closed Car Parking": "teal",
+  Garden: "green", "Renewable Energy": "green",
+  Gym: "violet", Security: "indigo", "Fire Safety": "red", "BBQ Area": "red",
+  "Children Park": "amber", "Power Backup": "amber",
+  "Community Hall": "rose", Lift: "slate", Elevator: "slate", Road: "slate",
+};
+const amTone = (a: string): string => TONE[amKey(a)] ?? "slate";
 
 /**
  * Brief 6.3: the most important template. Everything on this page comes from the project API (name, area, developer, type, status,
@@ -187,7 +198,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <div className="s-head"><span className="kicker">Amenities</span><h2>What the project offers</h2></div>
                 <ul className="agrid">
                   {p.amenities.map((a) => (
-                    <li key={a}><span className="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={amIcon(a)} /></svg></span>{a}</li>
+                    <li key={a}><span className={`ai t-${amTone(a)}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={amIcon(a)} /></svg></span>{a}</li>
                   ))}
                 </ul>
               </section>
@@ -271,14 +282,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
             {p.developer ? (
               <section className="blk" id="developer">
-                <div className="devc">
-                  <span className="devm" aria-hidden="true">{p.developer.name.trim().charAt(0).toUpperCase()}</span>
+                <div className="s-head"><span className="kicker">Developer</span><h2>{p.developer.name}</h2></div>
+                <div className="devb">
                   <div>
-                    <small>Developer</small>
-                    <h2>{p.developer.name}</h2>
                     <p>{devCount} {devCount === 1 ? "project" : "projects"} with Space Factor.</p>
+                    <Link className="link2" href={`/developers/${p.developer.slug}`}>View developer page</Link>
                   </div>
-                  <Link className="btn btn-white" href={`/developers/${p.developer.slug}`}>View developer page</Link>
                 </div>
               </section>
             ) : null}
