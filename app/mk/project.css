@@ -215,12 +215,15 @@
 .mk-proj .btn-line2{ background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .mk-proj .btn-line2:hover{ background: var(--ink); color: #fff; }
 .mk-proj .facts{ background: #fff; color: var(--ink); padding-block: 32px; }
-.mk-proj .fgrid{ display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--line); }
-.mk-proj .fgrid div{ padding: 16px 22px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
-.mk-proj .fgrid div:nth-child(4n){ border-right: 0; }
-.mk-proj .fgrid div:nth-child(4n+1){ padding-left: 0; }
+.mk-proj .fgrid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0; border-top: 1px solid var(--line); overflow: hidden; }
+.mk-proj .fgrid div{ padding: 16px 22px; border-bottom: 1px solid var(--line); box-shadow: -1px 0 0 var(--line); }
 .mk-proj .fgrid dt{ font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
-.mk-proj .fgrid dd{ margin: 4px 0 0; font-size: 17px; font-weight: 600; }
+.mk-proj .fgrid div{ min-width: 0; }
+.mk-proj .fgrid dd{ margin: 4px 0 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.mk-proj .fgrid dd a{ color: inherit; text-decoration: none; }
+.mk-proj .fgrid dd a::after{ content: " \2192"; opacity: .45; transition: opacity .2s, transform .2s; display: inline-block; }
+.mk-proj .fgrid dd a:hover{ color: var(--orange); }
+.mk-proj .fgrid dd a:hover::after{ opacity: 1; transform: translateX(3px); }
 .mk-proj .tbs{ font-style: italic; font-weight: 500; color: #7d7d7d; }
 .mk-proj table{ font: inherit; color: inherit; }
 .mk-proj .thi .gp, .mk-proj .rc .gp{ display: grid; place-content: center; gap: 6px; height: 100%; padding: 16px; text-align: center; background: repeating-linear-gradient(135deg, #f0f0f0 0 14px, #e6e6e6 14px 28px); color: var(--ink); }
@@ -293,11 +296,9 @@
 .mk-proj .tbar{ overflow-x: auto; }
 .mk-proj .enq{ position: static; }
 .mk-proj .agrid{ grid-template-columns: repeat(3, 1fr); }
-.mk-proj .fgrid{ grid-template-columns: repeat(2, 1fr); }
-.mk-proj .fgrid div:nth-child(4n){ border-right: 1px solid var(--line); }
-.mk-proj .fgrid div:nth-child(2n){ border-right: 0; }
-.mk-proj .fgrid div:nth-child(4n+1){ padding-left: 22px; }
-.mk-proj .fgrid div:nth-child(2n+1){ padding-left: 0; }}
+.mk-proj .fgrid{ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.mk-proj .fgrid div{ padding: 14px 16px; }
+.mk-proj .fgrid dd{ font-size: 15px; }}
 @media (max-width: 760px){.mk-proj .tgrid{ grid-template-columns: 1fr 1fr; }
 .mk-proj .agrid{ grid-template-columns: 1fr 1fr; }
 .mk-proj .lay{ padding-block: 48px 8px; }

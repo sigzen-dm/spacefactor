@@ -75,14 +75,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     p.map_url || (hasAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.address.line}, Ahmedabad ${p.address.pincode}`)}` : "");
   const details = p.details_html ? sanitizeHtml(p.details_html) : "";
   const ready = p.status === "Ready to Move";
-  const type = p.configurations.length ? p.type : p.summary_type;
-  const facts: [string, string][] = [
-    ["Status", p.status],
-    ["Type", type],
-    ...(p.configurations.length ? ([["Configurations", p.configurations.map((c) => c.unit_type).join(", ")]] as [string, string][]) : []),
-    ["Locality", where],
-    ...(p.developer ? ([["Developer", p.developer.name]] as [string, string][]) : []),
-    ...(p.rera_number ? ([["RERA number", p.rera_number]] as [string, string][]) : []),
+  // The strip shows only what the hero does not (the hero already has status, type, locality, developer and price).
+  // Tiles that point to a section on this page carry a link to it.
+  const f = p.facts ?? {};
+  const facts: { k: string; v: string; href?: string }[] = [
+    ...(p.configurations.length ? [{ k: "Configurations", v: p.configurations.map((c) => c.unit_type).join(", ") }] : []),
+    ...(p.possession ? [{ k: "Possession", v: p.possession }] : []),
+    ...(f.land_area ? [{ k: "Land area", v: f.land_area }] : []),
+    ...(f.towers ? [{ k: "Towers", v: String(f.towers) }] : []),
+    ...(f.units ? [{ k: "Units", v: String(f.units) }] : []),
+    ...(f.floors ? [{ k: "Floors", v: String(f.floors) }] : []),
+    ...(p.rera_number ? [{ k: "RERA number", v: p.rera_number, ...(p.rera_url ? { href: p.rera_url } : {}) }] : []),
+    ...(p.amenities.length ? [{ k: "Amenities", v: `${p.amenities.length} to enjoy`, href: "#amen" }] : []),
+    ...(p.gallery.length > 1 ? [{ k: "Gallery", v: `${p.gallery.length} photos`, href: "#gallery" }] : []),
+    ...(hasAddress || mapHref ? [{ k: "Location", v: p.address.pincode ? `Ahmedabad ${p.address.pincode}` : "See on map", href: "#location" }] : []),
+    ...(p.developer && devCount > 1 ? [{ k: "Same developer", v: `${devCount} projects listed`, href: "#developer" }] : []),
   ];
   const steps = [
     { k: "Overview", h: `About ${p.name}`, body: <>{p.overview.map((t) => <p key={t}>{t}</p>)}</> },
@@ -117,7 +124,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <aside className="info" aria-label="Price">
             <dl>
               <div><dt>Price</dt><dd>Price on request</dd></div>
-              <div><dt>Status</dt><dd>{p.status}</dd></div>
             </dl>
             <a className="btn btn-k" href="#enquire" data-event="get_price_click">Get price details</a>
           </aside>
@@ -125,15 +131,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="cue" aria-hidden="true">Scroll<i /></div>
       </section>
 
-      <section className="facts" aria-label="Key facts">
-        <div className="wrap">
-          <dl className="fgrid">
-            {facts.map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      {facts.length ? (
+        <section className="facts" aria-label="Project at a glance">
+          <div className="wrap">
+            <dl className="fgrid">
+              {facts.map((x) => (
+                <div key={x.k}>
+                  <dt>{x.k}</dt>
+                  <dd>
+                    {x.href ? (
+                      x.href.startsWith("#") ? <a href={x.href}>{x.v}</a> : <a href={x.href} target="_blank" rel="noopener">{x.v}</a>
+                    ) : x.v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      ) : null}
 
       <ProjectScene img={img} alt={`${p.name} project visual, artistic impression`} steps={steps} />
 
