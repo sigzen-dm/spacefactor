@@ -81,7 +81,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <p className="lead">{s.intro}</p>
               <div className="acts">
                 <a className="btn btn-w" href="#enquire">Talk to us</a>
-                <ContactPills tone="dark" phone={settings.phone} phoneTel={settings.phone_tel} whatsapp={settings.whatsapp} />
+                <ContactPills phone={settings.phone} phoneTel={settings.phone_tel} whatsapp={settings.whatsapp} />
               </div>
             </div>
             <div>
