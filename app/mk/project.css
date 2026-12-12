@@ -272,6 +272,10 @@
 .mk-proj .dcard > .si{ flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff4ec; display: grid; place-items: center; }
 .mk-proj .dcard svg{ width: 22px; height: 22px; stroke: var(--orange); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .mk-proj .dcard p{ margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink); }
+.mk-proj .dhead{ grid-column: 1 / -1; margin: 10px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.mk-proj .dhead:first-child{ margin-top: 0; }
+.mk-proj .dpoint h4{ margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.mk-proj .dpoint h4 + p{ margin-top: -6px; color: var(--mut); font-size: 15px; }
 .mk-proj .dlist{ grid-column: 1 / -1; }
 .mk-proj .dlist h3{ margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
 .mk-proj .dlist ul{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }

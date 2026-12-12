@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 // Icons for the amenities the project pages know; any other amenity gets a plain plus.
 /** Line icons for the "Key details" cards (24x24, stroked). */
 const SI: Record<string, string> = {
+  Check: "M5 12.5l4.5 4.5L19 7.5",
   Info: "M12 8h.01M11 12h1v5h1M12 3a9 9 0 100 18 9 9 0 000-18z",
   Pin: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z",
   Configuration: "M3 19V6M3 14h18v5M21 19v-7a3 3 0 00-3-3h-7v5M7 11.5h.01",
@@ -219,7 +220,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 {blocks.length ? (
                   <div className="dgrid">
                     {blocks.map((b, n) =>
-                      b.kind === "text" ? (
+                      b.kind === "heading" ? (
+                        <h3 className="dhead" key={n}>{b.text}</h3>
+                      ) : b.kind === "point" ? (
+                        <article className="dcard dpoint" key={n}>
+                          <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={b.title && /bhk|rk/i.test(b.title) ? SI.Configuration : SI.Check} /></svg></i>
+                          {b.title ? <h4>{b.title}</h4> : null}
+                          <p>{b.text}</p>
+                        </article>
+                      ) : b.kind === "text" ? (
                         <article className="dcard" key={n}>
                           <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI.Info} /></svg></i>
                           <p>{b.text}</p>
