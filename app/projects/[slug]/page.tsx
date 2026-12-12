@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapLoad } from "@/components/mk/MapLoad";
+import { BrochureAsk } from "@/components/mk/BrochureAsk";
 import { ProjectGallery } from "@/components/mk/ProjectGallery";
 import { ProjectScene } from "@/components/mk/ProjectScene";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
@@ -325,7 +326,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 {p.brochure ? (
                   <a className="btn btn-white" href={p.brochure} target="_blank" rel="noopener" download data-event="brochure_download">Download brochure</a>
                 ) : (
-                  <a className="btn btn-white" href="#enquire" data-event="brochure_request">Get the brochure</a>
+                  <BrochureAsk project={p.name} short={short} projects={waProject.includes(p.name) ? waProject : [p.name, ...waProject]} services={services.map((s) => s.title)} whatsapp={settings.whatsapp} />
                 )}
               </div>
             </section>
