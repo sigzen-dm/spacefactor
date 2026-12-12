@@ -8,6 +8,8 @@ export interface Configuration {
   carpet_min?: number; // sq ft
   carpet_max?: number;
   floor_plan?: string;
+  /** Size text exactly as the ERP gives it, e.g. "1,250 sq ft". */
+  size?: string;
 }
 
 export interface GalleryImage {
@@ -32,7 +34,7 @@ export interface Project {
   rera_number?: string;
   rera_url?: string;
   configurations: Configuration[];
-  facts?: { land_area?: string; towers?: number; units?: number; floors?: number };
+  facts?: { land_area?: string; towers?: number; units?: number; floors?: number; carpet_area?: string };
   address: { line: string; pincode: string; lat?: number; lng?: number };
   /** From the API: the map link set in the ERP. */
   map_url?: string;

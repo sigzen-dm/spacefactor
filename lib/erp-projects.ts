@@ -2,7 +2,7 @@ import "server-only";
 import * as mock from "./mock/data";
 import { slugify, stripHtml, toStatus, toType } from "./erp-live";
 import { TYPE_PAGES } from "./format";
-import type { Developer, EnquiryPayload, Locality, Project, ProjectFilters } from "./types";
+import type { Configuration, Developer, EnquiryPayload, Locality, Project, ProjectFilters } from "./types";
 
 /**
  * Data layer for the Space Factor Project API (docs: "Space Factor Project API Documentation.pdf", Nov 28, 2026).
@@ -58,11 +58,44 @@ const refOf = (name: string): { name: string; slug: string } | null => (name ? {
 /** Developer names can contain "&" ("GOYAL&CO."), which should read as "and" in the web address: goyal-and-co. */
 const devRef = (name: string): { name: string; slug: string } | null => (name ? { name: tidy(name), slug: slugify(name.replace(/&/g, " and ")) } : null);
 
+const num = (v: unknown): number | undefined => {
+  const n = typeof v === "number" ? v : Number(str(v).replace(/,/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+};
+/** "2027-12-31" -> "December 2027"; free text such as "Dec 2027" is kept as written. */
+const monthYear = (v: unknown): string | undefined => {
+  const t = str(v);
+  if (!t) return undefined;
+  if (!/^\d{4}-\d{2}-\d{2}/.test(t)) return t;
+  return new Date(t.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
+};
+const sqft = (n: number) => `${n.toLocaleString("en-IN")} sq ft`;
+
+/**
+ * Configurations arrive as plain labels today ("3 BHK"). If the ERP starts sending objects, the size is picked up as well:
+ * carpet_min / carpet_max (sq ft), or a ready-made text in size / carpet_area / area.
+ */
+function configs(v: unknown): Configuration[] {
+  return arr(v)
+    .map((x): Configuration | null => {
+      if (typeof x === "string") return stripHtml(x) ? { unit_type: stripHtml(x) } : null;
+      const o = rec(x);
+      const unit_type = stripHtml(str(o.unit_type ?? o.configuration ?? o.name ?? o.type));
+      if (!unit_type) return null;
+      const lo = num(o.carpet_min ?? o.carpet_area_min ?? o.min_area);
+      const hi = num(o.carpet_max ?? o.carpet_area_max ?? o.max_area);
+      const text = str(o.size ?? o.carpet_area ?? o.area);
+      const size = text || (lo && hi && lo !== hi ? `${lo.toLocaleString("en-IN")} to ${sqft(hi)}` : lo || hi ? sqft((lo ?? hi) as number) : "");
+      return { unit_type, carpet_min: lo, carpet_max: hi, size: size || undefined };
+    })
+    .filter((x): x is Configuration => Boolean(x));
+}
+
 /** A project card, as returned by get_projects and get_featured_projects. */
 function fromCard(c: R, order: number): Project {
   const name = tidy(str(c.name));
   const cover = fileUrl(c.cover_image);
-  const cfg = strings(c.configurations).map((unit_type) => ({ unit_type }));
+  const cfg = configs(c.configurations);
   const type = toType(str(c.property_type));
   return {
     slug: slugify(str(c.slug) || name),
@@ -114,7 +147,7 @@ function fromDetail(d: R, all: Project[]): Project {
     category: "Exterior" as const,
     cover: n === 0,
   }));
-  const cfg = strings(d.configurations).map((unit_type) => ({ unit_type }));
+  const cfg = configs(d.configurations);
   const type = toType(str(d.property_type));
   const overview = strings(d.description);
   const similar = arr(d.similar_projects)
@@ -129,6 +162,14 @@ function fromDetail(d: R, all: Project[]): Project {
     type,
     status: toStatus(str(d.project_status)),
     rera_number: str(d.rera_number) || undefined,
+    possession: monthYear(d.possession ?? d.possession_date ?? d.project_end_date),
+    facts: {
+      land_area: str(d.land_area) || undefined,
+      towers: num(d.towers ?? d.total_no_of_towersblocks),
+      units: num(d.units ?? d.number_of_units),
+      floors: num(d.floors),
+      carpet_area: str(d.average_carpet_area) || undefined,
+    },
     configurations: cfg,
     address: { line: str(d.address), pincode: str(d.pincode) },
     map_url: str(d.map_link) || undefined,

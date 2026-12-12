@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { getProject, getProjects, getServices, getSiteSettings } from "@/lib/erp";
 import { projectFaqs } from "@/lib/faqs";
 import { cardType, cover, locFull, typeLine } from "@/lib/format";
-import { sanitizeHtml } from "@/lib/sanitize";
+import { detailBlocks } from "@/lib/detail-cards";
 import { breadcrumbs, faqPage, projectSchema } from "@/lib/schema";
 import { meta, pattern } from "@/lib/seo";
 import "@/app/mk/project.css";
@@ -28,6 +28,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 // Icons for the amenities the project pages know; any other amenity gets a plain plus.
+/** Line icons for the "Key details" cards (24x24, stroked). */
+const SI: Record<string, string> = {
+  Info: "M12 8h.01M11 12h1v5h1M12 3a9 9 0 100 18 9 9 0 000-18z",
+  Pin: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z",
+  Configuration: "M3 19V6M3 14h18v5M21 19v-7a3 3 0 00-3-3h-7v5M7 11.5h.01",
+  "Average carpet area": "M4 4h16v16H4zM4 12h16M12 4v16",
+  Possession: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
+  "Land area": "M4 4h16v16H4zM4 12h16M12 4v16",
+  Towers: "M6 21V8l6-4 6 4v13M10 21v-5h4v5M10 11h4",
+  Units: "M4 21V10l8-6 8 6v11zM9 21v-6h6v6",
+  Floors: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
+  Amenities: "M12 3l2.2 5.3L20 9l-4.3 3.8 1.3 5.7-5-2.9-5 2.9 1.3-5.7L4 9l5.8-.7z",
+  Gallery: "M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M9 9.5h.01",
+  Location: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z",
+  "Listed on": "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
+  "Last updated": "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
+};
+
 const AM: Record<string, string> = {
   Pool: "M3 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M3 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M9 12V6a2 2 0 014 0",
   Lift: "M6 3h12v18H6zM10 9l2-2 2 2M10 15l2 2 2-2",
@@ -73,8 +91,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const hasAddress = Boolean(p.address.line);
   const mapHref =
     p.map_url || (hasAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.address.line}, Ahmedabad ${p.address.pincode}`)}` : "");
-  const details = p.details_html ? sanitizeHtml(p.details_html) : "";
-  const ready = p.status === "Ready to Move";
+  const blocks = p.details_html ? detailBlocks(p.details_html) : [];
   const type = p.configurations.length ? p.type : p.summary_type;
   const facts: [string, string][] = [
     ["Status", p.status],
@@ -93,6 +110,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const faqs = projectFaqs(p, settings);
   const published = p.published_on ?? p.modified;
   const waProject = all.items.map((x) => x.name);
+  // "Configurations & details" cards: every configuration from the ERP (with its size when the ERP has one), then the other
+  // details the ERP holds. Anything not in the ERP is left out. The hero and the strip above do not repeat these.
+  const sf = p.facts ?? {};
+  // A configuration card only appears when the ERP supplies its size; the plain BHK labels are already in the strip above.
+  const cfgCards = p.configurations.filter((c) => c.size).map((c) => ({ k: "Configuration", v: c.unit_type, size: c.size, cfg: true }));
+  const extra: { k: string; v: string }[] = [
+    ...(p.possession ? [{ k: "Possession", v: p.possession }] : []),
+    ...(sf.land_area ? [{ k: "Land area", v: sf.land_area }] : []),
+    ...(sf.carpet_area ? [{ k: "Average carpet area", v: sf.carpet_area }] : []),
+    ...(sf.towers ? [{ k: "Towers", v: String(sf.towers) }] : []),
+    ...(sf.units ? [{ k: "Units", v: String(sf.units) }] : []),
+    ...(sf.floors ? [{ k: "Floors", v: String(sf.floors) }] : []),
+  ];
+  const snap = [...cfgCards.map((c) => ({ ...c })), ...extra.map((m) => ({ ...m, size: undefined as string | undefined, cfg: false }))];
 
   return (
     <div className="mk-proj">
@@ -108,16 +139,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h1>
               {words.length ? `${words.join(" ")} ` : ""}<em>{last}</em> <span className="h1s">{h1sub}</span>
             </h1>
-            <div className="chips">
-              <span className={`chip${ready ? " rd" : ""}`}>{p.status}</span>
-              <span className="chip">{where}</span>
-              <span className="chip">{typeLine(p)}</span>
-            </div>
           </div>
           <aside className="info" aria-label="Price">
             <dl>
               <div><dt>Price</dt><dd>Price on request</dd></div>
-              <div><dt>Status</dt><dd>{p.status}</dd></div>
             </dl>
             <a className="btn btn-k" href="#enquire" data-event="get_price_click">Get price details</a>
           </aside>
@@ -151,13 +176,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </section>
             ) : null}
 
-            {details ? (
-              <section className="blk" id="details">
-                <div className="s-head"><span className="kicker">Project details</span><h2>More about {p.name}</h2></div>
-                <div className="rich" dangerouslySetInnerHTML={{ __html: details }} />
-              </section>
-            ) : null}
-
             {p.gallery.length > 1 ? (
               <section className="blk" id="gallery">
                 <div className="s-head"><span className="kicker">Gallery</span><h2>Photos of {p.name}</h2></div>
@@ -171,6 +189,58 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <p className="addr2">{hasAddress ? `${p.address.line}, Ahmedabad${p.address.pincode ? ` ${p.address.pincode}` : ""}, Gujarat` : `${where}, Ahmedabad`}</p>
                 <MapLoad query={`${p.name}, ${hasAddress ? `${p.address.line}, ` : ""}Ahmedabad${p.address.pincode ? ` ${p.address.pincode}` : ""}`} label={p.name} />
                 {mapHref ? <p style={{ marginTop: 14 }}><a className="link2" href={mapHref} target="_blank" rel="noopener">Get directions</a></p> : null}
+              </section>
+            ) : null}
+
+            {snap.length || blocks.length ? (
+              <section className="blk" id="details">
+                <div className="s-head"><span className="kicker">Project details</span><h2>More about {p.name}</h2></div>
+                {snap.length ? (
+                  <ul className="sgrid">
+                    {snap.map((x) => {
+                      const inner = (
+                        <>
+                          <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI[x.k] ?? "M12 5v14M5 12h14"} /></svg></i>
+                          <span>
+                            <small>{x.k}</small>
+                            <b>{x.v}</b>
+                            {x.cfg ? <em>{x.size}</em> : null}
+                          </span>
+                        </>
+                      );
+                      return (
+                        <li key={`${x.k}-${x.v}`}>
+                          <div className="sc">{inner}</div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
+                {blocks.length ? (
+                  <div className="dgrid">
+                    {blocks.map((b, n) =>
+                      b.kind === "text" ? (
+                        <article className="dcard" key={n}>
+                          <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI.Info} /></svg></i>
+                          <p>{b.text}</p>
+                        </article>
+                      ) : (
+                        <article className="dcard dlist" key={n}>
+                          {b.title ? <h3>{b.title}</h3> : null}
+                          <ul>
+                            {b.items.map((it) => (
+                              <li key={it.name}>
+                                <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI.Pin} /></svg></i>
+                                <span>{it.name}</span>
+                                <b>{it.value.replace(/\bminutes?\b/i, "min").replace(/\bkms\b/i, "km")}</b>
+                              </li>
+                            ))}
+                          </ul>
+                        </article>
+                      ),
+                    )}
+                  </div>
+                ) : null}
               </section>
             ) : null}
 
