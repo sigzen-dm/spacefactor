@@ -54,6 +54,12 @@ const tidy = (s: string): string => (/[a-z]/.test(s) ? s : s.toLowerCase().repla
 /** Photo links are public /files/... paths. A stray ?query would make next/image refuse the page, so it is dropped. */
 const fileUrl = (v: unknown): string => str(v).split(/[?#]/)[0];
 
+/** A public brochure file served by the ERP (/files/...). Private files and anything else are ignored, so the page falls back to the enquiry form. */
+const brochureUrl = (v: unknown): string | undefined => {
+  const u = fileUrl(v);
+  return /^\/files\//.test(u) || /^https:\/\//.test(u) ? u : undefined;
+};
+
 const refOf = (name: string): { name: string; slug: string } | null => (name ? { name: tidy(name), slug: slugify(name) } : null);
 /** Developer names can contain "&" ("GOYAL&CO."), which should read as "and" in the web address: goyal-and-co. */
 const devRef = (name: string): { name: string; slug: string } | null => (name ? { name: tidy(name), slug: slugify(name.replace(/&/g, " and ")) } : null);
@@ -162,6 +168,7 @@ function fromDetail(d: R, all: Project[]): Project {
     type,
     status: toStatus(str(d.project_status)),
     rera_number: str(d.rera_number) || undefined,
+    brochure: brochureUrl(d.brochure ?? d.property_brochure ?? d.brochure_url),
     possession: monthYear(d.possession ?? d.possession_date ?? d.project_end_date),
     facts: {
       land_area: str(d.land_area) || undefined,

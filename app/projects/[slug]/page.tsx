@@ -61,7 +61,23 @@ const AM: Record<string, string> = {
   "Closed Car Parking": "M5 15l1.5-5h11L19 15M4 15h16v4H4zM7 19v2M17 19v2",
   "Water Supply": "M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z",
   "Water Conservation": "M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z",
+  "Drinking Water": "M7 3h10l-1.5 17a1 1 0 01-1 1h-5a1 1 0 01-1-1zM7.5 9h9",
+  "Disposal of sewage Water": "M3 9h12a3 3 0 013 3v3M18 15v6M3 9v4h6M15 21h6",
+  "Renewable Energy": "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
+  Road: "M8 3L5 21M16 3l3 18M12 4v3M12 10v4M12 17v3",
+  Elevator: "M6 3h12v18H6zM10 9l2-2 2 2M10 15l2 2 2-2",
+  "Laundry Unit": "M5 3h14v18H5zM5 7h14M9 5h.01M12 18a4 4 0 100-8 4 4 0 000 8z",
 };
+
+/** The icon for an amenity: the exact name first, then keywords (so a new ERP name still gets a fitting symbol), then a star. */
+const AM_WORDS: [RegExp, string][] = [
+  [/pool|swim/i, "Pool"], [/lift|elevator/i, "Lift"], [/garden|lawn|park|landscap/i, "Garden"], [/gym|fitness/i, "Gym"],
+  [/child|kid|play/i, "Children Park"], [/hall|club|banquet|lounge/i, "Community Hall"], [/fire/i, "Fire Safety"],
+  [/secur|cctv|guard/i, "Security"], [/bbq|barbe/i, "BBQ Area"], [/power|backup|generator/i, "Power Backup"], [/parking|garage/i, "Closed Car Parking"],
+  [/drink/i, "Drinking Water"], [/sewage|drain/i, "Disposal of sewage Water"], [/solar|renewable|energy/i, "Renewable Energy"],
+  [/water/i, "Water Supply"], [/road|street/i, "Road"], [/laundry|wash/i, "Laundry Unit"],
+];
+const amIcon = (a: string): string => AM[a] ?? AM[AM_WORDS.find(([re]) => re.test(a))?.[1] ?? ""] ?? SI.Amenities;
 
 /**
  * Brief 6.3: the most important template. Everything on this page comes from the project API (name, area, developer, type, status,
@@ -92,16 +108,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const hasAddress = Boolean(p.address.line);
   const mapHref =
     p.map_url || (hasAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.address.line}, Ahmedabad ${p.address.pincode}`)}` : "");
+  const short = p.name.replace(/^the\s+/i, ""); // "The Masterpiece" -> "Masterpiece", so "the" is not doubled in sentences
   const blocks = p.details_html ? detailBlocks(p.details_html) : [];
-  const type = p.configurations.length ? p.type : p.summary_type;
-  const facts: [string, string][] = [
-    ["Status", p.status],
-    ["Type", type],
-    ...(p.configurations.length ? ([["Configurations", p.configurations.map((c) => c.unit_type).join(", ")]] as [string, string][]) : []),
-    ["Locality", where],
-    ...(p.developer ? ([["Developer", p.developer.name]] as [string, string][]) : []),
-    ...(p.rera_number ? ([["RERA number", p.rera_number]] as [string, string][]) : []),
-  ];
   const steps = [
     { k: "Overview", h: `About ${p.name}`, body: <>{p.overview.map((t) => <p key={t}>{t}</p>)}</> },
     p.highlights.length
@@ -151,13 +159,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="cue" aria-hidden="true">Scroll<i /></div>
       </section>
 
-      <section className="facts" aria-label="Key facts">
+      <section className="bro" id="brochure" aria-label="Brochure">
         <div className="wrap">
-          <dl className="fgrid">
-            {facts.map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
+          <div className="bro-in">
+            <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5" /></svg></i>
+            <div>
+              <small>Brochure</small>
+              <h2>{p.brochure ? `Download the ${short} brochure` : `Get the ${short} brochure`}</h2>
+              <p>{p.brochure ? `Read the full details of ${p.name} at your own pace.` : "Share your number and the Space Factor team will send it to you."}</p>
+            </div>
+            {p.brochure ? (
+              <a className="btn btn-white" href={p.brochure} target="_blank" rel="noopener" download data-event="brochure_download">Download brochure</a>
+            ) : (
+              <a className="btn btn-white" href="#enquire" data-event="brochure_request">Get the brochure</a>
+            )}
+          </div>
         </div>
       </section>
 
@@ -171,7 +187,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <div className="s-head"><span className="kicker">Amenities</span><h2>What the project offers</h2></div>
                 <ul className="agrid">
                   {p.amenities.map((a) => (
-                    <li key={a}><span className="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={AM[a] ?? "M12 5v14M5 12h14"} /></svg></span>{a}</li>
+                    <li key={a}><span className="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={amIcon(a)} /></svg></span>{a}</li>
                   ))}
                 </ul>
               </section>
@@ -255,12 +271,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
             {p.developer ? (
               <section className="blk" id="developer">
-                <div className="s-head"><span className="kicker">Developer</span><h2>{p.developer.name}</h2></div>
-                <div className="devb">
+                <div className="devc">
+                  <span className="devm" aria-hidden="true">{p.developer.name.trim().charAt(0).toUpperCase()}</span>
                   <div>
+                    <small>Developer</small>
+                    <h2>{p.developer.name}</h2>
                     <p>{devCount} {devCount === 1 ? "project" : "projects"} with Space Factor.</p>
-                    <Link className="link2" href={`/developers/${p.developer.slug}`}>View developer page</Link>
                   </div>
+                  <Link className="btn btn-white" href={`/developers/${p.developer.slug}`}>View developer page</Link>
                 </div>
               </section>
             ) : null}
