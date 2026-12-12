@@ -264,26 +264,34 @@
 .mk-proj .sgrid span{ min-width: 0; display: grid; gap: 3px; }
 .mk-proj .sgrid small{ font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
 .mk-proj .sgrid + .dgrid{ margin-top: 18px; }
-/* ERP "project details" text, shown as cards: paragraphs, and lists of landmarks with distances. */
-.mk-proj .dgrid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-.mk-proj .dcard{ position: relative; display: grid; align-content: start; gap: 14px; padding: 24px; border-radius: 22px; border: 1.5px solid var(--line); background: #fff; overflow: hidden; transition: border-color .2s, transform .2s, box-shadow .2s; }
-.mk-proj .dcard::before{ content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--orange); opacity: .85; }
-.mk-proj .dcard:hover{ border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 18px 36px -24px rgba(0,0,0,.35); }
-.mk-proj .dcard > .si{ flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff4ec; display: grid; place-items: center; }
-.mk-proj .dcard svg{ width: 22px; height: 22px; stroke: var(--orange); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.mk-proj .dcard p{ margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink); }
-.mk-proj .dhead{ grid-column: 1 / -1; margin: 10px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+/* ERP "project details" text, shown as compact numbered cards: paragraphs, points, and lists of landmarks with distances. */
+.mk-proj .dgrid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; counter-reset: dc; }
+.mk-proj .dcard{ position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; padding: 14px 64px 14px 14px; border-radius: 18px; border: 1.5px solid var(--line); background: linear-gradient(135deg, #fff 55%, #fff4ec); overflow: hidden; counter-increment: dc; transition: border-color .2s, transform .2s, box-shadow .2s; }
+/* big outlined number in the corner, filling in on hover */
+.mk-proj .dcard::after{ content: counter(dc, decimal-leading-zero); position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: 700 30px/1 var(--sans); letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.2px rgba(231,120,23,.38); transition: color .2s, -webkit-text-stroke-color .2s; pointer-events: none; }
+.mk-proj .dcard:hover{ border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 14px 28px -20px rgba(0,0,0,.4); }
+.mk-proj .dcard:hover::after{ color: rgba(231,120,23,.16); -webkit-text-stroke-color: var(--orange); }
+.mk-proj .dcard > .si{ grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 12px; background: var(--orange); display: grid; place-items: center; transform: rotate(-6deg); transition: transform .25s; }
+.mk-proj .dcard:hover > .si{ transform: rotate(0); }
+.mk-proj .dcard svg{ width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mk-proj .dcard p{ grid-column: 2; margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.mk-proj .dhead{ grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 8px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); counter-reset: dc; }
+.mk-proj .dhead::after{ content: ""; flex: 1; height: 1px; background: var(--line); }
 .mk-proj .dhead:first-child{ margin-top: 0; }
-.mk-proj .dpoint h4{ margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--ink); }
-.mk-proj .dpoint h4 + p{ margin-top: -6px; color: var(--mut); font-size: 15px; }
-.mk-proj .dlist{ grid-column: 1 / -1; }
-.mk-proj .dlist h3{ margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
-.mk-proj .dlist ul{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-.mk-proj .dlist li{ display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--soft); min-width: 0; }
-.mk-proj .dlist li .si{ flex: none; width: 36px; height: 36px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-.mk-proj .dlist li .si svg{ width: 18px; height: 18px; }
-.mk-proj .dlist li span{ flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.3; overflow-wrap: break-word; }
-.mk-proj .dlist li b{ flex: none; padding: 5px 11px; border-radius: 999px; background: #fff4ec; color: var(--orange); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.mk-proj .dpoint h4{ grid-column: 2; align-self: end; margin: 0; font-size: 18px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.mk-proj .dpoint h4 + p{ align-self: start; color: var(--mut); font-size: 13.5px; }
+/* landmark distances: small pills with the time on the right */
+.mk-proj .dlist{ grid-column: 1 / -1; display: block; padding: 14px; counter-increment: none; background: #fff; }
+.mk-proj .dlist::after{ content: none; }
+.mk-proj .dlist:hover{ transform: none; box-shadow: none; border-color: var(--line); }
+.mk-proj .dlist h3{ margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.mk-proj .dlist ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-proj .dlist li{ display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 5px; border-radius: 999px; background: var(--soft); min-width: 0; max-width: 100%; transition: background .2s; }
+.mk-proj .dlist li:hover{ background: #fff4ec; }
+.mk-proj .dlist li .si{ flex: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.mk-proj .dlist li .si svg{ width: 14px; height: 14px; stroke: var(--orange); }
+.mk-proj .dlist li span{ min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.25; overflow-wrap: break-word; }
+.mk-proj .dlist li b{ flex: none; padding: 3px 9px; border-radius: 999px; background: #fff4ec; color: var(--orange); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .mk-proj .sgrid em{ font-style: normal; font-size: 13px; color: var(--mut); }
 .mk-proj .sgrid b{ font-size: 16px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
 .mk-proj .ai{ width: 46px; height: 46px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; }
