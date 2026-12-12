@@ -95,7 +95,7 @@ export default async function ServicesPage() {
         <div className="wrap">
           <span className="eyebrow">In short</span>
           <p className="wd-t rv">
-            Space Factor is a real estate consultancy in South Bopal, Ahmedabad. We advise <b>buyers, sellers, owners, tenants, investors</b> and <b>developers</b> across <b>West Ahmedabad</b>, from the first shortlist to the final paperwork.
+            <b>Rewarded Realty Experience</b>
           </p>
           <div className="wd-n">
             {counters.map(([n, t, d]) => (
