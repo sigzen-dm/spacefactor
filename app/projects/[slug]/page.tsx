@@ -113,7 +113,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   // "Configurations & details" cards: every configuration from the ERP (with its size when the ERP has one), then the other
   // details the ERP holds. Anything not in the ERP is left out. The hero and the strip above do not repeat these.
   const sf = p.facts ?? {};
-  const cfgCards = p.configurations.map((c) => ({ k: "Configuration", v: c.unit_type, size: c.size, cfg: true }));
+  // A configuration card only appears when the ERP supplies its size; the plain BHK labels are already in the strip above.
+  const cfgCards = p.configurations.filter((c) => c.size).map((c) => ({ k: "Configuration", v: c.unit_type, size: c.size, cfg: true }));
   const extra: { k: string; v: string }[] = [
     ...(p.possession ? [{ k: "Possession", v: p.possession }] : []),
     ...(sf.land_area ? [{ k: "Land area", v: sf.land_area }] : []),
@@ -121,7 +122,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     ...(sf.towers ? [{ k: "Towers", v: String(sf.towers) }] : []),
     ...(sf.units ? [{ k: "Units", v: String(sf.units) }] : []),
     ...(sf.floors ? [{ k: "Floors", v: String(sf.floors) }] : []),
-    ...(published ? [{ k: p.published_on ? "Listed on" : "Last updated", v: new Date(published).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) }] : []),
   ];
   const snap = [...cfgCards.map((c) => ({ ...c })), ...extra.map((m) => ({ ...m, size: undefined as string | undefined, cfg: false }))];
 
@@ -204,13 +204,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                           <span>
                             <small>{x.k}</small>
                             <b>{x.v}</b>
-                            {x.cfg ? <em>{x.size ?? "Size on request"}</em> : null}
+                            {x.cfg ? <em>{x.size}</em> : null}
                           </span>
                         </>
                       );
                       return (
                         <li key={`${x.k}-${x.v}`}>
-                          {x.cfg && !x.size ? <a href="#enquire">{inner}</a> : <div className="sc">{inner}</div>}
+                          <div className="sc">{inner}</div>
                         </li>
                       );
                     })}
