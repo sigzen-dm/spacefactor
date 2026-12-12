@@ -60,35 +60,75 @@ const AM: Record<string, string> = {
   "Power Backup": "M13 3L5 13h6l-1 8 8-10h-6z",
   "Closed Car Parking": "M5 15l1.5-5h11L19 15M4 15h16v4H4zM7 19v2M17 19v2",
   "Water Supply": "M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z",
-  "Water Conservation": "M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z",
+  "Water Conservation": "M12 3c3 4 5 6.5 5 9a5 5 0 01-10 0c0-2.5 2-5 5-9zM10 14a2 2 0 002 2M4 21h16",
   "Drinking Water": "M7 3h10l-1.5 17a1 1 0 01-1 1h-5a1 1 0 01-1-1zM7.5 9h9",
   "Disposal of sewage Water": "M3 9h12a3 3 0 013 3v3M18 15v6M3 9v4h6M15 21h6",
   "Renewable Energy": "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
   Road: "M8 3L5 21M16 3l3 18M12 4v3M12 10v4M12 17v3",
   Elevator: "M6 3h12v18H6zM10 9l2-2 2 2M10 15l2 2 2-2",
   "Laundry Unit": "M5 3h14v18H5zM5 7h14M9 5h.01M12 18a4 4 0 100-8 4 4 0 000 8z",
+  Clubhouse: "M5 21V9h14v12M3 21h18M12 9V3l4 1.5L12 6M9 13h2M13 13h2M9 17h2M13 17h2",
+  Games: "M4 4h16v16H4zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01",
+  Track: "M7 6h10a6 6 0 010 12H7A6 6 0 017 6zM8.5 10h7a2 2 0 010 4h-7a2 2 0 010-4z",
+  Yoga: "M12 3.5a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zM12 8.5v5M5 11.5l7 2 7-2M6 20c1.5-3 3.5-4.5 6-4.5s4.5 1.5 6 4.5",
+  Racket: "M15 3a6 6 0 11-.01 0zM10.8 10.8L4 17.6a1.8 1.8 0 002.5 2.5l6.8-6.8",
+  Library: "M5 4h4v16H5zM9 4h4v16H9zM15 6l4 1-3.5 13-4-1z",
+  Cafe: "M4 8h12v6a5 5 0 01-5 5H9a5 5 0 01-5-5zM16 9h2a2.5 2.5 0 010 5h-2M7 3v2M10 3v2M13 3v2",
+  Theatre: "M3 7h18v13H3zM3 7l3-4h4l-3 4M10 7l3-4h4l-3 4M10 11.5v5l4-2.5z",
+  Lounge: "M4 12V9a3 3 0 013-3h10a3 3 0 013 3v3M3 12a2 2 0 014 0v2h10v-2a2 2 0 014 0v5H3zM6 17v2M18 17v2",
+  Studio: "M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 4-1a2 2 0 002-2c0-5-4-10-8-10zM7.5 11h.01M10 7.5h.01M15 7.5h.01",
+  Snooker: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 9a3 3 0 100 6 3 3 0 000-6z",
+  Music: "M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z",
+  Spa: "M8 3c-1 2 1 3 0 5M12 3c-1 2 1 3 0 5M16 3c-1 2 1 3 0 5M4 12h16v3a5 5 0 01-5 5H9a5 5 0 01-5-5z",
+  Sports: "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
+  Cricket: "M15 3l6 6-11 11-4 1 1-4zM4 20l2-2",
+  Cycling: "M6 18a3 3 0 100-6 3 3 0 000 6zM18 18a3 3 0 100-6 3 3 0 000 6zM6 15l4-7h5l3 7M10 8l2 7M14 6h2",
+  Amphitheatre: "M3 18c0-6 4-10 9-10s9 4 9 10M7 18c0-3 2-5 5-5s5 2 5 5M3 18h18",
+  Business: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  Banquet: "M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 1-3 4-3 8h3v10",
+  EV: "M9 3v5M15 3v5M7 8h10v3a5 5 0 01-10 0zM12 16v5",
+  CCTV: "M3 8l12-3 1 5L4 13zM16 8l5-1v6l-5-1M9 14l-1 5",
+  Wifi: "M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01",
+  Garbage: "M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5",
+  Temple: "M12 3l8 5H4zM6 8v10M18 8v10M10 18v-5h4v5M4 21h16",
+  Golf: "M12 3v14M12 3l6 3-6 3M8 20c0-2 8-2 8 0z",
+  Pet: "M7 11a1.6 1.6 0 100-3.2A1.6 1.6 0 007 11zM17 11a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2zM10.2 7.8a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2zM13.8 7.8a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2zM12 12c-3 0-5 2.5-5 4.5 0 1.5 1.2 2 2.5 2 1 0 1.7-.5 2.5-.5s1.5.5 2.5.5c1.3 0 2.5-.5 2.5-2C17 14.5 15 12 12 12z",
+  Terrace: "M3 11l9-7 9 7M5 10v10h14V10M9 20v-5h6v5",
 };
 
 /** The icon for an amenity: the exact name first, then keywords (so a new ERP name still gets a fitting symbol), then a star. */
 const AM_WORDS: [RegExp, string][] = [
-  [/pool|swim/i, "Pool"], [/lift|elevator/i, "Lift"], [/garden|lawn|park|landscap/i, "Garden"], [/gym|fitness/i, "Gym"],
-  [/child|kid|play/i, "Children Park"], [/hall|club|banquet|lounge/i, "Community Hall"], [/fire/i, "Fire Safety"],
-  [/secur|cctv|guard/i, "Security"], [/bbq|barbe/i, "BBQ Area"], [/power|backup|generator/i, "Power Backup"], [/parking|garage/i, "Closed Car Parking"],
+  [/snooker|billiard|foosball/i, "Snooker"], [/badminton|tennis|squash|racket/i, "Racket"], [/cricket/i, "Cricket"],
+  [/basketball|volleyball|football|sports?\b|court/i, "Sports"], [/jogging|running|walking|track/i, "Track"], [/cycl|bicycle|bike/i, "Cycling"],
+  [/yoga|meditat|aerobic|zumba/i, "Yoga"], [/gym|fitness|workout/i, "Gym"], [/pool|swim/i, "Pool"],
+  [/child|kid|play ?(area|ground|zone)|sand ?pit/i, "Children Park"], [/indoor|game|gaming|arcade|play ?station/i, "Games"],
+  [/library|reading/i, "Library"], [/caf|coffee|restaurant|dining|food/i, "Cafe"], [/theat|cinema|movie|screening/i, "Theatre"],
+  [/music|dance|karaoke/i, "Music"], [/studio|art\b|craft|hobby|multi-?purpose/i, "Studio"], [/spa\b|sauna|steam|jacuzzi|massage/i, "Spa"],
+  [/terrace|sky ?deck|sit-?out|seating|gazebo|bench|lounge/i, "Lounge"], [/business|co-?work|office/i, "Business"],
+  [/banquet|party|event/i, "Banquet"], [/amphi/i, "Amphitheatre"], [/club ?house/i, "Clubhouse"], [/hall|community|club/i, "Community Hall"],
+  [/\bev\b|e-?vehicle|charging/i, "EV"], [/cctv|surveillance|camera/i, "CCTV"], [/secur|guard|intercom/i, "Security"],
+  [/wi-?fi|internet|broadband/i, "Wifi"], [/garbage|waste|trash|disposal of (solid|garbage)/i, "Garbage"], [/temple|mandir|puja|prayer/i, "Temple"],
+  [/golf/i, "Golf"], [/\bpets?\b|\bdog/i, "Pet"], [/lift|elevator/i, "Lift"], [/garden|lawn|park\b|landscap|green/i, "Garden"], [/fire/i, "Fire Safety"],
+  [/bbq|barbe/i, "BBQ Area"], [/power|backup|generator/i, "Power Backup"], [/parking|garage/i, "Closed Car Parking"],
   [/drink/i, "Drinking Water"], [/sewage|drain/i, "Disposal of sewage Water"], [/solar|renewable|energy/i, "Renewable Energy"],
-  [/water/i, "Water Supply"], [/road|street/i, "Road"], [/laundry|wash/i, "Laundry Unit"],
+  [/rain|harvest|conserv/i, "Water Conservation"], [/water/i, "Water Supply"], [/road|street/i, "Road"], [/laundry|wash/i, "Laundry Unit"],
 ];
 const amKey = (a: string): string => (AM[a] ? a : AM_WORDS.find(([re]) => re.test(a))?.[1] ?? "");
 const amIcon = (a: string): string => AM[amKey(a)] ?? SI.Amenities;
-/** Each kind of amenity has its own soft colour (water blue, greenery green, safety red and so on). */
+/** Each kind of amenity has its own soft colour. An amenity the page has no symbol for still gets a colour, picked from its name. */
 const TONE: Record<string, string> = {
-  Pool: "blue", "Drinking Water": "blue", "Water Supply": "blue", "Water Conservation": "blue", "Laundry Unit": "blue",
-  "Disposal of sewage Water": "teal", "Closed Car Parking": "teal",
-  Garden: "green", "Renewable Energy": "green",
-  Gym: "violet", Security: "indigo", "Fire Safety": "red", "BBQ Area": "red",
-  "Children Park": "amber", "Power Backup": "amber",
-  "Community Hall": "rose", Lift: "slate", Elevator: "slate", Road: "slate",
+  Pool: "blue", "Drinking Water": "blue", "Water Supply": "blue", "Water Conservation": "blue", "Laundry Unit": "blue", Wifi: "blue",
+  "Disposal of sewage Water": "teal", "Closed Car Parking": "teal", Track: "teal", Lounge: "teal", Spa: "teal", Terrace: "teal",
+  Garden: "green", "Renewable Energy": "green", Cricket: "green", EV: "green", Golf: "green", Pet: "green",
+  Gym: "violet", Yoga: "violet", Studio: "violet",
+  Security: "indigo", Library: "indigo", Clubhouse: "indigo", Amphitheatre: "indigo",
+  "Fire Safety": "red", "BBQ Area": "red", Theatre: "red",
+  "Children Park": "amber", "Power Backup": "amber", Racket: "amber", Sports: "amber", Cafe: "amber", Temple: "amber", Cycling: "amber",
+  "Community Hall": "rose", Games: "rose", Music: "rose", Banquet: "rose", Snooker: "rose",
+  Lift: "slate", Elevator: "slate", Road: "slate", Business: "slate", CCTV: "slate", Garbage: "slate",
 };
-const amTone = (a: string): string => TONE[amKey(a)] ?? "slate";
+const TONES = ["blue", "teal", "green", "violet", "indigo", "red", "amber", "rose"];
+const amTone = (a: string): string => TONE[amKey(a)] ?? TONES[[...a].reduce((n, c) => n + c.charCodeAt(0), 0) % TONES.length];
 
 /**
  * Brief 6.3: the most important template. Everything on this page comes from the project API (name, area, developer, type, status,
