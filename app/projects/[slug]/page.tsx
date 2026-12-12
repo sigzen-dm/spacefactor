@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 // Icons for the amenities the project pages know; any other amenity gets a plain plus.
 /** Line icons for the "Key details" cards (24x24, stroked). */
 const SI: Record<string, string> = {
+  Configuration: "M3 19V6M3 14h18v5M21 19v-7a3 3 0 00-3-3h-7v5M7 11.5h.01",
+  "Average carpet area": "M4 4h16v16H4zM4 12h16M12 4v16",
   Possession: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
   "Land area": "M4 4h16v16H4zM4 12h16M12 4v16",
   Towers: "M6 21V8l6-4 6 4v13M10 21v-5h4v5M10 11h4",
@@ -106,19 +108,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const faqs = projectFaqs(p, settings);
   const published = p.published_on ?? p.modified;
   const waProject = all.items.map((x) => x.name);
-  // "Key details" cards: only what the hero and the facts strip above do not already show.
+  // "Configurations & details" cards: every configuration from the ERP (with its size when the ERP has one), then the other
+  // details the ERP holds. Anything not in the ERP is left out. The hero and the strip above do not repeat these.
   const sf = p.facts ?? {};
-  const snap: { k: string; v: string; href?: string }[] = [
+  const cfgCards = p.configurations.map((c) => ({ k: "Configuration", v: c.unit_type, size: c.size, cfg: true }));
+  const extra: { k: string; v: string }[] = [
     ...(p.possession ? [{ k: "Possession", v: p.possession }] : []),
     ...(sf.land_area ? [{ k: "Land area", v: sf.land_area }] : []),
+    ...(sf.carpet_area ? [{ k: "Average carpet area", v: sf.carpet_area }] : []),
     ...(sf.towers ? [{ k: "Towers", v: String(sf.towers) }] : []),
     ...(sf.units ? [{ k: "Units", v: String(sf.units) }] : []),
     ...(sf.floors ? [{ k: "Floors", v: String(sf.floors) }] : []),
-    ...(p.amenities.length ? [{ k: "Amenities", v: `${p.amenities.length} to enjoy`, href: "#amen" }] : []),
-    ...(p.gallery.length > 1 ? [{ k: "Gallery", v: `${p.gallery.length} photos`, href: "#gallery" }] : []),
-    ...(hasAddress || mapHref ? [{ k: "Location", v: p.address.pincode ? `Ahmedabad ${p.address.pincode}` : "See on map", href: "#location" }] : []),
     ...(published ? [{ k: p.published_on ? "Listed on" : "Last updated", v: new Date(published).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) }] : []),
   ];
+  const snap = [...cfgCards.map((c) => ({ ...c })), ...extra.map((m) => ({ ...m, size: undefined as string | undefined, cfg: false }))];
 
   return (
     <div className="mk-proj">
@@ -196,16 +199,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
             {snap.length ? (
               <section className="blk" id="snapshot">
-                <div className="s-head"><span className="kicker">Good to know</span><h2>Key details</h2></div>
+                <div className="s-head"><span className="kicker">{cfgCards.length ? "Homes on offer" : "Good to know"}</span><h2>{cfgCards.length ? "Configurations & details" : "Key details"}</h2></div>
                 <ul className="sgrid">
                   {snap.map((x) => {
                     const inner = (
                       <>
                         <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI[x.k] ?? "M12 5v14M5 12h14"} /></svg></i>
-                        <span><small>{x.k}</small><b>{x.v}</b></span>
+                        <span>
+                          <small>{x.k}</small>
+                          <b>{x.v}</b>
+                          {x.cfg ? <em>{x.size ?? "Size on request"}</em> : null}
+                        </span>
                       </>
                     );
-                    return <li key={x.k}>{x.href ? <a href={x.href}>{inner}</a> : <div className="sc">{inner}</div>}</li>;
+                    return (
+                      <li key={`${x.k}-${x.v}`}>
+                        {x.cfg && !x.size ? <a href="#enquire">{inner}</a> : <div className="sc">{inner}</div>}
+                      </li>
+                    );
                   })}
                 </ul>
               </section>
