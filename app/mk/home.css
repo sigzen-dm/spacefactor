@@ -163,8 +163,8 @@
 .mk-home .svs-row .btn{ width: 100%; }}
 .mk-home .dev-row{ display: grid; grid-template-columns: repeat(9, 1fr); gap: 12px; }
 .mk-home .dev-row div{ height: 84px; display: grid; place-items: center; padding: 14px; border: 1.5px solid var(--line); border-radius: 18px; background: #fff; }
-.mk-home .dev-row img{ max-height: 42px; max-width: 100%; width: auto; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s; }
-.mk-home .dev-row div:hover img{ filter: none; opacity: 1; }
+.mk-home .dev-row img{ max-height: 42px; max-width: 100%; width: auto; object-fit: contain; transition: transform .3s; }
+.mk-home .dev-row div:hover img{ transform: scale(1.04); }
 .mk-home .c-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .mk-home .c-card{ display: grid; gap: 10px; align-content: start; padding: 26px; border-radius: 24px; background: var(--soft); }
 .mk-home .c-card .ic{ width: 50px; height: 50px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; }
@@ -470,8 +470,8 @@
 .mk-home .dv-grid a{ display: grid; grid-template-rows: 64px auto auto; gap: 6px; align-content: space-between; min-height: 164px; padding: 22px 22px 18px; text-decoration: none; color: var(--ink); transition: background .25s; }
 .mk-home .dv-grid a:hover{ background: #fff; }
 .mk-home .dl{ display: flex; align-items: center; }
-.mk-home .dl img{ max-height: 56px; max-width: 150px; width: auto; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: .8; transition: filter .3s, opacity .3s; }
-.mk-home .dv-grid a:hover .dl img{ filter: none; opacity: 1; }
+.mk-home .dl img{ max-height: 56px; max-width: 150px; width: auto; object-fit: contain; mix-blend-mode: multiply; transition: transform .3s; }
+.mk-home .dv-grid a:hover .dl img{ transform: scale(1.05); }
 .mk-home .dn{ font-size: 15px; font-weight: 500; }
 .mk-home .dv-grid small{ margin-top: -4px; font-size: 13px; color: var(--mut); }
 .mk-home .dv-grid a:hover .dn{ text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 5px; }
