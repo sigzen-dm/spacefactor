@@ -28,19 +28,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 // Icons for the amenities the project pages know; any other amenity gets a plain plus.
-/** Line icons for the "at a glance" card (24x24, stroked). */
-const FI: Record<string, string> = {
-  Configurations: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+/** Line icons for the "Key details" cards (24x24, stroked). */
+const SI: Record<string, string> = {
   Possession: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
   "Land area": "M4 4h16v16H4zM4 12h16M12 4v16",
   Towers: "M6 21V8l6-4 6 4v13M10 21v-5h4v5M10 11h4",
   Units: "M4 21V10l8-6 8 6v11zM9 21v-6h6v6",
   Floors: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
-  "RERA number": "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4",
   Amenities: "M12 3l2.2 5.3L20 9l-4.3 3.8 1.3 5.7-5-2.9-5 2.9 1.3-5.7L4 9l5.8-.7z",
   Gallery: "M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M9 9.5h.01",
   Location: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z",
-  "Same developer": "M5 21V5l8-2v18M13 9h6v12M8 8h2M8 12h2M8 16h2",
+  "Listed on": "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
+  "Last updated": "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
 };
 
 const AM: Record<string, string> = {
@@ -89,22 +88,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const mapHref =
     p.map_url || (hasAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.address.line}, Ahmedabad ${p.address.pincode}`)}` : "");
   const details = p.details_html ? sanitizeHtml(p.details_html) : "";
-  const ready = p.status === "Ready to Move";
-  // The strip shows only what the hero does not (the hero already has status, type, locality, developer and price).
-  // Tiles that point to a section on this page carry a link to it.
-  const f = p.facts ?? {};
-  const facts: { k: string; v: string; href?: string }[] = [
-    ...(p.configurations.length ? [{ k: "Configurations", v: p.configurations.map((c) => c.unit_type).join(", ") }] : []),
-    ...(p.possession ? [{ k: "Possession", v: p.possession }] : []),
-    ...(f.land_area ? [{ k: "Land area", v: f.land_area }] : []),
-    ...(f.towers ? [{ k: "Towers", v: String(f.towers) }] : []),
-    ...(f.units ? [{ k: "Units", v: String(f.units) }] : []),
-    ...(f.floors ? [{ k: "Floors", v: String(f.floors) }] : []),
-    ...(p.rera_number ? [{ k: "RERA number", v: p.rera_number, ...(p.rera_url ? { href: p.rera_url } : {}) }] : []),
-    ...(p.amenities.length ? [{ k: "Amenities", v: `${p.amenities.length} to enjoy`, href: "#amen" }] : []),
-    ...(p.gallery.length > 1 ? [{ k: "Gallery", v: `${p.gallery.length} photos`, href: "#gallery" }] : []),
-    ...(hasAddress || mapHref ? [{ k: "Location", v: p.address.pincode ? `Ahmedabad ${p.address.pincode}` : "See on map", href: "#location" }] : []),
-    ...(p.developer && devCount > 1 ? [{ k: "Same developer", v: `${devCount} projects listed`, href: "#developer" }] : []),
+  const type = p.configurations.length ? p.type : p.summary_type;
+  const facts: [string, string][] = [
+    ["Status", p.status],
+    ["Type", type],
+    ...(p.configurations.length ? ([["Configurations", p.configurations.map((c) => c.unit_type).join(", ")]] as [string, string][]) : []),
+    ["Locality", where],
+    ...(p.developer ? ([["Developer", p.developer.name]] as [string, string][]) : []),
+    ...(p.rera_number ? ([["RERA number", p.rera_number]] as [string, string][]) : []),
   ];
   const steps = [
     { k: "Overview", h: `About ${p.name}`, body: <>{p.overview.map((t) => <p key={t}>{t}</p>)}</> },
@@ -115,6 +106,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const faqs = projectFaqs(p, settings);
   const published = p.published_on ?? p.modified;
   const waProject = all.items.map((x) => x.name);
+  // "Key details" cards: only what the hero and the facts strip above do not already show.
+  const sf = p.facts ?? {};
+  const snap: { k: string; v: string; href?: string }[] = [
+    ...(p.possession ? [{ k: "Possession", v: p.possession }] : []),
+    ...(sf.land_area ? [{ k: "Land area", v: sf.land_area }] : []),
+    ...(sf.towers ? [{ k: "Towers", v: String(sf.towers) }] : []),
+    ...(sf.units ? [{ k: "Units", v: String(sf.units) }] : []),
+    ...(sf.floors ? [{ k: "Floors", v: String(sf.floors) }] : []),
+    ...(p.amenities.length ? [{ k: "Amenities", v: `${p.amenities.length} to enjoy`, href: "#amen" }] : []),
+    ...(p.gallery.length > 1 ? [{ k: "Gallery", v: `${p.gallery.length} photos`, href: "#gallery" }] : []),
+    ...(hasAddress || mapHref ? [{ k: "Location", v: p.address.pincode ? `Ahmedabad ${p.address.pincode}` : "See on map", href: "#location" }] : []),
+    ...(published ? [{ k: p.published_on ? "Listed on" : "Last updated", v: new Date(published).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) }] : []),
+  ];
 
   return (
     <div className="mk-proj">
@@ -130,11 +134,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h1>
               {words.length ? `${words.join(" ")} ` : ""}<em>{last}</em> <span className="h1s">{h1sub}</span>
             </h1>
-            <div className="chips">
-              <span className={`chip${ready ? " rd" : ""}`}>{p.status}</span>
-              <span className="chip">{where}</span>
-              <span className="chip">{typeLine(p)}</span>
-            </div>
           </div>
           <aside className="info" aria-label="Price">
             <dl>
@@ -146,31 +145,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="cue" aria-hidden="true">Scroll<i /></div>
       </section>
 
-      {facts.length ? (
-        <section className="facts" aria-label="Project at a glance">
-          <div className="wrap">
-            <ul className="fcard">
-              {facts.map((x) => {
-                const inner = (
-                  <>
-                    <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d={FI[x.k] ?? "M12 5v14M5 12h14"} /></svg></i>
-                    <span><small>{x.k}</small><b>{x.v.split("/").map((part, i) => (i ? ["/", <wbr key={i} />, part] : part))}</b></span>
-                  </>
-                );
-                return (
-                  <li key={x.k} className={x.v.length > 18 ? "wide" : undefined}>
-                    {x.href ? (
-                      x.href.startsWith("#") ? <a href={x.href}>{inner}</a> : <a href={x.href} target="_blank" rel="noopener">{inner}</a>
-                    ) : (
-                      <div className="fi">{inner}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      ) : null}
+      <section className="facts" aria-label="Key facts">
+        <div className="wrap">
+          <dl className="fgrid">
+            {facts.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <ProjectScene img={img} alt={`${p.name} project visual, artistic impression`} steps={steps} />
 
@@ -208,6 +191,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <p className="addr2">{hasAddress ? `${p.address.line}, Ahmedabad${p.address.pincode ? ` ${p.address.pincode}` : ""}, Gujarat` : `${where}, Ahmedabad`}</p>
                 <MapLoad query={`${p.name}, ${hasAddress ? `${p.address.line}, ` : ""}Ahmedabad${p.address.pincode ? ` ${p.address.pincode}` : ""}`} label={p.name} />
                 {mapHref ? <p style={{ marginTop: 14 }}><a className="link2" href={mapHref} target="_blank" rel="noopener">Get directions</a></p> : null}
+              </section>
+            ) : null}
+
+            {snap.length ? (
+              <section className="blk" id="snapshot">
+                <div className="s-head"><span className="kicker">Good to know</span><h2>Key details</h2></div>
+                <ul className="sgrid">
+                  {snap.map((x) => {
+                    const inner = (
+                      <>
+                        <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI[x.k] ?? "M12 5v14M5 12h14"} /></svg></i>
+                        <span><small>{x.k}</small><b>{x.v}</b></span>
+                      </>
+                    );
+                    return <li key={x.k}>{x.href ? <a href={x.href}>{inner}</a> : <div className="sc">{inner}</div>}</li>;
+                  })}
+                </ul>
               </section>
             ) : null}
 
