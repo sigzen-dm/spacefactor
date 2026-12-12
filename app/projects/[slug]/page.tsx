@@ -210,24 +210,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="cue" aria-hidden="true">Scroll<i /></div>
       </section>
 
-      <section className="bro" id="brochure" aria-label="Brochure">
-        <div className="wrap">
-          <div className="bro-in">
-            <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5" /></svg></i>
-            <div>
-              <small>Brochure</small>
-              <h2>{p.brochure ? `Download the ${short} brochure` : `Get the ${short} brochure`}</h2>
-              <p>{p.brochure ? `Read the full details of ${p.name} at your own pace.` : "Share your number and the Space Factor team will send it to you."}</p>
-            </div>
-            {p.brochure ? (
-              <a className="btn btn-white" href={p.brochure} target="_blank" rel="noopener" download data-event="brochure_download">Download brochure</a>
-            ) : (
-              <a className="btn btn-white" href="#enquire" data-event="brochure_request">Get the brochure</a>
-            )}
-          </div>
-        </div>
-      </section>
-
       <ProjectScene img={img} alt={`${p.name} project visual, artistic impression`} steps={steps} />
 
       <div className="light">
@@ -331,6 +313,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </div>
               </section>
             ) : null}
+
+            <section className="blk" id="brochure" aria-label="Brochure">
+              <div className="bro-in">
+                <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5" /></svg></i>
+                <div>
+                  <small>Brochure</small>
+                  <h2>{p.brochure ? `Download the ${short} brochure` : `Get the ${short} brochure`}</h2>
+                  <p>{p.brochure ? `Read the full details of ${p.name} at your own pace.` : "Share your number and the Space Factor team will send it to you."}</p>
+                </div>
+                {p.brochure ? (
+                  <a className="btn btn-white" href={p.brochure} target="_blank" rel="noopener" download data-event="brochure_download">Download brochure</a>
+                ) : (
+                  <a className="btn btn-white" href="#enquire" data-event="brochure_request">Get the brochure</a>
+                )}
+              </div>
+            </section>
 
             <section className="blk" id="faq">
               <div className="s-head"><span className="kicker">FAQ</span><h2>Questions about {p.name}</h2></div>
