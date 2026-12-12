@@ -314,6 +314,11 @@
 .mk-proj .t-amber{ --tb: #fff1d1; --tf: #c77d00; }
 .mk-proj .t-rose{ --tb: #ffe3ef; --tf: #cf2f77; }
 .mk-proj .t-slate{ --tb: #e8ecf1; --tf: #3d4a5c; }
+.mk-proj .addr2{ margin: 0 0 16px; color: var(--mut); max-width: 62ch; }
+.mk-proj .mapload{ display: grid; justify-items: start; align-content: center; gap: 12px; min-height: 190px; padding: 28px; border-radius: 22px; background: var(--soft); margin-bottom: 20px; }
+.mk-proj .mapload span{ font-size: 14px; color: var(--mut); }
+.mk-proj .mapload.mapon{ padding: 0; overflow: hidden; min-height: 0; }
+.mk-proj .mapload iframe{ display: block; width: 100%; height: 380px; border: 0; }
 .mk-proj .link2{ font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 5px; }
 .mk-proj .disc{ padding-block: 28px 56px; }
 .mk-proj .disc p{ margin: 0 0 6px; font-size: 13px; color: var(--mut); }
