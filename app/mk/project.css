@@ -333,7 +333,12 @@
 .mk-proj .lbf{ display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 14px; }
 .mk-proj .lbn, .mk-proj .lbc{ width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--black); font: 600 20px/1 var(--sans); cursor: pointer; }
 .mk-proj .lbc{ position: absolute; right: 10px; top: 10px; z-index: 2; }
-.mk-proj dialog#bro{ width: min(460px, calc(100% - 24px)); }
+.mk-proj dialog#bro{ width: min(480px, calc(100% - 24px)); }
+.mk-proj .bro-pop{ position: relative; }
+.mk-proj .bro-x{ position: absolute; top: 14px; right: 14px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.mk-proj .bro-x:hover{ background: rgba(255,255,255,.24); }
+.mk-proj .bro-x svg{ width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mk-proj dialog#bro .form h2{ padding-right: 40px; font-size: 28px; }
 .mk-proj .bf{ position: relative; display: grid; gap: 14px; padding: 32px 28px 28px; border-radius: 26px; background: var(--black); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
 .mk-proj .bf h2{ font-size: 28px; font-weight: 500; line-height: 1.1; padding-right: 40px; }
 .mk-proj .bf > p{ margin: 0; color: #cfcfcf; }

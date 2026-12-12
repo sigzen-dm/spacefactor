@@ -20,6 +20,8 @@ interface Props {
   variant?: "card" | "ctc" | "st" | "fcard" | "proj";
   /** Pre-selected project or service in the list (the visitor can change it). */
   initial?: string;
+  /** Label of the submit button on the project form. */
+  cta?: string;
 }
 
 type Errors = Partial<Record<"name" | "mobile" | "email" | "interest" | "consent", string>>;
@@ -34,7 +36,7 @@ function readUtm() {
 }
 
 /** Brief 6.9: Name*, Mobile* (Indian number check), Email, Project or Service, Message, Preferred time, consent*. Honeypot + server checks. */
-export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us what you are looking for. We will call you back.", enquiryType, project, service, projects, services, whatsapp, variant = "card", initial }: Props) {
+export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us what you are looking for. We will call you back.", enquiryType, project, service, projects, services, whatsapp, variant = "card", initial, cta }: Props) {
   const id = useId();
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
@@ -151,7 +153,7 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
         <label className="consent"><input type="checkbox" name="consent" aria-required="true" aria-invalid={!!errors.consent} /><span>{consentText}{star}</span></label>
         {errors.consent ? <p role="alert" style={{ color: "#ffb4a8", fontSize: 13, fontWeight: 600, margin: 0 }}>{errors.consent}</p> : null}
         {topError ? <p role="alert" style={{ color: "#ffb4a8", fontSize: 13, margin: 0 }}>{topError}</p> : null}
-        <button className="btn btn-w" type="submit" disabled={busy}>{busy ? "Sending…" : "Request a call back"}</button>
+        <button className="btn btn-w" type="submit" disabled={busy}>{busy ? "Sending…" : (cta ?? "Request a call back")}</button>
         <a className="btn btn-o" href={`https://wa.me/${whatsapp}?text=${waText}`} target="_blank" rel="noopener" data-event="whatsapp_click"><WhatsAppIcon />WhatsApp the team</a>
       </form>
     );
