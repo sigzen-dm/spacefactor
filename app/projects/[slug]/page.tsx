@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { getProject, getProjects, getServices, getSiteSettings } from "@/lib/erp";
 import { projectFaqs } from "@/lib/faqs";
 import { cardType, cover, locFull, typeLine } from "@/lib/format";
-import { sanitizeHtml } from "@/lib/sanitize";
+import { detailBlocks } from "@/lib/detail-cards";
 import { breadcrumbs, faqPage, projectSchema } from "@/lib/schema";
 import { meta, pattern } from "@/lib/seo";
 import "@/app/mk/project.css";
@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 // Icons for the amenities the project pages know; any other amenity gets a plain plus.
 /** Line icons for the "Key details" cards (24x24, stroked). */
 const SI: Record<string, string> = {
+  Info: "M12 8h.01M11 12h1v5h1M12 3a9 9 0 100 18 9 9 0 000-18z",
+  Pin: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z",
   Configuration: "M3 19V6M3 14h18v5M21 19v-7a3 3 0 00-3-3h-7v5M7 11.5h.01",
   "Average carpet area": "M4 4h16v16H4zM4 12h16M12 4v16",
   Possession: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
@@ -89,7 +91,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const hasAddress = Boolean(p.address.line);
   const mapHref =
     p.map_url || (hasAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.address.line}, Ahmedabad ${p.address.pincode}`)}` : "");
-  const details = p.details_html ? sanitizeHtml(p.details_html) : "";
+  const blocks = p.details_html ? detailBlocks(p.details_html) : [];
   const type = p.configurations.length ? p.type : p.summary_type;
   const facts: [string, string][] = [
     ["Status", p.status],
@@ -174,13 +176,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </section>
             ) : null}
 
-            {details ? (
-              <section className="blk" id="details">
-                <div className="s-head"><span className="kicker">Project details</span><h2>More about {p.name}</h2></div>
-                <div className="rich" dangerouslySetInnerHTML={{ __html: details }} />
-              </section>
-            ) : null}
-
             {p.gallery.length > 1 ? (
               <section className="blk" id="gallery">
                 <div className="s-head"><span className="kicker">Gallery</span><h2>Photos of {p.name}</h2></div>
@@ -197,28 +192,55 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </section>
             ) : null}
 
-            {snap.length ? (
-              <section className="blk" id="snapshot">
-                <div className="s-head"><span className="kicker">{cfgCards.length ? "Homes on offer" : "Good to know"}</span><h2>{cfgCards.length ? "Configurations & details" : "Key details"}</h2></div>
-                <ul className="sgrid">
-                  {snap.map((x) => {
-                    const inner = (
-                      <>
-                        <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI[x.k] ?? "M12 5v14M5 12h14"} /></svg></i>
-                        <span>
-                          <small>{x.k}</small>
-                          <b>{x.v}</b>
-                          {x.cfg ? <em>{x.size ?? "Size on request"}</em> : null}
-                        </span>
-                      </>
-                    );
-                    return (
-                      <li key={`${x.k}-${x.v}`}>
-                        {x.cfg && !x.size ? <a href="#enquire">{inner}</a> : <div className="sc">{inner}</div>}
-                      </li>
-                    );
-                  })}
-                </ul>
+            {snap.length || blocks.length ? (
+              <section className="blk" id="details">
+                <div className="s-head"><span className="kicker">Project details</span><h2>More about {p.name}</h2></div>
+                {snap.length ? (
+                  <ul className="sgrid">
+                    {snap.map((x) => {
+                      const inner = (
+                        <>
+                          <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI[x.k] ?? "M12 5v14M5 12h14"} /></svg></i>
+                          <span>
+                            <small>{x.k}</small>
+                            <b>{x.v}</b>
+                            {x.cfg ? <em>{x.size ?? "Size on request"}</em> : null}
+                          </span>
+                        </>
+                      );
+                      return (
+                        <li key={`${x.k}-${x.v}`}>
+                          {x.cfg && !x.size ? <a href="#enquire">{inner}</a> : <div className="sc">{inner}</div>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
+                {blocks.length ? (
+                  <div className="dgrid">
+                    {blocks.map((b, n) =>
+                      b.kind === "text" ? (
+                        <article className="dcard" key={n}>
+                          <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI.Info} /></svg></i>
+                          <p>{b.text}</p>
+                        </article>
+                      ) : (
+                        <article className="dcard dlist" key={n}>
+                          {b.title ? <h3>{b.title}</h3> : null}
+                          <ul>
+                            {b.items.map((it) => (
+                              <li key={it.name}>
+                                <i className="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={SI.Pin} /></svg></i>
+                                <span>{it.name}</span>
+                                <b>{it.value.replace(/\bminutes?\b/i, "min").replace(/\bkms\b/i, "km")}</b>
+                              </li>
+                            ))}
+                          </ul>
+                        </article>
+                      ),
+                    )}
+                  </div>
+                ) : null}
               </section>
             ) : null}
 
