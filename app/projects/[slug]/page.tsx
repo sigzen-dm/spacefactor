@@ -28,6 +28,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 // Icons for the amenities the project pages know; any other amenity gets a plain plus.
+/** Line icons for the "at a glance" card (24x24, stroked). */
+const FI: Record<string, string> = {
+  Configurations: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  Possession: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
+  "Land area": "M4 4h16v16H4zM4 12h16M12 4v16",
+  Towers: "M6 21V8l6-4 6 4v13M10 21v-5h4v5M10 11h4",
+  Units: "M4 21V10l8-6 8 6v11zM9 21v-6h6v6",
+  Floors: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
+  "RERA number": "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4",
+  Amenities: "M12 3l2.2 5.3L20 9l-4.3 3.8 1.3 5.7-5-2.9-5 2.9 1.3-5.7L4 9l5.8-.7z",
+  Gallery: "M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M9 9.5h.01",
+  Location: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z",
+  "Same developer": "M5 21V5l8-2v18M13 9h6v12M8 8h2M8 12h2M8 16h2",
+};
+
 const AM: Record<string, string> = {
   Pool: "M3 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M3 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M9 12V6a2 2 0 014 0",
   Lift: "M6 3h12v18H6zM10 9l2-2 2 2M10 15l2 2 2-2",
@@ -134,18 +149,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {facts.length ? (
         <section className="facts" aria-label="Project at a glance">
           <div className="wrap">
-            <dl className="fgrid">
-              {facts.map((x) => (
-                <div key={x.k}>
-                  <dt>{x.k}</dt>
-                  <dd>
+            <ul className="fcard">
+              {facts.map((x) => {
+                const inner = (
+                  <>
+                    <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d={FI[x.k] ?? "M12 5v14M5 12h14"} /></svg></i>
+                    <span><small>{x.k}</small><b>{x.v.split("/").map((part, i) => (i ? ["/", <wbr key={i} />, part] : part))}</b></span>
+                  </>
+                );
+                return (
+                  <li key={x.k} className={x.v.length > 18 ? "wide" : undefined}>
                     {x.href ? (
-                      x.href.startsWith("#") ? <a href={x.href}>{x.v}</a> : <a href={x.href} target="_blank" rel="noopener">{x.v}</a>
-                    ) : x.v}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+                      x.href.startsWith("#") ? <a href={x.href}>{inner}</a> : <a href={x.href} target="_blank" rel="noopener">{inner}</a>
+                    ) : (
+                      <div className="fi">{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       ) : null}
