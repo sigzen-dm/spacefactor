@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { getProject, getProjects, getServices, getSiteSettings } from "@/lib/erp";
 import { projectFaqs } from "@/lib/faqs";
 import { cardType, cover, locFull, typeLine } from "@/lib/format";
+import { brochureFile } from "@/lib/brochure";
 import { detailBlocks } from "@/lib/detail-cards";
 import { breadcrumbs, faqPage, projectSchema } from "@/lib/schema";
 import { meta, pattern } from "@/lib/seo";
@@ -171,6 +172,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const faqs = projectFaqs(p, settings);
   const published = p.published_on ?? p.modified;
   const waProject = all.items.map((x) => x.name);
+  // The file itself is never put in the page: the visitor gets it after sending the brochure form.
+  const hasFile = Boolean(p.brochure || (await brochureFile(p.name)));
   // "Configurations & details" cards: every configuration from the ERP (with its size when the ERP has one), then the other
   // details the ERP holds. Anything not in the ERP is left out. The hero and the strip above do not repeat these.
   const sf = p.facts ?? {};
@@ -320,14 +323,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5" /></svg></i>
                 <div>
                   <small>Brochure</small>
-                  <h2>{p.brochure ? `Download the ${short} brochure` : `Get the ${short} brochure`}</h2>
-                  <p>{p.brochure ? `Read the full details of ${p.name} at your own pace.` : "Share your number and the Space Factor team will send it to you."}</p>
+                  <h2>{hasFile ? `Download the ${short} brochure` : `Get the ${short} brochure`}</h2>
+                  <p>{hasFile ? `Tell us a little about yourself and the ${p.name} brochure opens straight away.` : "Share your details and the Space Factor team will send it to you."}</p>
                 </div>
-                {p.brochure ? (
-                  <a className="btn btn-white" href={p.brochure} target="_blank" rel="noopener" download data-event="brochure_download">Download brochure</a>
-                ) : (
-                  <BrochureAsk project={p.name} short={short} projects={waProject.includes(p.name) ? waProject : [p.name, ...waProject]} services={services.map((s) => s.title)} whatsapp={settings.whatsapp} />
-                )}
+                <BrochureAsk project={p.name} short={short} hasFile={hasFile} projects={waProject.includes(p.name) ? waProject : [p.name, ...waProject]} services={services.map((s) => s.title)} whatsapp={settings.whatsapp} />
               </div>
             </section>
 

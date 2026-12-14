@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createEnquiry } from "@/lib/erp";
+import { brochureFile, brochureLink } from "@/lib/brochure";
 
 /**
  * Brief 6.9 and 10.4: validates the enquiry on the server, applies a honeypot and a rate limit (5 per IP per hour),
@@ -71,6 +72,10 @@ export async function POST(req: Request) {
     const res = await createEnquiry(data);
     // A validation message from the ERP (HTTP 417) is safe to show; anything else stays generic.
     if (!res.ok) return NextResponse.json({ ok: false, error: res.error ?? "Please check the form and try again." }, { status: 422 });
+    // A brochure enquiry gets the file straight away: a signed link that works for 15 minutes.
+    if (data.enquiry_type === "Brochure" && data.project && (await brochureFile(data.project))) {
+      return NextResponse.json({ ok: true, brochure: brochureLink(data.project) });
+    }
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("[enquiry]", e);
