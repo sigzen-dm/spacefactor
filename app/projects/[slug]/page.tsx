@@ -16,6 +16,9 @@ import { breadcrumbs, faqPage, projectSchema } from "@/lib/schema";
 import { meta, pattern } from "@/lib/seo";
 import "@/app/mk/project.css";
 
+// The brochure download block is switched off for now. Set to true to show it again.
+const SHOW_BROCHURE = false;
+
 export async function generateStaticParams() {
   const { items } = await getProjects({ page_length: 500 });
   return items.map((p) => ({ slug: p.slug }));
@@ -173,7 +176,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const published = p.published_on ?? p.modified;
   const waProject = all.items.map((x) => x.name);
   // The file itself is never put in the page: the visitor gets it after sending the brochure form.
-  const hasFile = Boolean(p.brochure || (await brochureFile(p.name)));
+  const hasFile = SHOW_BROCHURE && Boolean(p.brochure || (await brochureFile(p.name)));
   // "Configurations & details" cards: every configuration from the ERP (with its size when the ERP has one), then the other
   // details the ERP holds. Anything not in the ERP is left out. The hero and the strip above do not repeat these.
   const sf = p.facts ?? {};
@@ -318,6 +321,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </section>
             ) : null}
 
+            {SHOW_BROCHURE ? (
             <section className="blk" id="brochure" aria-label="Brochure">
               <div className="bro-in">
                 <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5" /></svg></i>
@@ -329,6 +333,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <BrochureAsk project={p.name} short={short} hasFile={hasFile} projects={waProject.includes(p.name) ? waProject : [p.name, ...waProject]} services={services.map((s) => s.title)} whatsapp={settings.whatsapp} />
               </div>
             </section>
+            ) : null}
 
             <section className="blk" id="faq">
               <div className="s-head"><span className="kicker">FAQ</span><h2>Questions about {p.name}</h2></div>
