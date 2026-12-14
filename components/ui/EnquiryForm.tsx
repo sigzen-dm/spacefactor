@@ -22,6 +22,10 @@ interface Props {
   initial?: string;
   /** Label of the submit button on the project form. */
   cta?: string;
+  /** Project form only: also asks for the email (required) and an optional message. */
+  full?: boolean;
+  /** When given, the form does not go to the thank-you page: it reports the result here (used by the brochure pop-up). */
+  onDone?: (r: { name: string; brochure?: string }) => void;
 }
 
 type Errors = Partial<Record<"name" | "mobile" | "email" | "interest" | "consent", string>>;
@@ -36,7 +40,7 @@ function readUtm() {
 }
 
 /** Brief 6.9: Name*, Mobile* (Indian number check), Email, Project or Service, Message, Preferred time, consent*. Honeypot + server checks. */
-export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us what you are looking for. We will call you back.", enquiryType, project, service, projects, services, whatsapp, variant = "card", initial, cta }: Props) {
+export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us what you are looking for. We will call you back.", enquiryType, project, service, projects, services, whatsapp, variant = "card", initial, cta, full, onDone }: Props) {
   const id = useId();
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
@@ -53,7 +57,8 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
     const errs: Errors = {};
     if (get("name").length < 2) errs.name = "Please enter your name.";
     if (!/^(\+?91[\-\s]?)?[6-9]\d{9}$/.test(get("mobile").replace(/[\s\-]/g, ""))) errs.mobile = "Please enter a valid Indian mobile number.";
-    if (get("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(get("email"))) errs.email = "Please enter a valid email address.";
+    if (variant === "proj" && full && !get("email")) errs.email = "Please enter your email address.";
+    else if (get("email") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(get("email"))) errs.email = "Please enter a valid email address.";
     // The contact form ("st") has no general option: one service or project must be chosen.
     if (variant === "st" && !get("interest")) errs.interest = "Please select a service or a project.";
     if (!f.get("consent")) errs.consent = "Please tick the box so we can contact you.";
@@ -85,10 +90,11 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
     setBusy(true);
     try {
       const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      const json = (await res.json()) as { ok: boolean; error?: string };
+      const json = (await res.json()) as { ok: boolean; error?: string; brochure?: string };
       if (!res.ok || !json.ok) throw new Error(json.error || "Something went wrong. Please call us instead.");
       (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "enquiry_submit", enquiry_type: enquiryType, project: body.project, service: body.service });
-      router.push("/thank-you");
+      if (onDone) onDone({ name: body.name, brochure: json.brochure });
+      else router.push("/thank-you");
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "Something went wrong. Please call us instead.");
     } finally {
@@ -144,12 +150,18 @@ export function EnquiryForm({ title = "Talk to Space Factor", intro = "Tell us w
           <div className="f"><label htmlFor={fid("name")}>Name</label><input id={fid("name")} name="name" autoComplete="name" aria-invalid={!!errors.name} /></div>
           <div className="f"><label htmlFor={fid("mob")}>Mobile</label><input id={fid("mob")} name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit number" aria-invalid={!!errors.mobile} /></div>
         </div>
+        {full ? (
+          <div className="f"><label htmlFor={fid("em")}>Email</label><input id={fid("em")} name="email" type="email" autoComplete="email" placeholder="you@example.com" aria-invalid={!!errors.email} /></div>
+        ) : null}
         <div className="f">
           <label htmlFor={fid("int")}>Project</label>
           <select id={fid("int")} name="interest" value={interest} onChange={(e) => setInterest(e.target.value)}>
             {projects.map((x) => <option key={x}>{x}</option>)}
           </select>
         </div>
+        {full ? (
+          <div className="f"><label htmlFor={fid("msg")}>Message (optional)</label><textarea id={fid("msg")} name="message" rows={2} placeholder="Anything you would like us to know" /></div>
+        ) : null}
         <label className="consent"><input type="checkbox" name="consent" aria-required="true" aria-invalid={!!errors.consent} /><span>{consentText}{star}</span></label>
         {errors.consent ? <p role="alert" style={{ color: "#ffb4a8", fontSize: 13, fontWeight: 600, margin: 0 }}>{errors.consent}</p> : null}
         {topError ? <p role="alert" style={{ color: "#ffb4a8", fontSize: 13, margin: 0 }}>{topError}</p> : null}
