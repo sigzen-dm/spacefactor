@@ -343,6 +343,19 @@
 .mk-proj .bro-x:hover{ background: rgba(255,255,255,.24); }
 .mk-proj .bro-x svg{ width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .mk-proj dialog#bro .form h2{ padding-right: 40px; font-size: 28px; }
+/* In-page brochure viewer: pages are drawn on canvases, so there is no browser PDF toolbar to save from. */
+.mk-proj dialog#brov{ border: 0; padding: 0; color: #fff; background: #1b1b1b; width: min(980px, calc(100% - 24px)); height: calc(100dvh - 24px); max-width: none; max-height: none; border-radius: 24px; overflow: hidden; }
+.mk-proj dialog#brov[open]{ display: flex; flex-direction: column; }
+.mk-proj dialog#brov::backdrop{ background: rgba(10,10,10,.85); }
+.mk-proj .bv-x{ top: 10px; right: 12px; }
+.mk-proj .bv-bar{ flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 64px 12px 20px; background: #0a0a0a; border-bottom: 1px solid rgba(255,255,255,.1); }
+.mk-proj .bv-bar b{ font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+.mk-proj .bv-bar .bv-dl{ min-height: 40px; padding-inline: 20px; background: #fff; color: var(--black); }
+.mk-proj .bv-pages{ flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: grid; gap: 12px; align-content: start; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.mk-proj .bv-page{ width: 100%; max-width: 900px; margin-inline: auto; background: #fff; border-radius: 6px; overflow: hidden; }
+.mk-proj .bv-page canvas{ display: block; width: 100%; height: 100%; pointer-events: none; }
+.mk-proj .bv-msg{ margin: 40px 16px; text-align: center; color: #cfcfcf; }
+@media print{ .mk-proj dialog#brov{ display: none !important; } }
 .mk-proj .bro-ok .btn{ width: 100%; }
 .mk-proj .bro-ok p{ margin: 0; color: #cfcfcf; }
 .mk-proj .bro-ok .bro-note{ font-size: 13px; color: #a9a9a9; }
