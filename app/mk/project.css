@@ -352,7 +352,8 @@
 .mk-proj .bv-bar b{ font-size: 15px; font-weight: 600; letter-spacing: .02em; }
 .mk-proj .bv-bar .bv-dl{ min-height: 40px; padding-inline: 20px; background: #fff; color: var(--black); }
 .mk-proj .bv-pages{ flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: grid; gap: 12px; align-content: start; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.mk-proj .bv-page{ width: 100%; max-width: 900px; margin-inline: auto; background: #fff; border-radius: 6px; overflow: hidden; }
+/* No overflow clip or rounded corners here: clipping big canvases this way makes Chrome paint them in stripes. */
+.mk-proj .bv-page{ width: 100%; max-width: 900px; margin-inline: auto; background: #fff; }
 .mk-proj .bv-page canvas{ display: block; width: 100%; height: 100%; pointer-events: none; }
 .mk-proj .bv-msg{ margin: 40px 16px; text-align: center; color: #cfcfcf; }
 @media print{ .mk-proj dialog#brov{ display: none !important; } }

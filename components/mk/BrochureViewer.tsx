@@ -53,15 +53,25 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
   useEffect(() => {
     const root = box.current;
     if (!root || state !== "ready") return;
+    // gen[n] changes when page n leaves the screen area, so a drawing still in progress is dropped.
     const drawn = new Set<number>();
+    const gen = new Map<number, number>();
     const io = new IntersectionObserver(
       (list) => {
         for (const e of list) {
-          if (!e.isIntersecting) continue;
           const el = e.target as HTMLDivElement;
           const n = Number(el.dataset.n);
+          if (!e.isIntersecting) {
+            // Free pages far from the screen, so a long brochure does not hold dozens of large canvases.
+            if (drawn.delete(n)) {
+              gen.set(n, (gen.get(n) ?? 0) + 1);
+              el.replaceChildren();
+            }
+            continue;
+          }
           if (drawn.has(n) || !doc.current) continue;
           drawn.add(n);
+          const mine = gen.get(n) ?? 0;
           void (async () => {
             try {
               const page = await doc.current!.getPage(n);
@@ -74,6 +84,7 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
               const ctx = canvas.getContext("2d");
               if (!ctx) return;
               await page.render({ canvasContext: ctx, viewport: vp }).promise;
+              if ((gen.get(n) ?? 0) !== mine) return;
               el.style.aspectRatio = `${base.width} / ${base.height}`;
               el.replaceChildren(canvas);
             } catch {
