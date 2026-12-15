@@ -328,7 +328,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <div>
                   <small>Brochure</small>
                   <h2>{hasFile ? `View or download the ${short} brochure` : `Get the ${short} brochure`}</h2>
-                  <p>{hasFile ? "Read it online right now, no form needed. To keep a copy, share a few details and it downloads." : "Share your details and the Space Factor team will send it to you."}</p>
+                  {hasFile ? null : <p>Share your details and the Space Factor team will send it to you.</p>}
                 </div>
                 <BrochureAsk project={p.name} short={short} hasFile={hasFile} projects={waProject.includes(p.name) ? waProject : [p.name, ...waProject]} services={services.map((s) => s.title)} whatsapp={settings.whatsapp} />
               </div>
