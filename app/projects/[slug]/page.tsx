@@ -16,8 +16,8 @@ import { breadcrumbs, faqPage, projectSchema } from "@/lib/schema";
 import { meta, pattern } from "@/lib/seo";
 import "@/app/mk/project.css";
 
-// The brochure download block is switched off for now. Set to true to show it again.
-const SHOW_BROCHURE = false;
+// The brochure download block. Set to false to hide it.
+const SHOW_BROCHURE = true;
 
 export async function generateStaticParams() {
   const { items } = await getProjects({ page_length: 500 });
