@@ -1,9 +1,10 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { getProjects } from "@/lib/erp";
 
 /**
- * Project brochures. The project API does not send the "Property Brochure" file yet, so the site reads it from the property record
- * in the ERP (field property_brochure), server side, with the same key it already uses for the project API.
+ * Project brochures. The project API sends the brochure file (property_brochure); for a file it leaves out (a private one), the site
+ * reads the property record in the ERP, server side, with the same key it already uses for the project API.
  *
  * The file link is never put in a page. A visitor gets it only after sending the brochure form: the enquiry route then hands back a
  * signed, short-lived /api/brochure link, and that route streams the file from the ERP (public and private files alike).
@@ -19,6 +20,15 @@ const auth = (): Record<string, string> => ({ Accept: "application/json", ...(KE
 /** The brochure path stored on the property ("/files/x.pdf" or "/private/files/x.pdf"), or undefined when there is none. */
 export async function brochureFile(projectName: string): Promise<string | undefined> {
   if (!BASE || !KEY || !SECRET || !projectName) return undefined;
+  // The project API now sends the brochure (property_brochure), so use that first.
+  try {
+    const { items } = await getProjects({ page_length: 500 });
+    const b = items.find((x) => x.name === projectName)?.brochure;
+    if (b && /^\/(private\/)?files\//.test(b)) return b;
+  } catch {
+    /* fall through to the property record */
+  }
+  // Otherwise (a private file, or a record the API does not return) read it from the property record in the ERP.
   try {
     const u = new URL("/api/resource/Property Details", BASE);
     u.searchParams.set("filters", JSON.stringify([["property_name", "=", projectName]]));
