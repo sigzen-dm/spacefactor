@@ -1,6 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { getProjects } from "@/lib/erp";
+import { getProject, getProjects } from "@/lib/erp";
 
 /**
  * Project brochures. The project API sends the brochure file (property_brochure); for a file it leaves out (a private one), the site
@@ -22,8 +22,10 @@ export async function brochureFile(projectName: string): Promise<string | undefi
   if (!BASE || !KEY || !SECRET || !projectName) return undefined;
   // The project API now sends the brochure (property_brochure), so use that first.
   try {
+    // Only the detail call carries the brochure, so find the project's slug from the list first.
     const { items } = await getProjects({ page_length: 500 });
-    const b = items.find((x) => x.name === projectName)?.brochure;
+    const slug = items.find((x) => x.name === projectName)?.slug;
+    const b = slug ? (await getProject(slug))?.brochure : undefined;
     if (b && /^\/(private\/)?files\//.test(b)) return b;
   } catch {
     /* fall through to the property record */

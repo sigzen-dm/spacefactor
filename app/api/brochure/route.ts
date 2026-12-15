@@ -2,11 +2,24 @@ import { brochureFile, brochureProject, fetchBrochure } from "@/lib/brochure";
 
 export const dynamic = "force-dynamic";
 
-/** Streams a project brochure after the visitor has sent the brochure form (the link carries a signed, 15 minute token). */
+/**
+ * Streams a project brochure.
+ *  - /api/brochure?p=<project name>   opens it in the browser for anyone (view only).
+ *  - /api/brochure?t=<signed token>   downloads it. The token is handed out after the brochure form is sent and works for 15 minutes.
+ */
 export async function GET(req: Request) {
-  const token = new URL(req.url).searchParams.get("t") ?? "";
-  const project = brochureProject(token);
-  if (!project) return new Response("This link has expired. Please request the brochure again.", { status: 403 });
+  const q = new URL(req.url).searchParams;
+  const token = q.get("t");
+  let project: string | null;
+  let download = false;
+  if (token) {
+    project = brochureProject(token);
+    if (!project) return new Response("This link has expired. Please request the brochure again.", { status: 403 });
+    download = true;
+  } else {
+    project = (q.get("p") ?? "").trim().slice(0, 200) || null;
+    if (!project) return new Response("Brochure not found.", { status: 404 });
+  }
   const path = await brochureFile(project);
   if (!path) return new Response("Brochure not found.", { status: 404 });
   const upstream = await fetchBrochure(path);
@@ -15,7 +28,7 @@ export async function GET(req: Request) {
   return new Response(upstream.body, {
     headers: {
       "Content-Type": upstream.headers.get("content-type") ?? "application/pdf",
-      "Content-Disposition": `inline; filename="${file}"`,
+      "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${file}"`,
       "Cache-Control": "private, no-store",
       "X-Robots-Tag": "noindex",
     },

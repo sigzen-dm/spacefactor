@@ -228,6 +228,9 @@
 .mk-proj .bro-in h2{ margin: 4px 0 4px; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.15; }
 .mk-proj .bro-in p{ margin: 0; opacity: .92; }
 .mk-proj .bro-in .btn{ flex: none; color: var(--black); }
+.mk-proj .bro-in .bro-acts{ display: flex; flex: none; flex-wrap: wrap; gap: 10px; }
+.mk-proj .bro-in .bro-acts .bro-dl{ background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
+.mk-proj .bro-in .bro-acts .bro-dl:hover{ background: rgba(255,255,255,.12); }
 .mk-proj .tbs{ font-style: italic; font-weight: 500; color: #7d7d7d; }
 .mk-proj table{ font: inherit; color: inherit; }
 .mk-proj .thi .gp, .mk-proj .rc .gp{ display: grid; place-content: center; gap: 6px; height: 100%; padding: 16px; text-align: center; background: repeating-linear-gradient(135deg, #f0f0f0 0 14px, #e6e6e6 14px 28px); color: var(--ink); }
@@ -351,6 +354,7 @@
 .mk-proj .enq{ position: static; }
 .mk-proj .agrid{ grid-template-columns: repeat(3, 1fr); }
 .mk-proj .bro-in{ padding: 22px 20px; }
+.mk-proj .bro-in .bro-acts{ width: 100%; }
 .mk-proj .bro-in .btn{ width: 100%; }}
 @media (max-width: 760px){.mk-proj .tgrid{ grid-template-columns: 1fr 1fr; }
 .mk-proj .agrid{ grid-template-columns: 1fr 1fr; }
