@@ -33,7 +33,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
     getProjects({ page_length: 100 }),
     getLocalities(),
     getDevelopers(),
-    getFilterOptions(),
+    getFilterOptions(true),
     getSiteSettings(),
     getServices(),
   ]);
