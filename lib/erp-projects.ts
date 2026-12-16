@@ -137,6 +137,30 @@ async function cards(): Promise<Project[]> {
   return list.sort((a, b) => (b.published_on ?? "").localeCompare(a.published_on ?? "") || b.modified.localeCompare(a.modified) || a.sort_order - b.sort_order);
 }
 
+/**
+ * The BHK sizes a project offers, for the configuration filter. When the ERP has the project's configurations saved, those are used. Many
+ * projects have none saved and only mention their sizes in the description, so the filter then reads the project's own ERP text
+ * (description, highlights, details). It is only used to match the filter, never shown as a fact. Filling in the project's
+ * configurations in the ERP replaces this guess.
+ */
+const bhkIn = (text: string): string[] => {
+  const found = new Set<string>();
+  // "3 BHK", "3 & 4 BHK", "3, 4 and 5 BHK", "2/3 BHK": the numbers before the word BHK.
+  for (const m of text.matchAll(/((?:(?<!\d)\d(?!\d)\s*(?:,|&|\/|-|and|or|to)?\s*)+)\s*BHK\b/gi)) for (const d of m[1].match(/\d/g) ?? []) found.add(`${d} BHK`);
+  return [...found];
+};
+
+async function offered(p: Project): Promise<string[]> {
+  if (p.configurations.length) return p.configurations.map((c) => c.unit_type);
+  try {
+    const d = await getProject(p.slug);
+    if (!d) return [];
+    return bhkIn([...d.overview, ...d.highlights, stripHtml(d.details_html ?? "")].join(" . "));
+  } catch {
+    return [];
+  }
+}
+
 /** get_project_detail. */
 function fromDetail(d: R, all: Project[]): Project {
   const name = tidy(str(d.property_name));
@@ -208,7 +232,8 @@ export async function getProjects(f: ProjectFilters = {}): Promise<{ items: Proj
   if (f.type) items = items.filter((p) => slugify(p.type) === f.type);
   if (f.configuration) {
     const c = f.configuration.toLowerCase();
-    items = items.filter((p) => p.configurations.some((x) => x.unit_type.toLowerCase() === c));
+    const sizes = await Promise.all(items.map(offered));
+    items = items.filter((_, i) => sizes[i].some((x) => x.toLowerCase() === c));
   }
   if (f.q) {
     const q = f.q.toLowerCase();
@@ -246,13 +271,20 @@ export async function getPropertyTypes(): Promise<{ slug: string; label: string 
 }
 
 /** get_filter_options: only values that at least one published project uses. Types and statuses are returned as the site's own slugs. */
-export async function getFilterOptions(): Promise<{ types: string[]; statuses: string[]; configurations: string[] } | null> {
+export async function getFilterOptions(withText = false): Promise<{ types: string[]; statuses: string[]; configurations: string[] } | null> {
   const o = await get<R>("get_filter_options", {}, ["projects"]);
   if (!o) return null;
+  let configurations = strings(o.configurations);
+  if (withText) {
+    // Add the sizes that projects only mention in their text, so every button matches the projects it finds.
+    const sizes = (await Promise.all((await cards()).map(offered))).flat();
+    const n = (x: string) => Number.parseInt(x, 10) || 99;
+    configurations = [...new Set([...configurations, ...sizes])].sort((a, b) => n(a) - n(b) || a.localeCompare(b));
+  }
   return {
     types: [...new Set(strings(o.types).map((t) => slugify(toType(t))))],
     statuses: [...new Set(strings(o.statuses).map((s) => slugify(toStatus(s))))],
-    configurations: strings(o.configurations),
+    configurations,
   };
 }
 

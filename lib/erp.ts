@@ -82,8 +82,9 @@ export async function getPropertyTypes(): Promise<{ slug: string; label: string 
   }
 }
 
-export async function getFilterOptions(): Promise<FilterOptions> {
-  if (PROJECTS) return (await proj.getFilterOptions()) ?? { configurations: [] };
+/** withText: also offer BHK sizes that projects only mention in their ERP text (used by the Projects page filter). */
+export async function getFilterOptions(withText = false): Promise<FilterOptions> {
+  if (PROJECTS) return (await proj.getFilterOptions(withText)) ?? { configurations: [] };
   return { configurations: [] };
 }
 
