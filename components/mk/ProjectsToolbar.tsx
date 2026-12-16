@@ -23,7 +23,8 @@ export function ProjectsToolbar({ localities, types, statuses, developers, confi
     const q = new URLSearchParams();
     const next = { ...current, ...patch };
     for (const [k, v] of Object.entries(next)) if (v) q.set(k, v);
-    router.push(`/projects${q.size ? `?${q}` : ""}`);
+    // scroll: false keeps the visitor where they are, instead of jumping to the top and hiding the results.
+    router.push(`/projects${q.size ? `?${q}` : ""}`, { scroll: false });
   };
   const sel = (id: string, label: string, key: keyof Props["current"], opts: Opt[], all: string) => (
     <div className="sel">
