@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { DevMarquee } from "@/components/mk/Parts";
 import { Collection } from "@/components/ui/Collection";
 import { DevLogo } from "@/components/ui/DevLogo";
@@ -19,8 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /** Brief 6.5: H1 "{Developer} Projects in Ahmedabad", logo, short profile, their projects listed with Space Factor. */
 export default async function DeveloperPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [d, res, everyone] = await Promise.all([getDeveloper(slug), getProjects({ developer: slug, page_length: 100 }), getDevelopers()]);
-  if (!d) notFound();
+  const d0 = await getDeveloper(slug);
+  if (!d0) notFound();
+  // The page answers to the partner's own address, so an older or fuller spelling does not show an empty duplicate.
+  if (d0.slug !== slug) permanentRedirect(`/developers/${d0.slug}`);
+  const d = d0;
+  const [res, everyone] = await Promise.all([getProjects({ developer: d.slug, page_length: 100 }), getDevelopers()]);
   const path = `/developers/${d.slug}`;
   return (
     <Collection

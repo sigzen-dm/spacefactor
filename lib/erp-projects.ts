@@ -62,7 +62,23 @@ const brochureUrl = (v: unknown): string | undefined => {
 
 const refOf = (name: string): { name: string; slug: string } | null => (name ? { name: tidy(name), slug: slugify(name) } : null);
 /** Developer names can contain "&" ("GOYAL&CO."), which should read as "and" in the web address: goyal-and-co. */
-const devRef = (name: string): { name: string; slug: string } | null => (name ? { name: tidy(name), slug: slugify(name.replace(/&/g, " and ")) } : null);
+const devRef = (name: string): { name: string; slug: string } | null => (name ? { name: tidy(name), slug: partnerSlug(slugify(name.replace(/&/g, " and "))) } : null);
+
+/**
+ * The ERP spells a developer in full ("Sun Builders", "Gala Developers") while the site's partner pages use the short slug ("sun", "gala").
+ * Without matching them, the partner's page and logo showed no projects while the real projects sat under a page nobody linked to.
+ * A developer whose name, minus words like builders, developers, group and limited, equals a known partner's is that partner.
+ */
+const NOISE = new Set(["builders", "builder", "developers", "developer", "group", "groups", "buildcon", "realty", "infra", "infrastructure", "constructions", "construction", "projects", "private", "pvt", "limited", "ltd", "llp", "ll", "and", "co", "company", "the"]);
+const baseOf = (slug: string): string => slug.split("-").filter((w) => w && !NOISE.has(w)).join("-");
+function partnerSlug(slug: string): string {
+  const known = new Set<string>([...PARTNERS, ...HAS_LOGO]);
+  if (known.has(slug)) return slug;
+  const base = baseOf(slug);
+  if (!base) return slug;
+  for (const k of known) if (baseOf(k) === base) return k;
+  return slug;
+}
 
 const num = (v: unknown): number | undefined => {
   const n = typeof v === "number" ? v : Number(str(v).replace(/,/g, ""));
@@ -333,9 +349,11 @@ const PARTNERS = ["gala", "goyal-and-co", "sun", "serenity-group", "palak-group"
 /** Developers that have a logo file in /public/images/developers. Any other developer shows a text mark until its logo is added here and in that folder. */
 const HAS_LOGO = new Set(["gala", "gamara-buildcon-private-limited", "goyal-and-co", "kavisha-group", "palak-group", "serenity-group", "sheladia", "siddhipriya-group", "sun", "vishwanath-builders"]);
 
-/** Developers shown in lists, the logo row and the sitemap: only those with a logo file. A project's developer link still opens its page (see getDeveloper). */
+/** Developers shown in lists, the logo row and the sitemap: those with a logo file and those with at least one published project. */
 export async function getDevelopers(): Promise<Developer[]> {
-  return (await allDevelopers()).filter((d) => d.logo);
+  // A developer with a logo file, or any developer that has a published project (a new one the client just added): shown with a text mark until its logo is supplied.
+  const withProjects = new Set((await cards()).map((p) => p.developer?.slug));
+  return (await allDevelopers()).filter((d) => d.logo || withProjects.has(d.slug));
 }
 
 async function allDevelopers(): Promise<Developer[]> {
@@ -369,7 +387,9 @@ async function allDevelopers(): Promise<Developer[]> {
 }
 
 export async function getDeveloper(slug: string): Promise<Developer | null> {
-  return (await allDevelopers()).find((d) => d.slug === slug) ?? null;
+  const all = await allDevelopers();
+  // An old or fuller spelling of a partner ("sun-builders") finds the partner's page; the page then redirects to the short address.
+  return all.find((d) => d.slug === slug) ?? all.find((d) => d.slug === partnerSlug(slug)) ?? null;
 }
 
 /** Projects, areas and developers. The caller adds the services. */

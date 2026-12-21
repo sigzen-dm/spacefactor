@@ -22,6 +22,7 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
   const [pages, setPages] = useState(0);
   const [ratio, setRatio] = useState(1.414);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [zoom, setZoom] = useState(1);
   const doc = useRef<PdfDoc | null>(null);
 
   useEffect(() => {
@@ -53,6 +54,8 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
   useEffect(() => {
     const root = box.current;
     if (!root || state !== "ready") return;
+    // A new zoom redraws every visible page at its new size.
+    root.querySelectorAll<HTMLElement>(".bv-page").forEach((el) => el.replaceChildren());
     // gen[n] changes when page n leaves the screen area, so a drawing still in progress is dropped.
     const drawn = new Set<number>();
     const gen = new Map<number, number>();
@@ -76,7 +79,13 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
             try {
               const page = await doc.current!.getPage(n);
               const base = page.getViewport({ scale: 1 });
-              const scale = (el.clientWidth / base.width) * Math.min(window.devicePixelRatio || 1, 2);
+              // Fix the page's shape and widest size first, then draw it at least twice as sharp as it is shown (three times at most),
+              // so photos and small print stay crisp, also when zoomed in.
+              el.style.setProperty("--mw", base.width > base.height ? "1180px" : "780px");
+              el.style.aspectRatio = `${base.width} / ${base.height}`;
+              const shown = el.clientWidth || 900;
+              const sharp = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+              const scale = Math.min((shown / base.width) * sharp, 4200 / base.width);
               const vp = page.getViewport({ scale });
               const canvas = document.createElement("canvas");
               canvas.width = Math.floor(vp.width);
@@ -85,7 +94,6 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
               if (!ctx) return;
               await page.render({ canvasContext: ctx, viewport: vp }).promise;
               if ((gen.get(n) ?? 0) !== mine) return;
-              el.style.aspectRatio = `${base.width} / ${base.height}`;
               el.replaceChildren(canvas);
             } catch {
               drawn.delete(n);
@@ -97,15 +105,20 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
     );
     root.querySelectorAll<HTMLDivElement>("[data-n]").forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [state, pages]);
+  }, [state, pages, zoom]);
 
   return (
     <>
       <div className="bv-bar">
         <b>Brochure</b>
+        <span className="bv-zoom" role="group" aria-label="Zoom">
+          <button type="button" onClick={() => setZoom((z) => Math.max(1, z - 0.5))} disabled={zoom <= 1} aria-label="Zoom out">&minus;</button>
+          <span aria-live="polite">{Math.round(zoom * 100)}%</span>
+          <button type="button" onClick={() => setZoom((z) => Math.min(2, z + 0.5))} disabled={zoom >= 2} aria-label="Zoom in">+</button>
+        </span>
         <button type="button" className="btn bv-dl" onClick={onDownload}>Download</button>
       </div>
-      <div className="bv-pages" ref={box} onContextMenu={(e) => e.preventDefault()}>
+      <div className="bv-pages" ref={box} style={{ "--z": zoom } as React.CSSProperties} onContextMenu={(e) => e.preventDefault()}>
         {state === "loading" ? <p className="bv-msg">Opening the brochure…</p> : null}
         {state === "error" ? <p className="bv-msg">The brochure could not be opened right now. Please try again in a moment.</p> : null}
         {state === "ready"
