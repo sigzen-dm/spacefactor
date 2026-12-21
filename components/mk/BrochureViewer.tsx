@@ -6,10 +6,15 @@ import { useEffect, useRef, useState } from "react";
 interface PdfPage {
   getViewport(o: { scale: number }): { width: number; height: number };
   render(o: { canvasContext: CanvasRenderingContext2D; viewport: { width: number; height: number } }): { promise: Promise<void> };
+  cleanup?: () => boolean;
 }
 interface PdfDoc {
   numPages: number;
   getPage(n: number): Promise<PdfPage>;
+}
+/** The loading task owns the document: closing it (destroy) frees the file and stops the worker. The document itself has no destroy. */
+interface PdfTask {
+  promise: Promise<PdfDoc>;
   destroy(): Promise<void>;
 }
 
@@ -24,6 +29,7 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [zoom, setZoom] = useState(1);
   const doc = useRef<PdfDoc | null>(null);
+  const task = useRef<PdfTask | null>(null);
 
   useEffect(() => {
     let dead = false;
@@ -31,8 +37,10 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
       try {
         const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
         pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
-        const d = (await pdfjs.getDocument({ url, disableRange: true }).promise) as unknown as PdfDoc;
-        if (dead) { void d.destroy(); return; }
+        const t = pdfjs.getDocument({ url, disableRange: true }) as unknown as PdfTask;
+        task.current = t;
+        const d = await t.promise;
+        if (dead) return;
         doc.current = d;
         const first = await d.getPage(1);
         const v = first.getViewport({ scale: 1 });
@@ -45,8 +53,14 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
     })();
     return () => {
       dead = true;
-      void doc.current?.destroy();
       doc.current = null;
+      // Never let closing the reader raise an error: a failure here would replace the whole page with the error screen.
+      try {
+        void task.current?.destroy().catch(() => undefined);
+      } catch {
+        /* nothing to free */
+      }
+      task.current = null;
     };
   }, [url]);
 
@@ -93,6 +107,7 @@ export function BrochureViewer({ url, onDownload }: { url: string; onDownload: (
               const ctx = canvas.getContext("2d");
               if (!ctx) return;
               await page.render({ canvasContext: ctx, viewport: vp }).promise;
+              page.cleanup?.(); // lets pdf.js drop the decoded pictures of this page; the canvas keeps the drawing
               if ((gen.get(n) ?? 0) !== mine) return;
               el.replaceChildren(canvas);
             } catch {
