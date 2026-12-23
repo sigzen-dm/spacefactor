@@ -12,7 +12,7 @@ const MODIFIED = "2026-10-20T10:00:00";
 
 export const settings: SiteSettings = {
   company_name: "Space Factor",
-  tagline: "Real estate consultancy in South Bopal, Ahmedabad",
+  tagline: "Real estate consultant in South Bopal, Ahmedabad",
   phone: "+91 99250 70020",
   phone_tel: "+919925070020",
   whatsapp: "919925070020",
