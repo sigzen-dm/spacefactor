@@ -40,7 +40,7 @@ export function HomeHero({ slides, localities, types, statuses }: Props) {
     <div className="hero" id="top">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <span className="eyebrow">Real estate consultancy &middot; South Bopal, Ahmedabad</span>
+          <span className="eyebrow">Real estate consultant &middot; South Bopal, Ahmedabad</span>
           <h1>
             Residential &amp; Commercial Projects in <em>Shela, South Bopal &amp; West Ahmedabad</em>
           </h1>

@@ -102,8 +102,8 @@ export function WhyBand() {
       <div className="wrap why2">
         <div className="why-l">
           <span className="kicker">Why Space Factor</span>
-          <h2 id="whyTitle">Why buy through a local consultancy?</h2>
-          <p>We are a consultancy in South Bopal, working with developers across West Ahmedabad.</p>
+          <h2 id="whyTitle">Why buy through a local consultant?</h2>
+          <p>We are consultants in South Bopal, working with developers across West Ahmedabad.</p>
           <Link className="btn btn-blue" href="/contact#enquire">Talk to our team</Link>
         </div>
         <div className="wlist">

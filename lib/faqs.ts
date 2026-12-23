@@ -66,7 +66,7 @@ export function developersFaqs(own: Faq[], names: string[]): Faq[] {
     [
       { q: "Which developers does Space Factor work with?", a: names.length ? `Partner developers on this page include ${names.join(", ")}.` : "The partner developers are listed on this page." },
       { q: "How do I enquire about a developer's project?", a: "Open the developer, choose a project and use the enquiry form, or call or WhatsApp the team. We will share details and arrange a visit." },
-      { q: "Can a developer list a project with Space Factor?", a: "Yes. Space Factor offers project consultancy covering project viability, financial planning and sales execution. Contact the team to start." },
+      { q: "Can a developer list a project with Space Factor?", a: "Yes. Space Factor works as a project consultant, covering project viability, financial planning and sales execution. Contact the team to start." },
       { q: "How do I get the price of a project?", a: PRICE },
     ],
     4,

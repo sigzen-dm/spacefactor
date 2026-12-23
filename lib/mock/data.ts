@@ -507,11 +507,11 @@ export const services: Service[] = [
   },
   {
     slug: "project-consultancy",
-    title: "Project Consultancy for Developers",
+    title: "Project Consultant for Developers",
     who: "developers",
-    short: "Consultancy on project viability, financial planning and sales execution.",
+    short: "Project consultant for viability, financial planning and sales execution.",
     intro:
-      "Space Factor offers developers consultancy on project viability, financial planning and sales execution, to take their projects to greater heights.",
+      "Space Factor acts as project consultant to developers on project viability, financial planning and sales execution, to take their projects to greater heights.",
     steps: [
       { title: "Review the project", text: "We look at the project and its viability." },
       { title: "Plan the finances", text: "We help with financial planning." },
@@ -533,7 +533,7 @@ export const services: Service[] = [
       'Any brochure, drawings or project plan you already have',
     ],
     faqs: [
-      { q: "Who is this service for?", a: "Developers who want to associate with Space Factor for project consultancy." },
+      { q: "Who is this service for?", a: "Developers who want to associate with Space Factor as their project consultant." },
       { q: "Are partner developers' projects listed on the site?", a: 'Yes. Partner developers and their projects with Space Factor appear on the Developers and Projects pages.' },
       { q: 'What stage can we start at?', a: 'Tell us where the project stands and the team will say how they can help.' },
     ],
@@ -614,9 +614,9 @@ export const posts: PostTeaser[] = articles.map(({ slug, title, category, publis
 
 export const faqs: { q: string; a: string }[] = [
   { q: "Which areas does Space Factor cover?", a: "Space Factor covers Shela, South Bopal, Bopal-Ambli, Sanand and Wapa, across West Ahmedabad. Our office is in South Bopal." },
-  { q: "What services does Space Factor offer?", a: "Buy and sell advisory, leasing, investment advisory and portfolio management, project consultancy for developers, property management and interior design." },
+  { q: "What services does Space Factor offer?", a: "Buy and sell advisory, leasing, investment advisory and portfolio management, project consultant services for developers, property management and interior design." },
   { q: "How do I get the price of a project?", a: "Prices are shown on request. Call, WhatsApp or fill the enquiry form on any project page, and our team will share price details and the brochure." },
   { q: "Where is the Space Factor office?", a: "Space Factor is at 331–332, Gala Magnus, Safal Parisar Road, South Bopal, Ahmedabad 380058, Gujarat." },
   { q: "Which developers does Space Factor work with?", a: "Partner developers include Gala, Goyal & Co., Sun, Serenity Group, Palak Group, Siddhipriya Group, Gamara Buildcon, Kavisha Group and Vishwanath Builders. The full list is on the Developers page." },
-  { q: "Can Space Factor help developers?", a: "Yes. Space Factor offers project consultancy covering project viability, financial planning and sales execution." },
+  { q: "Can Space Factor help developers?", a: "Yes. Space Factor works as a project consultant, covering project viability, financial planning and sales execution." },
 ];

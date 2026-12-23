@@ -27,7 +27,7 @@ export default async function PrivacyPage() {
           <div className="legal">
             <p className="upd">Last updated: {UPDATED}</p>
             <p>
-              This policy explains how {s.company_name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), a real estate consultancy at {address}, handles your personal data when you use this website. We follow India&rsquo;s Digital Personal Data Protection Act, 2023. For the personal data you give us through this website, we decide why and how it is used.
+              This policy explains how {s.company_name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), a real estate consultant at {address}, handles your personal data when you use this website. We follow India&rsquo;s Digital Personal Data Protection Act, 2023. For the personal data you give us through this website, we decide why and how it is used.
             </p>
 
             <h2>1. What we collect</h2>

@@ -20,7 +20,7 @@ const skills: Skill[] = [
     description: "Find Space Factor's real estate projects in Ahmedabad by area, type or developer, and read the details of one project.",
     body: `# Browse Space Factor projects
 
-Space Factor is an Ahmedabad real estate consultancy. Use this skill to find projects and read their details.
+Space Factor is an Ahmedabad real estate consultant. Use this skill to find projects and read their details.
 
 ## Steps
 
@@ -113,7 +113,7 @@ export function openApi() {
     info: {
       title: "Space Factor website API",
       version: "1.0.0",
-      description: "Send an enquiry to Space Factor, an Ahmedabad real estate consultancy. Pages are read as Markdown with an Accept: text/markdown header.",
+      description: "Send an enquiry to Space Factor, an Ahmedabad real estate consultant. Pages are read as Markdown with an Accept: text/markdown header.",
     },
     servers: [{ url: SITE_URL }],
     paths: {
@@ -190,7 +190,7 @@ export function ardManifest() {
         type: "application/vnd.oai.openapi+json",
         url: `${SITE_URL}/.well-known/openapi.json`,
         description: "OpenAPI description of the enquiry endpoint.",
-        representativeQueries: ["send an enquiry to a real estate consultancy in Ahmedabad", "API to request a callback about a property in Ahmedabad"],
+        representativeQueries: ["send an enquiry to a real estate consultant in Ahmedabad", "API to request a callback about a property in Ahmedabad"],
       },
     ],
   };
