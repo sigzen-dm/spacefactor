@@ -54,8 +54,8 @@ export default async function DevelopersPage() {
           <div>
             <span className="eyebrow">For developers</span>
             <h2>Want to list a project with us?</h2>
-            <p className="intro">Space Factor offers project consultancy on viability, financial planning and sales execution.</p>
-            <p><Link className="btn btn-k" href="/services/project-consultancy">Project consultancy</Link></p>
+            <p className="intro">Space Factor works as a project consultant on viability, financial planning and sales execution.</p>
+            <p><Link className="btn btn-k" href="/services/project-consultancy">Project consultant</Link></p>
           </div>
           <Faqs faqs={faqs} />
         </div>

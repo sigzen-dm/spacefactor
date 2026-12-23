@@ -9,7 +9,7 @@ import { SITE_URL, meta } from "@/lib/seo";
 
 export const metadata = meta({
   title: "About Space Factor – Real Estate Consultants, Ahmedabad",
-  description: "Space Factor is a real estate consultancy in South Bopal, Ahmedabad. Meet the company, the services and the partner developers.",
+  description: "Space Factor is a real estate consultant in South Bopal, Ahmedabad. Meet the company, the services and the partner developers.",
   path: "/about",
 });
 

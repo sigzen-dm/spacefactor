@@ -14,7 +14,7 @@ import { meta } from "@/lib/seo";
 
 export const metadata = meta({
   title: "Real Estate Services in Ahmedabad – Space Factor",
-  description: "Buy and sell advisory, leasing, investment advisory, project consultancy, property management and interior design from Space Factor in South Bopal, Ahmedabad.",
+  description: "Buy and sell advisory, leasing, investment advisory, project consultant services, property management and interior design from Space Factor in South Bopal, Ahmedabad.",
   path: "/services",
 });
 
