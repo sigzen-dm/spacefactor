@@ -270,8 +270,8 @@
 .mk-home .dtabs button{ padding: 0 12px; font-size: 13px; }
 .mk-home .pname{ padding-inline: 17%; }
 .mk-home .pname b{ font-size: clamp(18px, 5.6cqw, 30px); }}
-.mk-home .lmap{ display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; align-items: start; }
-.mk-home .lside{ display: grid; gap: 28px; align-content: start; }
+.mk-home .lmap{ display: grid; grid-template-columns: 230px minmax(0, 1fr); grid-template-areas: "list map" "list card"; grid-template-rows: auto 1fr; column-gap: 28px; row-gap: 16px; align-items: start; }
+.mk-home .lside{ grid-area: list; display: grid; align-content: start; }
 .mk-home .lh{ margin: 0 0 8px; display: grid; gap: 8px; font: 500 14px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
 .mk-home .lh::after{ content: ""; width: 44px; height: 2px; background: var(--orange); }
 .mk-home .llist{ list-style: none; margin: 0; padding: 0; }
@@ -282,7 +282,7 @@
 .mk-home .llist .lc{ font-size: 12px; color: var(--mut); text-align: right; }
 .mk-home .llist button:hover .ln, .mk-home .llist button[aria-pressed="true"] .ln{ font-weight: 500; }
 .mk-home .llist button[aria-pressed="true"] .ln::before{ content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--orange); }
-.mk-home .mapcol{ position: relative; }
+.mk-home .mapcol{ grid-area: map; position: relative; }
 .mk-home .mapwrap{ position: relative; aspect-ratio: 1000 / 560; overflow: hidden; border-radius: 28px; background: #f1f1f1; box-shadow: inset 0 0 0 1px #dcdcdc; isolation: isolate; }
 .mk-home .map{ position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .mk-home .basemap{ position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; object-fit: fill; filter: contrast(1.05); }
@@ -314,9 +314,8 @@
 .mk-home .lnear{ font-size: 13px !important; }
 .mk-home .lnear b{ margin-right: 6px; color: var(--ink); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .mk-home .lcard .btn{ min-height: 44px; justify-self: start; padding-inline: 22px; }
-@media (max-width: 1100px){.mk-home .lmap{ grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1100px){.mk-home .lmap{ grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "list" "card"; grid-template-rows: auto; row-gap: 20px; }
 .mk-home .mapcol, .mk-home .lside{ min-width: 0; }
-.mk-home .mapcol{ order: -1; }
 .mk-home .lside{ grid-template-columns: 1fr; }}
 @media (max-width: 760px){.mk-home .lside{ grid-template-columns: 1fr; }
 .mk-home .mapwrap{ height: auto; }
@@ -456,10 +455,16 @@
 .mk-home .why-l{ position: static; }}
 @media (max-width: 760px){.mk-home .wlist{ grid-template-columns: 1fr; }
 .mk-home .witem, .mk-home .witem:nth-child(2n){ padding: 24px 0; border-left: 0; }}
-.mk-home .lcard{ position: static; width: auto; padding: 18px; border-radius: 20px; background: #fff; box-shadow: none; border: 1.5px solid var(--line); }
+.mk-home .lcard{ grid-area: card; position: static; width: auto; min-width: 0; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; align-items: start; padding: 20px; border-radius: 20px; background: #fff; box-shadow: none; border: 1.5px solid var(--line); }
+.mk-home .linfo, .mk-home .lbody{ display: grid; gap: 10px; align-content: start; min-width: 0; }
+.mk-home .lbody{ gap: 16px; }
+.mk-home .lprojects{ gap: 8px; }
+.mk-home .lprojects a{ display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 100px; border: 1.5px solid var(--line); font: 500 13px var(--sans); color: var(--ink); text-decoration: none; transition: border-color .2s, background .2s, color .2s; }
+.mk-home .lprojects a:hover, .mk-home .lprojects a:focus-visible{ border-color: var(--black); background: var(--black); color: #fff; }
 .mk-home .lcard h3{ font-size: 22px; }
-.mk-home .lcard .btn{ width: 100%; justify-self: stretch; }
-@media (max-width: 760px){.mk-home .lcard{ margin-top: 0; }}
+.mk-home .lcard .btn{ justify-self: start; }
+@media (max-width: 760px){.mk-home .lcard{ margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; }
+.mk-home .lcard .btn{ width: 100%; justify-self: stretch; }}
 .mk-home .dv{ display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
 .mk-home .dv-l{ display: grid; gap: 16px; align-content: start; }
 .mk-home .dv-l h2{ font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; }
