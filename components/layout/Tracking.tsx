@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 declare global {
   interface Window {
@@ -10,15 +10,21 @@ declare global {
   }
 }
 
+/** The client's Google Analytics 4 property (a public ID, not a secret). NEXT_PUBLIC_GA_ID replaces it when set. */
+const GA_LIVE_ID = "G-K958H3WYF9";
+/** Without that setting, visits are counted on the real domain only, so test copies don't distort the numbers. */
+const LIVE_HOST = /(^|\.)thespacefactor\.com$/;
+
 /**
  * Brief 12: first-party UTM cookie (30 days), GA4 + Microsoft Clarity loaded after interaction-ready,
  * and click events for call and WhatsApp buttons (marked with data-event).
  */
 export function Tracking() {
-  const ga = process.env.NEXT_PUBLIC_GA_ID;
+  const [ga, setGa] = useState(process.env.NEXT_PUBLIC_GA_ID);
   const clarity = process.env.NEXT_PUBLIC_CLARITY_ID;
 
   useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_GA_ID && LIVE_HOST.test(window.location.hostname)) setGa(GA_LIVE_ID);
     try {
       if (!document.cookie.includes("sf_utm=")) {
         const q = new URLSearchParams(window.location.search);
@@ -37,7 +43,11 @@ export function Tracking() {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as HTMLElement).closest<HTMLElement>("[data-event]");
       if (!el) return;
-      window.dataLayer?.push({ event: el.dataset.event, href: (el as HTMLAnchorElement).href });
+      const name = el.dataset.event as string;
+      const href = (el as HTMLAnchorElement).href;
+      // With Google Analytics on, gtag() is what records an event; a plain dataLayer entry is only read by Tag Manager.
+      if (window.gtag) window.gtag("event", name, { link_url: href });
+      else window.dataLayer?.push({ event: name, href });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

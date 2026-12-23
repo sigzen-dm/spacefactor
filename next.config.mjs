@@ -19,11 +19,11 @@ const frameable = process.env.PREVIEW_FRAMEABLE === "1";
 /** Content-Security-Policy: only the domains the site needs (brief 11.4). Applied in production builds. */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://www.clarity.ms https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://maps.gstatic.com https://maps.googleapis.com" + (FILES ? ` ${FILES}` : ""),
+  "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://maps.gstatic.com https://maps.googleapis.com" + (FILES ? ` ${FILES}` : ""),
   "font-src 'self' data:",
-  "connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://*.clarity.ms",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms",
   "frame-src https://challenges.cloudflare.com https://www.google.com https://www.youtube.com",
   ...(frameable ? [] : ["frame-ancestors 'none'"]),
   "base-uri 'self'",
