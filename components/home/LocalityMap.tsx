@@ -42,37 +42,17 @@ export function LocalityMap({ areas }: { areas: MapArea[] }) {
         </div>
         <div className="lmap">
           <div className="lside">
-            <div>
-              <h3 className="lh">Localities</h3>
-              <ul className="llist">
-                {areas.map((l, i) => (
-                  <li key={l.slug}>
-                    <button type="button" aria-pressed={i === sel} onClick={() => setSel(i)}>
-                      <span className="ln">{l.name}</span>
-                      <span className="lc">{plural(l.count)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lcard" aria-live="polite">
-              <h3>{a.name}</h3>
-              <p>{a.text}</p>
-              {a.near.length ? <p className="lnear"><b>Near</b> {a.near.join(" · ")}</p> : null}
-              {a.x === null ? <p className="lnear"><b>Map</b> Position to be confirmed</p> : null}
-              {a.projects.length ? (
-                <>
-                  <div className="lprojects">
-                    {a.projects.map((p) => (
-                      <Link key={p.slug} href={`/projects/${p.slug}`}>{p.name}</Link>
-                    ))}
-                  </div>
-                  <Link className="btn btn-blue" href={`/projects-in/${a.slug}`}>Show {a.name} projects</Link>
-                </>
-              ) : (
-                <Link className="btn btn-blue" href="/contact#enquire">Ask about {a.name}</Link>
-              )}
-            </div>
+            <h3 className="lh">Localities</h3>
+            <ul className="llist">
+              {areas.map((l, i) => (
+                <li key={l.slug}>
+                  <button type="button" aria-pressed={i === sel} onClick={() => setSel(i)}>
+                    <span className="ln">{l.name}</span>
+                    <span className="lc">{plural(l.count)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="mapcol">
             <div className="mapwrap">
@@ -104,6 +84,29 @@ export function LocalityMap({ areas }: { areas: MapArea[] }) {
                 )}
               </div>
               <p className="mapnote">Map data &copy; OpenStreetMap contributors. Pin positions are approximate.</p>
+            </div>
+          </div>
+          {/* Under the map, full width, so an area with many projects stays short: the names wrap side by side. */}
+          <div className="lcard" aria-live="polite">
+            <div className="linfo">
+              <h3>{a.name}</h3>
+              <p>{a.text}</p>
+              {a.near.length ? <p className="lnear"><b>Near</b> {a.near.join(" · ")}</p> : null}
+              {a.x === null ? <p className="lnear"><b>Map</b> Position to be confirmed</p> : null}
+            </div>
+            <div className="lbody">
+              {a.projects.length ? (
+                <>
+                  <div className="lprojects">
+                    {a.projects.map((p) => (
+                      <Link key={p.slug} href={`/projects/${p.slug}`}>{p.name}</Link>
+                    ))}
+                  </div>
+                  <Link className="btn btn-blue" href={`/projects-in/${a.slug}`}>Show {a.name} projects</Link>
+                </>
+              ) : (
+                <Link className="btn btn-blue" href="/contact#enquire">Ask about {a.name}</Link>
+              )}
             </div>
           </div>
         </div>
