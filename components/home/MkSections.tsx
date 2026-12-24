@@ -64,26 +64,46 @@ export function StatusBand({ entries }: { entries: StatusEntry[] }) {
   );
 }
 
+/**
+ * Partner developers as a logo wall that never grows past two rows on a desktop (three on a phone): developers with the most projects
+ * come first, and the last tile leads to the full list. A developer's name and project count slide up over the logo on hover.
+ */
 export function DevelopersBand({ developers, counts }: { developers: Developer[]; counts: Record<string, number> }) {
+  const ranked = [...developers].sort((a, b) => (counts[b.slug] ?? 0) - (counts[a.slug] ?? 0) || a.name.localeCompare(b.name));
+  const shown = ranked.slice(0, 11);
+  const phone = Math.min(shown.length, 8);
+  // The last tile takes whatever is left of its row, so the wall is always a full rectangle.
+  const span = (n: number, columns: number) => columns - (n % columns);
+  const tile = { "--s6": span(shown.length, 6), "--s4": span(shown.length, 4), "--s3": span(phone, 3) } as React.CSSProperties;
   return (
     <section className="soft" id="developers" aria-labelledby="devTitle">
-      <div className="wrap dv">
-        <div className="dv-l">
-          <span className="kicker">Partner developers</span>
-          <h2 id="devTitle">Developers we work with</h2>
+      <div className="wrap">
+        <div className="dv-head">
+          <div className="dv-l">
+            <span className="kicker">Partner developers</span>
+            <h2 id="devTitle">Developers we work with</h2>
+          </div>
           <p>Projects from {developers.length} partner {developers.length === 1 ? "developer" : "developers"} across West Ahmedabad.</p>
-          <Link className="link-arrow" href="/developers">All developers</Link>
         </div>
-        <ul className="dv-grid">
-          {developers.map((d) => (
+        <ul className="dv-wall">
+          {shown.map((d) => (
             <li key={d.slug}>
               <Link href={`/developers/${d.slug}`}>
                 <span className="dl"><DevLogo name={d.name} logo={d.logo} width={120} height={48} sizes="120px" /></span>
-                <span className="dn">{d.name}</span>
-                {counts[d.slug] ? <small>{counts[d.slug]} {counts[d.slug] === 1 ? "project" : "projects"}</small> : null}
+                <span className="dt">
+                  <b>{d.name}</b>
+                  <small>{counts[d.slug] ? `${counts[d.slug]} ${counts[d.slug] === 1 ? "project" : "projects"}` : "Partner developer"}</small>
+                </span>
               </Link>
             </li>
           ))}
+          <li className="dv-more" style={tile}>
+            <Link href="/developers">
+              {developers.length > shown.length ? <b className="wide">+{developers.length - shown.length}</b> : null}
+              {developers.length > phone ? <b className="narrow">+{developers.length - phone}</b> : null}
+              <span>All developers <i aria-hidden="true">&rarr;</i></span>
+            </Link>
+          </li>
         </ul>
       </div>
     </section>
