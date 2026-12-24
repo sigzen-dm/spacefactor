@@ -465,44 +465,34 @@
 .mk-home .lcard .btn{ justify-self: start; }
 @media (max-width: 760px){.mk-home .lcard{ margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; }
 .mk-home .lcard .btn{ width: 100%; justify-self: stretch; }}
-.mk-home .dv-head{ display: flex; align-items: end; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; margin-bottom: 28px; }
+.mk-home .dv-head{ display: flex; align-items: end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; }
 .mk-home .dv-l{ display: grid; gap: 14px; }
 .mk-home .dv-l h2{ font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; }
-.mk-home .dv-head p{ margin: 0; color: var(--mut); }
-.mk-home .dv-wall{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-.mk-home .dv-wall li{ display: flex; min-width: 0; }
-.mk-home .dv-wall a{ position: relative; overflow: hidden; flex: 1; display: grid; place-content: center; justify-items: center; height: 128px; padding: 12px; border-radius: 14px; background: #fff; text-align: center; text-decoration: none; color: var(--ink); }
-.mk-home .dl{ display: flex; align-items: center; justify-content: center; }
-.mk-home .dl img{ max-height: 60px; max-width: 100%; width: auto; object-fit: contain; mix-blend-mode: multiply; transition: transform .35s, opacity .35s; }
-.mk-home .dt{ position: absolute; inset: 0; display: grid; place-content: center; gap: 4px; padding: 10px; background: var(--black); color: #fff; transform: translateY(101%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-.mk-home .dt b{ font-size: 15px; font-weight: 500; line-height: 1.3; }
-.mk-home .dt small{ font-size: 12.5px; color: var(--orange); }
-.mk-home .dv-wall a:hover .dt, .mk-home .dv-wall a:focus-visible .dt{ transform: translateY(0); }
-.mk-home .dv-wall a:hover .dl img{ transform: translateY(-12px); opacity: 0; }
-.mk-home .dv-more{ grid-column: span var(--s6); }
-.mk-home .dv-more a{ gap: 6px; background: var(--black); color: #fff; transition: background .25s; }
-.mk-home .dv-more a:hover{ background: var(--blue); }
-.mk-home .dv-more b{ font-size: 30px; font-weight: 500; line-height: 1; }
-.mk-home .dv-more b.narrow{ display: none; }
-.mk-home .dv-more span{ font-size: 14px; }
-.mk-home .dv-more i{ font-style: normal; display: inline-block; transition: transform .25s; }
-.mk-home .dv-more a:hover i{ transform: translateX(4px); }
-@media (max-width: 999px){.mk-home .dv-wall{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.mk-home .dv-more{ grid-column: span var(--s4); }}
-@media (max-width: 640px){.mk-home .dv-wall{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.mk-home .dv-wall li:nth-child(n+9):not(.dv-more){ display: none; }
-.mk-home .dv-more{ grid-column: span var(--s3); }
-.mk-home .dv-more b.wide{ display: none; }
-.mk-home .dv-more b.narrow{ display: block; }
-.mk-home .dv-wall a{ height: 104px; padding: 8px; }
-.mk-home .dl img{ max-height: 44px; }}
-/* Touch screens have no hover: the name sits under the logo instead. */
-@media (hover: none){.mk-home .dt{ position: static; transform: none; background: none; color: var(--ink); padding: 8px 0 0; }
-.mk-home .dt b{ font-size: 12px; }
-.mk-home .dt small{ display: none; }
-.mk-home .dl img{ max-height: 40px; }
-.mk-home .dv-wall a:hover .dl img{ transform: none; opacity: 1; }}
-@media (prefers-reduced-motion: reduce){.mk-home .dt, .mk-home .dl img, .mk-home .dv-more i{ transition: none; }}
+.mk-home .dv-l p{ margin: 0; color: var(--mut); }
+.mk-home .dsp{ padding: 24px; border-radius: 22px; background: #fff; }
+.mk-home .dsp-stage{ display: grid; }
+.mk-home .dsp-panel{ grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; align-items: center; visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s, visibility 0s .35s; }
+.mk-home .dsp-panel.is-on{ visibility: visible; opacity: 1; transform: none; transition: opacity .35s, transform .35s; }
+.mk-home .dsp-logo{ display: grid; place-items: center; height: 200px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; }
+.mk-home .dsp-logo img{ width: auto; height: auto; max-width: 100%; max-height: 120px; object-fit: contain; mix-blend-mode: multiply; }
+.mk-home .dsp-text{ display: grid; gap: 12px; min-width: 0; }
+.mk-home .dsp-text h3{ margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; line-height: 1.2; }
+.mk-home .dsp-text p{ margin: 0; max-width: 68ch; color: var(--mut); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.mk-home .dsp-foot{ display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 6px; font-size: 14px; color: var(--mut); }
+.mk-home .dsp-foot b{ font-weight: 600; color: var(--ink); }
+.mk-home .dsp-names{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.mk-home .dsp-names button, .mk-home .dsp-more{ display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 100px; background: #fff; font: 500 14px var(--sans); color: var(--ink); text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.mk-home .dsp-names button:hover, .mk-home .dsp-more:hover{ border-color: var(--ink); }
+.mk-home .dsp-names button[aria-pressed="true"]{ background: var(--black); border-color: var(--black); color: #fff; }
+@media (max-width: 760px){.mk-home .dsp{ padding: 16px; }
+.mk-home .dsp-panel{ grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+.mk-home .dsp-logo{ height: 130px; padding: 16px; }
+.mk-home .dsp-logo img{ max-height: 84px; }
+.mk-home .dsp-names{ margin-top: 16px; padding-top: 16px; }
+.mk-home .dsp-names{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.mk-home .dsp-names::-webkit-scrollbar{ display: none; }
+.mk-home .dsp-names button, .mk-home .dsp-more{ flex: none; }}
+@media (prefers-reduced-motion: reduce){.mk-home .dsp-panel, .mk-home .dsp-panel.is-on{ transform: none; transition: none; }}
 .mk-home #status{ padding-block: 40px 56px; }
 .mk-home #status .s-head{ margin-bottom: 20px; }
 .mk-home #status .s-head h2{ font-size: clamp(26px, 2.8vw, 34px); }
