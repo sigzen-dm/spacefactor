@@ -29,18 +29,35 @@ export default async function DeveloperPage({ params }: { params: Promise<{ slug
   return (
     <Collection
       before={
-        d.key_projects?.length ? (
-          <section className="sec">
-            <div className="wrap">
-              <span className="eyebrow">Key projects</span>
-              <h2 style={{ fontSize: "clamp(22px,2.3vw,30px)" }}>Well-known projects by {d.name}</h2>
-              <ul className="tags" style={{ marginTop: 22 }}>
-                {d.key_projects.map((k) => (
-                  <li key={k}><span className="kp">{k}</span></li>
-                ))}
-              </ul>
-            </div>
-          </section>
+        d.about?.length || d.key_projects?.length ? (
+          <>
+            {d.about?.length ? (
+              <section className="sec">
+                <div className="wrap">
+                  <span className="eyebrow">About the developer</span>
+                  <h2 style={{ fontSize: "clamp(22px,2.3vw,30px)" }}>About {d.name}</h2>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "0 48px", marginTop: 18 }}>
+                    {d.about.map((t) => (
+                      <p key={t} className="intro">{t}</p>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            ) : null}
+            {d.key_projects?.length ? (
+              <section className="sec">
+                <div className="wrap">
+                  <span className="eyebrow">Key projects</span>
+                  <h2 style={{ fontSize: "clamp(22px,2.3vw,30px)" }}>Well-known projects by {d.name}</h2>
+                  <ul className="tags" style={{ marginTop: 22 }}>
+                    {d.key_projects.map((k) => (
+                      <li key={k}><span className="kp">{k}</span></li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            ) : null}
+          </>
         ) : null
       }
       after={

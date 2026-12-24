@@ -112,7 +112,7 @@ export const localities: Locality[] = [
 ];
 
 /** Developer profiles are the text the client supplied. Where nothing was supplied, a plain one-line description is used. */
-const DEV_INFO: Record<string, Partial<Pick<Developer, "description" | "established" | "key_projects">>> = {
+const DEV_INFO: Record<string, Partial<Pick<Developer, "description" | "about" | "established" | "key_projects">>> = {
   gala: {
     description: "Gala Group is a leading real estate developer in Ahmedabad, creating thoughtfully designed residential and commercial spaces since 1994. With a legacy of transparency, honesty and perfection, Gala delivers quality developments that enhance lifestyles and create lasting value.",
     established: 1994,
@@ -141,6 +141,17 @@ const DEV_INFO: Record<string, Partial<Pick<Developer, "description" | "establis
     established: 1976,
     key_projects: ["The Bellagio", "Palak Estrella", "Palak Prime"],
   },
+  "rajyash": {
+    description: "Established in 1985, Rajyash Group is a prominent real estate development group headquartered in Ahmedabad, Gujarat. With a legacy built on trust, professionalism and innovation, the group has consistently contributed to the city’s evolving skyline through thoughtfully planned residential, commercial and mixed-use developments. Its philosophy revolves around combining architectural excellence, functional design, quality construction and sustainable development to create spaces that enhance modern lifestyles.",
+    about: [
+      "Rajyash Group believes in transforming aspirations into exceptional spaces through a thoughtful blend of innovation, aesthetics and functionality. Over the years, the developer has established a strong presence across Ahmedabad, delivering diverse developments ranging from premium residences and integrated communities to commercial destinations and business spaces. With a customer-centric approach, the group focuses on strategic locations, contemporary architecture, efficient planning and evolving lifestyle requirements.",
+      "Driven by its vision of building a sustainable future, Rajyash Group emphasizes responsible development, transparency, timely execution and lasting value. Its landmark developments reflect a commitment to creating more than just buildings – they aim to establish vibrant communities and destinations that contribute to urban growth. With decades of industry experience and a forward-looking mindset, Rajyash Group continues to shape Ahmedabad’s real estate landscape.",
+    ],
+    established: 1985,
+  },
+  "venus": {
+    description: "Venus Group of Companies is one of Ahmedabad’s established real estate development groups, operating under the Venus Infra brand. The company has a legacy of over 35 years in the real estate industry and has developed residential, commercial, retail and corporate projects across Gujarat. Its focus is on premium architecture, strategic locations, quality construction and sustainable development.",
+  },
 };
 
 export const developers: Developer[] = [
@@ -154,6 +165,8 @@ export const developers: Developer[] = [
   ["palak-group", "Palak Group"],
   ["siddhipriya-group", "Siddhipriya Group"],
   ["gamara-buildcon-private-limited", "Gamara Buildcon"],
+  ["rajyash", "Rajyash Group"],
+  ["venus", "Venus Group"],
 ].map(([slug, name]) => ({
   slug,
   name,
@@ -617,6 +630,6 @@ export const faqs: { q: string; a: string }[] = [
   { q: "What services does Space Factor offer?", a: "Buy and sell advisory, leasing, investment advisory and portfolio management, project consultant services for developers, property management and interior design." },
   { q: "How do I get the price of a project?", a: "Prices are shown on request. Call, WhatsApp or fill the enquiry form on any project page, and our team will share price details and the brochure." },
   { q: "Where is the Space Factor office?", a: "Space Factor is at 331–332, Gala Magnus, Safal Parisar Road, South Bopal, Ahmedabad 380058, Gujarat." },
-  { q: "Which developers does Space Factor work with?", a: "Partner developers include Gala, Goyal & Co., Sun, Serenity Group, Palak Group, Siddhipriya Group, Gamara Buildcon, Kavisha Group and Vishwanath Builders. The full list is on the Developers page." },
+  { q: "Which developers does Space Factor work with?", a: "Partner developers include Gala, Goyal & Co., Sun, Serenity Group, Palak Group, Siddhipriya Group, Gamara Buildcon, Kavisha Group, Vishwanath Builders, Rajyash Group and Venus Group. The full list is on the Developers page." },
   { q: "Can Space Factor help developers?", a: "Yes. Space Factor works as a project consultant, covering project viability, financial planning and sales execution." },
 ];
