@@ -1,7 +1,7 @@
 import { ContactPills } from "@/components/ui/ContactPills";
 import Image from "next/image";
 import Link from "next/link";
-import { DevLogo } from "@/components/ui/DevLogo";
+import { DevRail } from "@/components/home/DevRail";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import type { Developer, PostTeaser, SiteSettings } from "@/lib/types";
 
@@ -67,24 +67,18 @@ export function StatusBand({ entries }: { entries: StatusEntry[] }) {
 export function DevelopersBand({ developers, counts }: { developers: Developer[]; counts: Record<string, number> }) {
   return (
     <section className="soft" id="developers" aria-labelledby="devTitle">
-      <div className="wrap dv">
-        <div className="dv-l">
-          <span className="kicker">Partner developers</span>
-          <h2 id="devTitle">Developers we work with</h2>
-          <p>Projects from {developers.length} partner {developers.length === 1 ? "developer" : "developers"} across West Ahmedabad.</p>
-          <Link className="link-arrow" href="/developers">All developers</Link>
-        </div>
-        <ul className="dv-grid">
-          {developers.map((d) => (
-            <li key={d.slug}>
-              <Link href={`/developers/${d.slug}`}>
-                <span className="dl"><DevLogo name={d.name} logo={d.logo} width={120} height={48} sizes="120px" /></span>
-                <span className="dn">{d.name}</span>
-                {counts[d.slug] ? <small>{counts[d.slug]} {counts[d.slug] === 1 ? "project" : "projects"}</small> : null}
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className="wrap">
+        <DevRail
+          items={developers.map((d) => ({ slug: d.slug, name: d.name, logo: d.logo, count: counts[d.slug] ?? 0 }))}
+          head={
+            <div className="dv-l">
+              <span className="kicker">Partner developers</span>
+              <h2 id="devTitle">Developers we work with</h2>
+              <p>Projects from {developers.length} partner {developers.length === 1 ? "developer" : "developers"} across West Ahmedabad.</p>
+              <Link className="link-arrow" href="/developers">All developers</Link>
+            </div>
+          }
+        />
       </div>
     </section>
   );
