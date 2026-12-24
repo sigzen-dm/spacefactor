@@ -69,7 +69,7 @@ const devRef = (name: string): { name: string; slug: string } | null => (name ? 
  * Without matching them, the partner's page and logo showed no projects while the real projects sat under a page nobody linked to.
  * A developer whose name, minus words like builders, developers, group and limited, equals a known partner's is that partner.
  */
-const NOISE = new Set(["builders", "builder", "developers", "developer", "group", "groups", "buildcon", "realty", "infra", "infrastructure", "constructions", "construction", "projects", "private", "pvt", "limited", "ltd", "llp", "ll", "and", "co", "company", "the"]);
+const NOISE = new Set(["builders", "builder", "developers", "developer", "group", "groups", "buildcon", "realty", "infra", "infrastructure", "constructions", "construction", "projects", "private", "pvt", "limited", "ltd", "llp", "ll", "and", "co", "company", "companies", "of", "the"]);
 const baseOf = (slug: string): string => slug.split("-").filter((w) => w && !NOISE.has(w)).join("-");
 function partnerSlug(slug: string): string {
   const known = new Set<string>([...PARTNERS, ...HAS_LOGO]);
@@ -344,10 +344,10 @@ export async function getLocality(slug: string): Promise<Locality | null> {
 }
 
 /** Partner developers whose logos the client supplied. Their logos are in /public/images/developers/<slug>.png. */
-const PARTNERS = ["gala", "goyal-and-co", "sun", "serenity-group", "palak-group", "siddhipriya-group", "gamara-buildcon-private-limited"];
+const PARTNERS = ["gala", "goyal-and-co", "sun", "serenity-group", "palak-group", "siddhipriya-group", "gamara-buildcon-private-limited", "rajyash", "venus"];
 
 /** Developers that have a logo file in /public/images/developers. Any other developer shows a text mark until its logo is added here and in that folder. */
-const HAS_LOGO = new Set(["gala", "gamara-buildcon-private-limited", "goyal-and-co", "kavisha-group", "palak-group", "serenity-group", "sheladia", "siddhipriya-group", "sun", "vishwanath-builders"]);
+const HAS_LOGO = new Set(["gala", "gamara-buildcon-private-limited", "goyal-and-co", "kavisha-group", "palak-group", "serenity-group", "sheladia", "siddhipriya-group", "sun", "vishwanath-builders", "rajyash", "venus"]);
 
 /** Developers shown in lists, the logo row and the sitemap: those with a logo file and those with at least one published project. */
 export async function getDevelopers(): Promise<Developer[]> {
@@ -377,6 +377,7 @@ async function allDevelopers(): Promise<Developer[]> {
         name: m?.name ?? e.name,
         logo: HAS_LOGO.has(slug) ? (m?.logo ?? `/images/developers/${slug}.png`) : "",
         description: m?.description ?? `${e.name} is a partner developer of Space Factor.`,
+        about: m?.about,
         established: m?.established,
         key_projects: m?.key_projects,
         website: m?.website,

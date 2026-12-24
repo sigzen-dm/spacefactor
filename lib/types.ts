@@ -71,6 +71,8 @@ export interface Locality {
 }
 
 export interface Developer {
+  /** Further paragraphs of the profile, shown on the developer’s own page below the projects heading area. */
+  about?: string[];
   slug: string;
   name: string;
   logo: string;
