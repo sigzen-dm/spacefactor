@@ -823,3 +823,47 @@
 @media(max-width:760px){.mk-home #slider.fprail{margin-top:-30px}}
 .mk-home .fprail{scrollbar-width:none}
 .mk-home .fprail::-webkit-scrollbar{display:none}
+/* Second opinion: ask an AI assistant about Space Factor */
+.mk-home section.so{ padding-top: 0; }
+.mk-home .so-box{ background: var(--black); color: #fff; border-radius: 26px; padding: 40px 44px; }
+.mk-home .so h2{ font-size: clamp(24px,2.5vw,34px); }
+.mk-home .so-lead{ margin-top: 12px; color: #b8b8b8; font-size: 17px; }
+.mk-home .so-row{ display: flex; align-items: center; gap: 24px; margin-top: 30px; }
+.mk-home .so-label{ color: #b8b8b8; white-space: nowrap; }
+.mk-home .so-list{ display: flex; margin: 0; padding: 0; list-style: none; border: 1px dashed rgba(255,255,255,.4); }
+.mk-home .so-list li{ position: relative; display: flex; }
+.mk-home .so-list li + li{ border-left: 1px dashed rgba(255,255,255,.4); }
+.mk-home .so-list a{ display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 22px; width: 100%; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s; }
+.mk-home .so-list a:hover, .mk-home .so-list a:focus-visible{ background: #fff; color: var(--black); }
+.mk-home .so-list a .ai-ic{ transition: transform .3s; }
+.mk-home .so-list a:hover .ai-ic{ transform: rotate(-12deg) scale(1.15); }
+.mk-home .ai-ic{ width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mk-home .ai-gpt{ fill: currentColor; stroke: none; }
+.mk-home .ai-claude{ stroke: #d97757; stroke-width: 2.1; }
+.mk-home .ai-pplx{ stroke: #20808d; stroke-width: 1.5; }
+.mk-home .ai-gai .spark{ fill: currentColor; stroke: none; }
+.mk-home .so-float{ position: absolute; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--black); box-shadow: 0 6px 18px rgba(0,0,0,.35); pointer-events: none; animation: soFloat 4s ease-in-out infinite; }
+.mk-home .so-float .ai-ic{ width: 22px; height: 22px; }
+.mk-home .so-list li:nth-child(1) .so-float{ left: 18px; bottom: -22px; }
+.mk-home .so-list li:nth-child(2) .so-float{ right: -6px; top: -24px; animation-delay: -1s; }
+.mk-home .so-list li:nth-child(3) .so-float{ right: 36px; bottom: -28px; animation-delay: -2s; }
+.mk-home .so-list li:nth-child(4) .so-float{ right: 20px; top: -22px; animation-delay: -3s; }
+@keyframes soFloat{ 0%, 100%{ transform: translateY(0); } 50%{ transform: translateY(-7px); } }
+.mk-home .so-prompt{ margin-top: 40px; }
+.mk-home .so-prompt summary{ display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-weight: 600; }
+.mk-home .so-prompt summary::-webkit-details-marker{ display: none; }
+.mk-home .so-prompt summary i{ font-style: normal; display: inline-block; transition: transform .25s; }
+.mk-home .so-prompt summary:hover i{ transform: translateX(4px); }
+.mk-home .so-prompt[open] summary i{ transform: rotate(90deg); }
+.mk-home .so-prompt p{ margin-top: 8px; max-width: 760px; padding: 16px 20px; border: 1px dashed rgba(255,255,255,.4); color: #e4e4e4; font-size: 15px; }
+.mk-home .so-note{ margin-top: 10px; color: #b8b8b8; font-size: 15px; }
+@media (max-width: 960px){.mk-home .so-row{ flex-direction: column; align-items: stretch; gap: 14px; }
+.mk-home .so-list{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mk-home .so-list li:nth-child(3){ border-left: 0; }
+.mk-home .so-list li:nth-child(n+3){ border-top: 1px dashed rgba(255,255,255,.4); }
+.mk-home .so-float{ display: none; }
+.mk-home .so-prompt{ margin-top: 20px; }}
+@media (max-width: 560px){.mk-home .so-box{ padding: 28px 20px; }
+.mk-home .so-list a{ padding: 0 10px; gap: 8px; font-size: 14px; white-space: normal; }
+.mk-home .so-list .ai-ic{ width: 22px; height: 22px; }}
+@media (prefers-reduced-motion: reduce){.mk-home .so-float{ animation: none; }}
