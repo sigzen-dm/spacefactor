@@ -3,6 +3,7 @@ import { FeaturedRail } from "@/components/home/FeaturedRail";
 import { HomeHero } from "@/components/home/HomeHero";
 import { LocalityMap, type MapArea } from "@/components/home/LocalityMap";
 import { BlogBand, ContactBand, DevelopersBand, FaqBand, StatusBand, TrustStrip, WhyBand } from "@/components/home/MkSections";
+import { SecondOpinion } from "@/components/home/SecondOpinion";
 import { ServicesScene } from "@/components/home/ServicesScene";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getBlogTeasers, getDevelopers, getFaqs, getFeaturedProjects, getFilterOptions, getLocalities, getProjects, getServices, getSiteSettings } from "@/lib/erp";
@@ -117,6 +118,7 @@ export default async function HomePage() {
       {SHOW_BLOG ? <BlogBand posts={posts.map((p, i) => ({ ...p, cover: p.cover ?? rail[i % Math.max(rail.length, 1)]?.img }))} /> : null}
       <ContactBand s={settings} projects={all.items.map((p) => p.name)} services={services.map((s) => s.title)} />
       <FaqBand faqs={faqs} />
+      <SecondOpinion />
       <JsonLd data={faqPage(faqs)} />
     </div>
   );
