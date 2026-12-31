@@ -198,10 +198,10 @@ export function Header({ whatsapp, types, services }: Props) {
   return (
     <header className={`sfh${solid ? " solid" : ""}${mob ? " open" : ""}${open ? " dd-open" : ""}`} id="sfh">
       <div className="sfh-in">
-        <Link className="sfh-brand" href="/" aria-label="Space Factor, home">
+        <Link className="sfh-brand" href="/" aria-label="Space Factor, Rewarded Realty Experience, home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo.png" alt="" width={54} height={54} />
-          <span>Space Factor</span>
+          <span className="bt"><b>Space Factor</b><small>Rewarded Realty Experience</small></span>
         </Link>
         <nav className="sfh-nav" aria-label="Main">
           {dd("projects", "/projects", "Projects", menu("sfhPr", "projects", "Projects by type", "/projects", "All projects", prItems))}

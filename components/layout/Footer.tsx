@@ -16,7 +16,7 @@ export function Footer({ s, localities, services }: { s: SiteSettings; localitie
             <Link className="sff-brand" href="/" aria-label={`${s.company_name}, home`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/logo.png" alt="" width={54} height={54} />
-              <span>{s.company_name}</span>
+              <span className="bt"><b>{s.company_name}</b><small>Rewarded Realty Experience</small></span>
             </Link>
             <p>{s.tagline}. We help you buy, sell and lease property with transparency and professionalism.</p>
             <p className="sff-rera">{s.agent_rera ? `Agent RERA: ${s.agent_rera}` : "Agent RERA: [client to provide]"}</p>

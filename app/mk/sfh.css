@@ -6,6 +6,10 @@
 .sfh a, .sfh button { font-family: inherit; }
 .sfh-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-weight: 600; font-size: 16px; white-space: nowrap; }
 .sfh-brand img { width: 54px; height: 54px; flex: none; border-radius: 50%; background: #fff; object-fit: contain; box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 8px 20px -10px rgba(0,0,0,.6); }
+.sfh-brand .bt, .sff-brand .bt { display: grid; gap: 3px; line-height: 1.2; text-align: left; }
+.sfh-brand .bt b, .sff-brand .bt b { font-weight: 600; }
+.sfh-brand .bt small, .sff-brand .bt small { font-size: 11px; font-weight: 500; letter-spacing: .01em; color: var(--orange, #e77817); white-space: nowrap; }
+@media (max-width: 760px) { .sfh-brand .bt small { font-size: 10px; } }
 .sfh-nav { display: flex; align-items: stretch; align-self: stretch; gap: 22px; margin-left: auto; }
 .sfh-nav > a, .sfh-dd > a { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0; min-height: var(--sfh-h); text-decoration: none; font-size: 14px; color: #d4d4d4; white-space: nowrap; transition: color .2s; }
 .sfh-nav > a:hover, .sfh-nav > a.on, .sfh-dd > a:hover, .sfh-dd > a.on, .sfh-dd.open > a { color: #fff; }
