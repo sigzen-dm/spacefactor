@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Amenities } from "@/components/mk/Amenities";
 import { MapLoad } from "@/components/mk/MapLoad";
 import { BrochureAsk } from "@/components/mk/BrochureAsk";
 import { ProjectGallery } from "@/components/mk/ProjectGallery";
@@ -225,11 +226,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {p.amenities.length ? (
               <section className="blk" id="amen">
                 <div className="s-head"><span className="kicker">Amenities</span><h2>What the project offers</h2></div>
-                <ul className="agrid">
-                  {p.amenities.map((a) => (
-                    <li key={a}><span className={`ai t-${amTone(a)}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={amIcon(a)} /></svg></span>{a}</li>
-                  ))}
-                </ul>
+                <Amenities items={p.amenities.map((a) => ({ name: a, tone: amTone(a), icon: amIcon(a) }))} />
               </section>
             ) : null}
 
