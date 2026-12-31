@@ -447,4 +447,7 @@
 .mk-proj .steps{ position: relative; bottom: auto; max-width: 1240px; margin: 24px auto 0; padding: 0 16px; grid-gap: 16px; }
 .mk-proj .step{ grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
 .mk-proj .card li::before{ margin-right: 12px; }
+/* The "Show all" button may not run there, so every amenity is listed. */
+.mk-proj .agrid:not(.open) li:nth-child(n){ display: flex; }
+.mk-proj .amore, .mk-proj .amore.long-sm{ display: none; }
 }
